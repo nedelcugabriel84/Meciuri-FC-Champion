@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ATC Champion" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>ATC Champion — AMFB</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #151f32;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-blue: #3b82f6;
+      --border: #26354d;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 17, 32, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    h1 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; display: inline-block; }
+    .status-dot.ok { background: var(--accent); }
+    .sync-btn {
+      background: #1e293b; color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600;
+    }
+    .container { padding: 14px 16px; max-width: 600px; margin: 0 auto; display: grid; gap: 12px; }
+    .tabs { display: flex; gap: 8px; }
+    .tab {
+      flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    }
+    .match-card { display: grid; gap: 8px; }
+    .match-top { display: flex; justify-content: space-between; align-items: center; }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      background: #14532d; color: #bbf7d0; font-size: 0.75rem; font-weight: 700;
+    }
+    .pill-2014 { background: #1e3a8a; color: #bfdbfe; }
+    .match-title { font-size: 1.02rem; font-weight: 700; }
+    .match-meta { color: var(--muted); font-size: 0.86rem; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-del { background: transparent; color: #f87171; border: none; font-size: 1rem; padding: 4px 8px; }
+    .form-grid { display: grid; gap: 10px; }
+    label { font-size: 0.82rem; color: var(--muted); display: grid; gap: 4px; }
+    select, input, textarea {
+      width: 100%; background: #0b1120; color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 12px; font-size: 0.96rem;
+    }
+    button.primary {
+      width: 100%; background: var(--accent); color: #052e16; font-weight: 700;
+      border: none; border-radius: 10px; padding: 12px; font-size: 0.98rem;
+    }
+    button.secondary {
+      width: 100%; background: #26354d; color: var(--text); font-weight: 600;
+      border: none; border-radius: 10px; padding: 11px; font-size: 0.92rem;
+    }
+    .links { display: grid; gap: 8px; }
+    .links a {
+      display: block; text-align: center; text-decoration: none;
+      color: #86efac; background: #052e16; border: 1px solid #166534;
+      border-radius: 10px; padding: 11px; font-weight: 600; font-size: 0.9rem;
+    }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 6px 12px;
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted); font-size: 0.78rem; font-weight: 600;
+      display: grid; justify-items: center; gap: 3px; padding: 4px 12px;
+    }
+    .nav-item.active { color: var(--accent); }
+    .nav-icon { font-size: 1.25rem; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.84rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><span id="statusDot" class="status-dot"></span> ⚽ ATC Champion</h1>
+    <button class="sync-btn" id="syncBtn">↻ Actualizează</button>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: MECIURI -->
+    <section id="viewMatches" style="display: grid; gap: 12px;">
+      <div class="tabs">
+        <button class="tab active" data-cat="ALL">Toate</button>
+        <button class="tab" data-cat="2015 S1">2015 S1</button>
+        <button class="tab" data-cat="2014 S1">2014 S1</button>
+      </div>
+      <div id="syncInfo" class="muted">Sincronizare offline / local</div>
+      <div id="matchList" style="display: grid; gap: 10px;"></div>
+    </section>
+
+    <!-- VIEW 2: ADAUGA -->
+    <section id="viewAdd" class="hidden" style="display: grid; gap: 12px;">
+      <div class="card">
+        <form id="addForm" class="form-grid">
+          <label>Categorie
+            <select id="cat">
+              <option value="2015 S1">2015 Seria 1</option>
+              <option value="2014 S1">2014 Seria 1</option>
+            </select>
+          </label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <label>Data <input id="date" type="date" required /></label>
+            <label>Ora <input id="time" type="time" value="11:00" required /></label>
+          </div>
+          <label>Adversar <input id="opponent" type="text" placeholder="ex. FC FCSB" required /></label>
+          <label>Locație / Baza <input id="venue" type="text" value="Coresi" /></label>
+          <button type="submit" class="primary">+ Salvează meciul</button>
+        </form>
+      </div>
+      <div class="card" style="display: grid; gap: 8px;">
+        <div style="font-weight: 600; font-size: 0.9rem;">Import rapid (câte un meci pe linie)</div>
+        <textarea id="bulkInput" rows="3" placeholder="2015 S1 | 2027-03-14 | 11:10 | FC FCSB | Coresi"></textarea>
+        <button type="button" class="secondary" id="importBtn">Importă liniile</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SETARI / SHARE -->
+    <section id="viewMore" class="hidden" style="display: grid; gap: 12px;">
+      <div class="card" style="display: grid; gap: 10px;">
+        <button class="primary" id="copyWa">📋 Copiază program pt WhatsApp</button>
+        <button class="secondary" id="exportIcs">📅 Exportă memento Vineri 09:00 (.ics)</button>
+        <button class="secondary" id="clearLocal" style="color: #fca5a5;">🗑️ Șterge meciurile manuale</button>
+      </div>
+      <div class="card links">
+        <a href="https://amfb.ro/competitii/campionat-minifotbal/2015-seria1/" target="_blank" rel="noopener">Deschide AMFB 2015 Seria 1 ↗</a>
+        <a href="https://amfb.ro/competitii/campionat-minifotbal/2014-seria1/" target="_blank" rel="noopener">Deschide AMFB 2014 Seria 1 ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="viewMatches"><span class="nav-icon">⚽</span><span>Meciuri</span></button>
+    <button class="nav-item" data-view="viewAdd"><span class="nav-icon">➕</span><span>Adaugă</span></button>
+    <button class="nav-item" data-view="viewMore"><span class="nav-icon">⚙️</span><span>Opțiuni</span></button>
+  </nav>
+
+  <script>
+    const LOCAL_KEY = "champion_amfb_local_v2";
+    const REMOTE_KEY = "champion_amfb_remote_v2";
+    let currentFilter = "ALL";
+
+    const getLocal = () => JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+    const setLocal = (rows) => localStorage.setItem(LOCAL_KEY, JSON.stringify(rows));
+    const getRemote = () => JSON.parse(localStorage.getItem(REMOTE_KEY) || "null");
+
+    function render() {
+      const localRows = getLocal().map((r, i) => ({ ...r, _src: "manual", _idx: i }));
+      const remoteObj = getRemote();
+      const remoteRows = (remoteObj && Array.isArray(remoteObj.matches))
+        ? remoteObj.matches.map(r => ({
+            cat: r.cat || "2015 S1",
+            date: r.date || "",
+            time: r.time || "",
+            opponent: r.opponent || r.raw || "Meci AMFB",
+            venue: r.venue || "-",
+            _src: "amfb.ro"
+          }))
+        : [];
+
+      const dot = document.getElementById("statusDot");
+      const info = document.getElementById("syncInfo");
+      if (remoteObj && remoteObj.updated_at) {
+        dot.classList.add("ok");
+        info.textContent = "Actualizat AMFB: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
+      } else {
+        dot.classList.remove("ok");
+        info.textContent = "Mod offline (local) — deschide prin GitHub Pages pt auto-update.";
+      }
+
+      const all = [...remoteRows, ...localRows]
+        .filter(r => currentFilter === "ALL" || r.cat === currentFilter)
+        .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+      const list = document.getElementById("matchList");
+      list.innerHTML = all.length ? all.map(r => `
+        <div class="card match-card">
+          <div class="match-top">
+            <span class="pill ${r.cat.startsWith("2014") ? "pill-2014" : ""}">${r.cat}</span>
+            ${r._src === "manual" ? `<button class="btn-del" onclick="removeLocal(${r._idx})">✕</button>` : `<span class="muted">amfb.ro</span>`}
+          </div>
+          <div class="match-title">${r._src === "manual" ? `ATC Champion vs ${r.opponent}` : r.opponent}</div>
+          <div class="match-meta">
+            <span>📅 ${(r.date || r.time) ? `${r.date} ${r.time}`.trim() : "-"}</span>
+            <span>📍 ${r.venue || "-"}</span>
+          </div>
+        </div>
+      `).join("") : `<div class="card muted">Niciun meci găsit. Apasă „Adaugă” pentru a introduce primul meci.</div>`;
+    }
+
+    async function syncFromServer() {
+      try {
+        const res = await fetch("./matches.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (data && Array.isArray(data.matches)) {
+          localStorage.setItem(REMOTE_KEY, JSON.stringify(data));
+        }
+      } catch (_) {}
+      render();
+    }
+
+    window.removeLocal = (idx) => {
+      const rows = getLocal();
+      rows.splice(idx, 1);
+      setLocal(rows);
+      render();
+    };
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.cat;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["viewMatches", "viewAdd", "viewMore"].forEach(id => {
+          document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.view);
+        });
+      });
+    });
+
+    document.getElementById("addForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rows = getLocal();
+      rows.push({
+        cat: document.getElementById("cat").value,
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value,
+        opponent: document.getElementById("opponent").value.trim(),
+        venue: document.getElementById("venue").value.trim()
+      });
+      setLocal(rows);
+      e.target.reset();
+      document.getElementById("venue").value = "Coresi";
+      document.querySelector('.nav-item[data-view="viewMatches"]').click();
+      render();
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      const lines = document.getElementById("bulkInput").value.split("\n").map(l => l.trim()).filter(Boolean);
+      const rows = getLocal();
+      for (const line of lines) {
+        const [cat, date, time, opponent, venue] = line.split("|").map(s => (s || "").trim());
+        if (cat && date && time && opponent) rows.push({ cat, date, time, opponent, venue: venue || "Coresi" });
+      }
+      setLocal(rows);
+      document.getElementById("bulkInput").value = "";
+      document.querySelector('.nav-item[data-view="viewMatches"]').click();
+      render();
+    });
+
+    document.getElementById("copyWa").addEventListener("click", () => {
+      const localRows = getLocal();
+      const remoteObj = getRemote();
+      const remoteRows = (remoteObj && Array.isArray(remoteObj.matches)) ? remoteObj.matches : [];
+      const lines = [
+        ...remoteRows.map(r => `• ${r.cat} | ${r.raw || r.opponent}`),
+        ...localRows.map(r => `• ${r.cat} | ${r.date} ${r.time} — ATC Champion vs ${r.opponent} (${r.venue})`)
+      ];
+      if (!lines.length) return alert("Niciun meci de copiat!");
+      const text = "⚽ Program ATC Champion (AMFB Seria 1):\n" + lines.join("\n");
+      navigator.clipboard.writeText(text).then(() => alert("Program copiat pentru WhatsApp!"));
+    });
+
+    document.getElementById("exportIcs").addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//ATC Champion//AMFB Mobile//RO",
+        "BEGIN:VEVENT",
+        "DTSTART:20261225T090000",
+        "RRULE:FREQ=WEEKLY;BYDAY=FR",
+        "SUMMARY:Verifică meciurile ATC Champion (2014 & 2015 Seria 1)",
+        "DESCRIPTION:Deschide aplicația ATC Champion sau amfb.ro pentru programul de weekend.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "champion-amfb-vineri.ics";
+      a.click();
+    });
+
+    document.getElementById("syncBtn").addEventListener("click", syncFromServer);
+    document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    render();
+    syncFromServer();
+  </script>
+</body>
+</html>
