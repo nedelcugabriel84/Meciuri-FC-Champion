@@ -9,7 +9,7 @@ SOURCES = [
     ("2014 S1", "https://amfb.ro/competitii/campionat-minifotbal/2014-seria1/"),
 ]
 
-DATE_RE = re.compile(r"\b(\d{1,2}[./-]\d{1,2}(?:[./-]\d{2,4})?)\b")
+DATE_RE = re.compile(r"\b(\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b")
 ISO_DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
 TIME_RE = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
 
@@ -28,7 +28,7 @@ RO_MONTHS = {
     "dec": "12", "decembrie": "12",
 }
 RO_DATE_WORD_RE = re.compile(
-    r"\b(\d{1,2})\s+(ian(?:uarie)?|feb(?:ruarie)?|mar(?:tie)?|apr(?:ilie)?|mai|iun(?:ie)?|iul(?:ie)?|aug(?:ust)?|sep(?:t|tembrie)?|oct(?:ombrie)?|noi(?:embrie)?|nov|dec(?:embrie)?)(?:\s+(\d{4}))?\b",
+    r"\b(\d{1,2})\s+(ian(?:uarie)?|feb(?:ruarie)?|mar(?:tie)?|apr(?:ilie)?|mai|iun(?:ie)?|iul(?:ie)?|aug(?:ust)?|sep(?:t|tembrie)?|oct(?:ombrie)?|noi(?:embrie)?|nov|dec(?:embrie)?)\s+(\d{4})\b",
     re.IGNORECASE,
 )
 
@@ -37,7 +37,7 @@ def fetch_html(url: str) -> str:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
             "Accept-Language": "ro-RO,ro;q=0.9,en;q=0.8",
         },
     )
@@ -58,17 +58,17 @@ def parse_date_parts(raw_date: str | None) -> tuple[str | None, str | None, str 
     if word_m:
         d = word_m.group(1).zfill(2)
         m = RO_MONTHS[word_m.group(2).lower()]
-        y = word_m.group(3) or str(datetime.now().year)
+        y = word_m.group(3)
         return f"{y}-{m}-{d}", d, m, y
 
     norm = raw_date.strip().replace("-", ".").replace("/", ".")
     parts = norm.split(".")
-    if len(parts) < 2:
+    if len(parts) != 3:
         return None, None, None, None
 
     day = parts[0].zfill(2)
     month = parts[1].zfill(2)
-    year = parts[2] if len(parts) >= 3 and parts[2] else str(datetime.now().year)
+    year = parts[2]
     if len(year) == 2:
         year = "20" + year
     return f"{year}-{month}-{day}", day, month, year
@@ -84,30 +84,21 @@ def find_date_in_text(text: str) -> str | None:
     return None
 
 
-def find_table_context_date(table) -> str | None:
-    caption = table.find("caption")
-    if caption:
-        found = find_date_in_text(caption.get_text(" ", strip=True))
-        if found:
-            return found
-
-    for prev in table.find_all_previous(["h1", "h2", "h3", "h4", "p", "div", "span", "strong"], limit=12):
-        txt = re.sub(r"\s+", " ", prev.get_text(" ", strip=True))
-        if txt and len(txt) <= 160:
-            found = find_date_in_text(txt)
-            if found:
-                return found
-
-    return None
-
-
 def parse_matches(cat: str, html: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     matches = []
 
     for table in soup.select("table"):
-        context_date = find_table_context_date(table)
-        current_row_date = context_date
+        caption = table.find("caption")
+        table_date = find_date_in_text(caption.get_text(" ", strip=True)) if caption else None
+
+        # Verifică doar un titlu imediat înaintea tabelului (nu tot documentul)
+        if not table_date:
+            prev = table.find_previous_sibling(["h2", "h3", "h4", "p"])
+            if prev:
+                table_date = find_date_in_text(prev.get_text(" ", strip=True))
+
+        current_row_date = table_date
 
         for tr in table.select("tr"):
             cols = [re.sub(r"\s+", " ", td.get_text(" ", strip=True)) for td in tr.select("th, td")]
@@ -130,7 +121,7 @@ def parse_matches(cat: str, html: str) -> list[dict]:
                     "raw": line,
                     "cols": cols,
                     "date_raw": raw_date,
-                    "date": date_iso or raw_date or "",
+                    "date": date_iso or "",
                     "date_iso": date_iso,
                     "day": day,
                     "month": month,
