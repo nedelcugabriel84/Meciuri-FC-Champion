@@ -92,7 +92,6 @@ def parse_matches(cat: str, html: str) -> list[dict]:
         caption = table.find("caption")
         table_date = find_date_in_text(caption.get_text(" ", strip=True)) if caption else None
 
-        # Verifică doar un titlu imediat înaintea tabelului (nu tot documentul)
         if not table_date:
             prev = table.find_previous_sibling(["h2", "h3", "h4", "p"])
             if prev:
@@ -120,6 +119,7 @@ def parse_matches(cat: str, html: str) -> list[dict]:
                     "cat": cat,
                     "raw": line,
                     "cols": cols,
+                    "venue": "Coresi",
                     "date_raw": raw_date,
                     "date": date_iso or "",
                     "date_iso": date_iso,
@@ -141,6 +141,7 @@ def main() -> None:
             all_matches.append({
                 "cat": cat,
                 "raw": f"Eroare la citire: {exc}",
+                "venue": "Coresi",
                 "date": "",
                 "date_iso": None,
                 "time": None,
