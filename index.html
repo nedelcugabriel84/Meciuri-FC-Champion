@@ -37,6 +37,7 @@
       background: #1e293b; color: var(--text); border: 1px solid var(--border);
       border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600;
     }
+    .sync-btn:disabled { opacity: 0.65; cursor: wait; }
     .container { padding: 14px 16px; max-width: 600px; margin: 0 auto; display: grid; gap: 12px; }
     .tabs { display: flex; gap: 8px; }
     .tab {
@@ -275,16 +276,52 @@
       }).join("") : `<div class="card muted">Niciun meci găsit. Apasă „Adaugă” pentru a introduce primul meci.</div>`;
     }
 
-    async function syncFromServer() {
+    async function syncFromServer(manual = false) {
+      const btn = document.getElementById("syncBtn");
+      const info = document.getElementById("syncInfo");
+      const dot = document.getElementById("statusDot");
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "⏳ Se actualizează...";
+      }
+
       try {
-        const res = await fetch("./matches.json?t=" + Date.now(), { cache: "no-store" });
+        const url = `./matches.json?t=${Date.now()}&r=${Math.random().toString(36).slice(2, 7)}`;
+        const res = await fetch(url, {
+          cache: "no-store",
+          headers: { "Cache-Control": "no-cache, no-store, must-revalidate", "Pragma": "no-cache" }
+        });
         if (!res.ok) throw new Error("HTTP " + res.status);
+
         const data = await res.json();
         if (data && Array.isArray(data.matches)) {
-          localStorage.setItem(REMOTE_KEY, JSON.stringify(data));
+          const prev = localStorage.getItem(REMOTE_KEY);
+          const next = JSON.stringify(data);
+          localStorage.setItem(REMOTE_KEY, next);
+          render();
+
+          if (manual) {
+            const changed = prev !== next;
+            info.textContent = changed
+              ? "Actualizat AMFB: " + new Date(data.updated_at || Date.now()).toLocaleString("ro-RO")
+              : "Deja la zi (AMFB): " + new Date(data.updated_at || Date.now()).toLocaleString("ro-RO");
+            dot.classList.add("ok");
+          }
+        } else {
+          throw new Error("Format matches.json invalid");
         }
-      } catch (_) {}
-      render();
+      } catch (err) {
+        render();
+        if (manual) {
+          info.textContent = `Nu s-a putut actualiza (${err.message}). Se afișează datele salvate.`;
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "↻ Actualizează";
+        }
+      }
     }
 
     window.removeLocal = (idx) => {
@@ -380,7 +417,7 @@
       a.click();
     });
 
-    document.getElementById("syncBtn").addEventListener("click", syncFromServer);
+    document.getElementById("syncBtn").addEventListener("click", () => syncFromServer(true));
     document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
 
     if ("serviceWorker" in navigator) {
@@ -388,7 +425,7 @@
     }
 
     render();
-    syncFromServer();
+    syncFromServer(false);
   </script>
 </body>
 </html>
