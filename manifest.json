@@ -1,7 +1,7 @@
 {
   "name": "ATC Champion — AMFB Monitor",
   "short_name": "ATC Champion",
-  "start_url": "./index.html?v=3",
+  "start_url": "./index.html?v=5",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",
