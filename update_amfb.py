@@ -9,8 +9,7 @@ SOURCES = [
     ("2014 S1", "https://amfb.ro/competitii/campionat-minifotbal/2014-seria1/"),
 ]
 
-DATE_DDMMYYYY_RE = re.compile(r"\b(\d{2}\.\d{2}\.\d{4})\b")
-DATE_ANY_RE = re.compile(r"\b(\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b")
+DATE_DDMMYYYY_RE = re.compile(r"\b(\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b")
 STAGE_RE = re.compile(r"\bETAPA\s*(\d+)\b", re.IGNORECASE)
 TIME_RE = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
 
@@ -27,24 +26,28 @@ def fetch_html(url: str) -> str:
         return resp.read().decode("utf-8", errors="replace")
 
 
-def to_iso_date(raw_date: str | None) -> tuple[str | None, str | None, str | None, str | None]:
+def normalize_ro_date(raw_date: str | None) -> tuple[str | None, str | None, str | None, str | None, str | None]:
     if not raw_date:
-        return None, None, None, None
+        return None, None, None, None, None
     norm = raw_date.strip().replace("-", ".").replace("/", ".")
     parts = norm.split(".")
     if len(parts) != 3:
-        return None, None, None, None
-    day, month, year = parts[0].zfill(2), parts[1].zfill(2), parts[2]
+        return None, None, None, None, None
+    day = parts[0].zfill(2)
+    month = parts[1].zfill(2)
+    year = parts[2]
     if len(year) == 2:
         year = "20" + year
-    return f"{year}-{month}-{day}", day, month, year
+    ro_fmt = f"{day}.{month}.{year}"
+    iso_fmt = f"{year}-{month}-{day}"
+    return ro_fmt, iso_fmt, day, month, year
 
 
 def extract_stage_and_date(text: str) -> tuple[str | None, str | None]:
     stage_m = STAGE_RE.search(text)
     stage = f"Etapa {stage_m.group(1)}" if stage_m else None
 
-    date_m = DATE_DDMMYYYY_RE.search(text) or DATE_ANY_RE.search(text)
+    date_m = DATE_DDMMYYYY_RE.search(text)
     raw_date = date_m.group(1) if date_m else None
     return stage, raw_date
 
@@ -61,7 +64,7 @@ def parse_matches(cat: str, html: str) -> list[dict]:
             if el.find("table"):
                 continue
             txt = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
-            if 0 < len(txt) <= 120 and ("data" in txt.lower() or "etapa" in txt.lower()):
+            if 0 < len(txt) <= 140 and ("data" in txt.lower() or "etapa" in txt.lower()):
                 stage, raw_date = extract_stage_and_date(txt)
                 if stage:
                     current_stage = stage
@@ -89,7 +92,7 @@ def parse_matches(cat: str, html: str) -> list[dict]:
             if "champion" in line.lower() and TIME_RE.search(line):
                 time_m = TIME_RE.search(line)
                 time_str = f"{int(time_m.group(1)):02d}:{time_m.group(2)}"
-                date_iso, day, month, year = to_iso_date(table_date_raw)
+                date_ro, date_iso, day, month, year = normalize_ro_date(table_date_raw)
 
                 teams_line = re.sub(r"^\d{1,2}:\d{2}\s*\|\s*", "", line)
                 display_line = f"{time_str} | {teams_line}" if not line.startswith(time_str) else line
@@ -101,7 +104,8 @@ def parse_matches(cat: str, html: str) -> list[dict]:
                     "raw": display_line,
                     "cols": cols,
                     "venue": "Coresi",
-                    "date_raw": table_date_raw,
+                    "date_raw": date_ro or table_date_raw,
+                    "match_date": date_ro or "",
                     "date": date_iso or "",
                     "date_iso": date_iso,
                     "day": day,
@@ -120,6 +124,7 @@ def parse_matches(cat: str, html: str) -> list[dict]:
         "cols": [],
         "venue": "Coresi",
         "date_raw": None,
+        "match_date": "",
         "date": "",
         "date_iso": None,
         "day": None,
@@ -145,6 +150,7 @@ def main() -> None:
                 "raw": f"Eroare la citire: {exc}",
                 "venue": "Coresi",
                 "date_raw": None,
+                "match_date": "",
                 "date": "",
                 "date_iso": None,
                 "day": None,
