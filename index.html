@@ -18,9 +18,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #22c55e;
-      --accent-blue: #3b82f6;
       --border: #26354d;
-      --danger: #ef4444;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
@@ -35,7 +33,7 @@
     .status-dot.ok { background: var(--accent); }
     .sync-btn {
       background: #1e293b; color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600;
+      border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
     }
     .sync-btn:disabled { opacity: 0.65; cursor: wait; }
     .container { padding: 14px 16px; max-width: 600px; margin: 0 auto; display: grid; gap: 12px; }
@@ -49,6 +47,7 @@
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
     }
+    .view-section { display: grid; gap: 12px; }
     .match-card { display: grid; gap: 8px; }
     .match-top { display: flex; justify-content: space-between; align-items: center; }
     .pill {
@@ -67,11 +66,11 @@
     }
     button.primary {
       width: 100%; background: var(--accent); color: #052e16; font-weight: 700;
-      border: none; border-radius: 10px; padding: 12px; font-size: 0.98rem;
+      border: none; border-radius: 10px; padding: 12px; font-size: 0.98rem; cursor: pointer;
     }
     button.secondary {
       width: 100%; background: #26354d; color: var(--text); font-weight: 600;
-      border: none; border-radius: 10px; padding: 11px; font-size: 0.92rem;
+      border: none; border-radius: 10px; padding: 11px; font-size: 0.92rem; cursor: pointer;
     }
     .links { display: grid; gap: 8px; }
     .links a {
@@ -86,7 +85,7 @@
     }
     .nav-item {
       background: none; border: none; color: var(--muted); font-size: 0.78rem; font-weight: 600;
-      display: grid; justify-items: center; gap: 3px; padding: 4px 12px;
+      display: grid; justify-items: center; gap: 3px; padding: 4px 12px; cursor: pointer;
     }
     .nav-item.active { color: var(--accent); }
     .nav-icon { font-size: 1.25rem; }
@@ -96,12 +95,12 @@
 </head>
 <body>
   <header>
-    <h1><span id="statusDot" class="status-dot"></span> ⚽ ATC Champion</h1>
-    <button class="sync-btn" id="syncBtn">↻ Actualizează</button>
+    <h1><span id="statusDot" class="status-dot"></span> ATC Champion</h1>
+    <button class="sync-btn" id="syncBtn" type="button">Actualizeaza</button>
   </header>
 
   <main class="container">
-    <section id="viewMatches" style="display: grid; gap: 12px;">
+    <section id="viewMatches" class="view-section">
       <div class="tabs">
         <button class="tab active" data-cat="ALL">Toate</button>
         <button class="tab" data-cat="2015 S1">2015 S1</button>
@@ -111,7 +110,7 @@
       <div id="matchList" style="display: grid; gap: 10px;"></div>
     </section>
 
-    <section id="viewAdd" class="hidden" style="display: grid; gap: 12px;">
+    <section id="viewAdd" class="view-section hidden">
       <div class="card">
         <form id="addForm" class="form-grid">
           <label>Categorie
@@ -125,34 +124,35 @@
             <label>Ora <input id="time" type="time" value="11:00" required /></label>
           </div>
           <label>Adversar <input id="opponent" type="text" placeholder="ex. FC FCSB" required /></label>
-          <label>Locație / Baza <input id="venue" type="text" value="Coresi" /></label>
-          <button type="submit" class="primary">+ Salvează meciul</button>
+          <label>Locatie / Baza <input id="venue" type="text" value="Coresi" /></label>
+          <button type="submit" class="primary">+ Salveaza meciul</button>
         </form>
       </div>
       <div class="card" style="display: grid; gap: 8px;">
-        <div style="font-weight: 600; font-size: 0.9rem;">Import rapid (câte un meci pe linie)</div>
+        <div style="font-weight: 600; font-size: 0.9rem;">Import rapid (cate un meci pe linie)</div>
         <textarea id="bulkInput" rows="3" placeholder="2015 S1 | 2027-03-14 | 11:10 | FC FCSB | Coresi"></textarea>
-        <button type="button" class="secondary" id="importBtn">Importă liniile</button>
+        <button type="button" class="secondary" id="importBtn">Importa liniile</button>
       </div>
     </section>
 
-    <section id="viewMore" class="hidden" style="display: grid; gap: 12px;">
+    <section id="viewMore" class="view-section hidden">
       <div class="card" style="display: grid; gap: 10px;">
-        <button class="primary" id="copyWa">📋 Copiază program pt WhatsApp</button>
-        <button class="secondary" id="exportIcs">📅 Exportă memento Vineri 09:00 (.ics)</button>
-        <button class="secondary" id="clearLocal" style="color: #fca5a5;">🗑️ Șterge meciurile manuale</button>
+        <button class="primary" id="copyWa" type="button">Copiaza program pt WhatsApp</button>
+        <button class="secondary" id="exportIcs" type="button">Exporta memento Vineri 09:00 (.ics)</button>
+        <button class="secondary" id="resetCacheBtn" type="button">Goleste cache si reincarca app</button>
+        <button class="secondary" id="clearLocal" type="button" style="color: #fca5a5;">Sterge meciurile manuale</button>
       </div>
       <div class="card links">
-        <a href="https://amfb.ro/competitii/campionat-minifotbal/2015-seria1/" target="_blank" rel="noopener">Deschide AMFB 2015 Seria 1 ↗</a>
-        <a href="https://amfb.ro/competitii/campionat-minifotbal/2014-seria1/" target="_blank" rel="noopener">Deschide AMFB 2014 Seria 1 ↗</a>
+        <a href="https://amfb.ro/competitii/campionat-minifotbal/2015-seria1/" target="_blank" rel="noopener">Deschide AMFB 2015 Seria 1</a>
+        <a href="https://amfb.ro/competitii/campionat-minifotbal/2014-seria1/" target="_blank" rel="noopener">Deschide AMFB 2014 Seria 1</a>
       </div>
     </section>
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-item active" data-view="viewMatches"><span class="nav-icon">⚽</span><span>Meciuri</span></button>
-    <button class="nav-item" data-view="viewAdd"><span class="nav-icon">➕</span><span>Adaugă</span></button>
-    <button class="nav-item" data-view="viewMore"><span class="nav-icon">⚙️</span><span>Opțiuni</span></button>
+    <button class="nav-item active" data-view="viewMatches" type="button"><span class="nav-icon">⚽</span><span>Meciuri</span></button>
+    <button class="nav-item" data-view="viewAdd" type="button"><span class="nav-icon">➕</span><span>Adauga</span></button>
+    <button class="nav-item" data-view="viewMore" type="button"><span class="nav-icon">⚙️</span><span>Optiuni</span></button>
   </nav>
 
   <script>
@@ -165,16 +165,9 @@
     const getRemote = () => JSON.parse(localStorage.getItem(REMOTE_KEY) || "null");
 
     function extractDateAndTime(r) {
-      let dateStr = r.date || r.date_iso || r.date_raw || r.data || r.match_date || "";
-      let timeStr = r.time || r.ora || r.hour || "";
-
-      if (!dateStr && r.day && r.month) {
-        const d = String(r.day).padStart(2, "0");
-        const m = String(r.month).padStart(2, "0");
-        dateStr = `${r.year || new Date().getFullYear()}-${m}-${d}`;
-      }
-
-      const rawText = `${r.raw || ""} ${r.opponent || ""} ${r.title || ""}`;
+      let dateStr = r.date_iso || r.date || r.date_raw || "";
+      let timeStr = r.time || "";
+      const rawText = `${r.raw || ""} ${r.opponent || ""}`;
 
       if (!dateStr) {
         const isoMatch = rawText.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
@@ -191,9 +184,7 @@
 
       if (!timeStr) {
         const timeMatch = rawText.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-        if (timeMatch) {
-          timeStr = `${timeMatch[1].padStart(2, "0")}:${timeMatch[2]}`;
-        }
+        if (timeMatch) timeStr = `${timeMatch[1].padStart(2, "0")}:${timeMatch[2]}`;
       }
 
       return { date: dateStr, time: timeStr };
@@ -202,21 +193,9 @@
     function formatDateRo(dateStr) {
       if (!dateStr) return "";
       const iso = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      const ro = dateStr.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);
-
-      let dt = null;
-      if (iso) {
-        dt = new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
-      } else if (ro) {
-        const y = ro[3].length === 2 ? Number("20" + ro[3]) : Number(ro[3]);
-        dt = new Date(y, Number(ro[2]) - 1, Number(ro[1]));
-      } else {
-        const parsed = new Date(dateStr);
-        if (!Number.isNaN(parsed.getTime())) dt = parsed;
-      }
-
-      if (!dt || Number.isNaN(dt.getTime())) return dateStr;
-
+      if (!iso) return "";
+      const dt = new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+      if (Number.isNaN(dt.getTime())) return "";
       return new Intl.DateTimeFormat("ro-RO", {
         weekday: "short",
         day: "2-digit",
@@ -229,7 +208,7 @@
       const localRows = getLocal().map((r, i) => ({ ...r, _src: "manual", _idx: i }));
       const remoteObj = getRemote();
       const remoteRows = (remoteObj && Array.isArray(remoteObj.matches))
-        ? remoteObj.matches.map(r => {
+        ? remoteObj.matches.map((r) => {
             const { date, time } = extractDateAndTime(r);
             return {
               cat: r.cat || "2015 S1",
@@ -246,80 +225,75 @@
       const info = document.getElementById("syncInfo");
       if (remoteObj && remoteObj.updated_at) {
         dot.classList.add("ok");
-        info.textContent = "Actualizat AMFB: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
+        if (!info.dataset.manualStatus) {
+          info.textContent = "Actualizat AMFB: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
+        }
       } else {
         dot.classList.remove("ok");
-        info.textContent = "Mod offline (local) — deschide prin GitHub Pages pt auto-update.";
       }
 
       const all = [...remoteRows, ...localRows]
-        .filter(r => currentFilter === "ALL" || r.cat === currentFilter)
+        .filter((r) => currentFilter === "ALL" || r.cat === currentFilter)
         .sort((a, b) => `${a.date || "9999-99-99"} ${a.time || ""}`.localeCompare(`${b.date || "9999-99-99"} ${b.time || ""}`));
 
       const list = document.getElementById("matchList");
-      list.innerHTML = all.length ? all.map(r => {
+      list.innerHTML = all.length ? all.map((r) => {
         const dateLabel = formatDateRo(r.date);
-        const dateTimeDisplay = [dateLabel, r.time].filter(Boolean).join(" • ") || "Dată nepublicată pe AMFB";
+        const dateText = dateLabel || "Data nepublicata pe AMFB";
+        const timeText = r.time ? `Ora ${r.time}` : "";
         return `
           <div class="card match-card">
             <div class="match-top">
               <span class="pill ${r.cat.startsWith("2014") ? "pill-2014" : ""}">${r.cat}</span>
-              ${r._src === "manual" ? `<button class="btn-del" onclick="removeLocal(${r._idx})">✕</button>` : `<span class="muted">amfb.ro</span>`}
+              ${r._src === "manual" ? `<button class="btn-del" onclick="removeLocal(${r._idx})">x</button>` : `<span class="muted">amfb.ro</span>`}
             </div>
             <div class="match-title">${r._src === "manual" ? `ATC Champion vs ${r.opponent}` : r.opponent}</div>
             <div class="match-meta">
-              <span>📅 ${dateTimeDisplay}</span>
-              <span>📍 ${r.venue || "-"}</span>
+              <span>Data: ${dateText}</span>
+              ${timeText ? `<span>${timeText}</span>` : ""}
+              <span>Baza: ${r.venue || "-"}</span>
             </div>
           </div>
         `;
-      }).join("") : `<div class="card muted">Niciun meci găsit. Apasă „Adaugă” pentru a introduce primul meci.</div>`;
+      }).join("") : `<div class="card muted">Niciun meci gasit.</div>`;
     }
 
     async function syncFromServer(manual = false) {
       const btn = document.getElementById("syncBtn");
       const info = document.getElementById("syncInfo");
-      const dot = document.getElementById("statusDot");
+      const nowTime = new Date().toLocaleTimeString("ro-RO");
 
       if (btn) {
         btn.disabled = true;
-        btn.textContent = "⏳ Se actualizează...";
+        btn.textContent = "Verific...";
       }
 
       try {
-        const url = `./matches.json?t=${Date.now()}&r=${Math.random().toString(36).slice(2, 7)}`;
-        const res = await fetch(url, {
-          cache: "no-store",
-          headers: { "Cache-Control": "no-cache, no-store, must-revalidate", "Pragma": "no-cache" }
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        const url = `./matches.json?cb=${Date.now()}`;
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         const data = await res.json();
-        if (data && Array.isArray(data.matches)) {
-          const prev = localStorage.getItem(REMOTE_KEY);
-          const next = JSON.stringify(data);
-          localStorage.setItem(REMOTE_KEY, next);
-          render();
+        if (!data || !Array.isArray(data.matches)) throw new Error("JSON invalid");
 
-          if (manual) {
-            const changed = prev !== next;
-            info.textContent = changed
-              ? "Actualizat AMFB: " + new Date(data.updated_at || Date.now()).toLocaleString("ro-RO")
-              : "Deja la zi (AMFB): " + new Date(data.updated_at || Date.now()).toLocaleString("ro-RO");
-            dot.classList.add("ok");
-          }
-        } else {
-          throw new Error("Format matches.json invalid");
-        }
-      } catch (err) {
+        const prev = localStorage.getItem(REMOTE_KEY);
+        const next = JSON.stringify(data);
+        localStorage.setItem(REMOTE_KEY, next);
+
+        info.dataset.manualStatus = "1";
+        info.textContent = prev !== next
+          ? `Date noi incarcate (${nowTime})`
+          : `Verificat la ${nowTime} - fara modificari in matches.json`;
+
         render();
-        if (manual) {
-          info.textContent = `Nu s-a putut actualiza (${err.message}). Se afișează datele salvate.`;
-        }
+      } catch (err) {
+        info.dataset.manualStatus = "1";
+        info.textContent = `Eroare la ${nowTime}: ${err.message}`;
+        render();
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.textContent = "↻ Actualizează";
+          btn.textContent = "Actualizeaza";
         }
       }
     }
@@ -331,20 +305,20 @@
       render();
     };
 
-    document.querySelectorAll(".tab").forEach(btn => {
+    document.querySelectorAll(".tab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         currentFilter = btn.dataset.cat;
         render();
       });
     });
 
-    document.querySelectorAll(".nav-item").forEach(btn => {
+    document.querySelectorAll(".nav-item").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        ["viewMatches", "viewAdd", "viewMore"].forEach(id => {
+        ["viewMatches", "viewAdd", "viewMore"].forEach((id) => {
           document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.view);
         });
       });
@@ -368,10 +342,10 @@
     });
 
     document.getElementById("importBtn").addEventListener("click", () => {
-      const lines = document.getElementById("bulkInput").value.split("\n").map(l => l.trim()).filter(Boolean);
+      const lines = document.getElementById("bulkInput").value.split("\n").map((l) => l.trim()).filter(Boolean);
       const rows = getLocal();
       for (const line of lines) {
-        const [cat, date, time, opponent, venue] = line.split("|").map(s => (s || "").trim());
+        const [cat, date, time, opponent, venue] = line.split("|").map((s) => (s || "").trim());
         if (cat && date && time && opponent) rows.push({ cat, date, time, opponent, venue: venue || "Coresi" });
       }
       setLocal(rows);
@@ -385,15 +359,15 @@
       const remoteObj = getRemote();
       const remoteRows = (remoteObj && Array.isArray(remoteObj.matches)) ? remoteObj.matches : [];
       const lines = [
-        ...remoteRows.map(r => {
+        ...remoteRows.map((r) => {
           const { date, time } = extractDateAndTime(r);
           const dt = [formatDateRo(date), time].filter(Boolean).join(" ");
-          return `• ${r.cat} | ${dt ? dt + " — " : ""}${r.raw || r.opponent}`;
+          return `- ${r.cat} | ${dt ? dt + " - " : ""}${r.raw || r.opponent}`;
         }),
-        ...localRows.map(r => `• ${r.cat} | ${formatDateRo(r.date)} ${r.time} — ATC Champion vs ${r.opponent} (${r.venue})`)
+        ...localRows.map((r) => `- ${r.cat} | ${formatDateRo(r.date)} ${r.time} - ATC Champion vs ${r.opponent} (${r.venue})`)
       ];
       if (!lines.length) return alert("Niciun meci de copiat!");
-      const text = "⚽ Program ATC Champion (AMFB Seria 1):\n" + lines.join("\n");
+      const text = "Program ATC Champion (AMFB Seria 1):\n" + lines.join("\n");
       navigator.clipboard.writeText(text).then(() => alert("Program copiat pentru WhatsApp!"));
     });
 
@@ -405,8 +379,7 @@
         "BEGIN:VEVENT",
         "DTSTART:20261225T090000",
         "RRULE:FREQ=WEEKLY;BYDAY=FR",
-        "SUMMARY:Verifică meciurile ATC Champion (2014 & 2015 Seria 1)",
-        "DESCRIPTION:Deschide aplicația ATC Champion sau amfb.ro pentru programul de weekend.",
+        "SUMMARY:Verifica meciurile ATC Champion (2014 & 2015 Seria 1)",
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
@@ -415,6 +388,18 @@
       a.href = URL.createObjectURL(blob);
       a.download = "champion-amfb-vineri.ics";
       a.click();
+    });
+
+    document.getElementById("resetCacheBtn").addEventListener("click", async () => {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+      location.reload();
     });
 
     document.getElementById("syncBtn").addEventListener("click", () => syncFromServer(true));
