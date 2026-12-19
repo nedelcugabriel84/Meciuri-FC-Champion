@@ -110,9 +110,10 @@
     #appShell { position: relative; z-index: 10; }
     header {
       position: sticky; top: 0; z-index: 25;
-      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 12px 16px; display: flex; flex-direction: column; gap: 10px;
       border-radius: 0 0 22px 22px;
     }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     h1 { margin: 0; font-size: 1.04rem; display: flex; align-items: center; gap: 8px; }
     .brand-logo { width: 30px; height: 30px; border-radius: 9px; object-fit: cover; }
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; }
@@ -122,14 +123,14 @@
       background: rgba(250, 204, 21, 0.22); border: 1px solid rgba(250, 204, 21, 0.5); color: #fef08a;
     }
     .role-chip.basic { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); color: #e2e8f0; }
-    .header-actions { display: flex; gap: 6px; align-items: center; }
+    .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .sync-btn {
       background: rgba(255,255,255,0.12); color: var(--text); border: 1px solid var(--border);
-      border-radius: 12px; padding: 8px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      border-radius: 12px; padding: 7px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
     .admin-pill-btn {
       background: linear-gradient(135deg, #4ade80, #16a34a); color: #052e16; border: none;
-      border-radius: 12px; padding: 8px 11px; font-size: 0.8rem; font-weight: 900; cursor: pointer;
+      border-radius: 12px; padding: 7px 11px; font-size: 0.8rem; font-weight: 900; cursor: pointer;
     }
 
     .container { padding: 14px 16px; max-width: 640px; margin: 0 auto; display: grid; gap: 12px; }
@@ -239,15 +240,17 @@
       </div>
 
       <form id="authForm" class="form-grid">
-        <label id="nameField" class="hidden">Nume
-          <input id="authName" type="text" placeholder="ex. (numele tau)" />
-        </label>
-        <label>Email
-          <input id="authEmail" type="email" inputmode="email" placeholder="ex. nume@yahoo.com" required />
-        </label>
-        <label>Parola cont
-          <input id="authPassword" type="password" placeholder="Minim 6 caractere" required />
-        </label>
+        <div id="userFields" class="form-grid">
+          <label id="nameField" class="hidden">Nume
+            <input id="authName" type="text" placeholder="ex. (numele tau)" />
+          </label>
+          <label>Email
+            <input id="authEmail" type="email" inputmode="email" placeholder="ex. nume@yahoo.com" />
+          </label>
+          <label>Parola cont
+            <input id="authPassword" type="password" placeholder="Minim 6 caractere" />
+          </label>
+        </div>
         <label id="adminPassField" class="hidden">Parola Admins
           <input id="authAdminPass" type="password" placeholder="Parola admin" />
         </label>
@@ -260,15 +263,19 @@
   <!-- APP -->
   <div id="appShell" class="hidden">
     <header class="glass">
-      <h1>
-        <span id="statusDot" class="status-dot"></span>
-        <img src="./icon.svg" alt="ATC Champion" class="brand-logo" />
-        <span>ATC Champion</span>
-        <span id="roleChip" class="role-chip basic">BASIC</span>
-      </h1>
+      <div class="header-top">
+        <h1>
+          <span id="statusDot" class="status-dot"></span>
+          <img src="./icon.svg" alt="ATC Champion" class="brand-logo" />
+          <span>ATC Champion</span>
+          <span id="roleChip" class="role-chip basic">BASIC</span>
+        </h1>
+        <div class="header-actions">
+          <button id="adminAddQuickBtn" class="admin-pill-btn hidden" data-view="viewAdminAdd" type="button">+ Meci</button>
+          <button id="adminScoreQuickBtn" class="sync-btn hidden" data-view="viewAdminScore" type="button">Scor</button>
+        </div>
+      </div>
       <div class="header-actions">
-        <button id="adminAddQuickBtn" class="admin-pill-btn hidden" data-view="viewAdminAdd" type="button">+ Meci</button>
-        <button id="adminScoreQuickBtn" class="sync-btn hidden" data-view="viewAdminScore" type="button">Scor</button>
         <button class="sync-btn" id="syncBtn" type="button">Actualizeaza</button>
       </div>
     </header>
@@ -322,10 +329,10 @@
               <tr>
                 <th>Grupa</th>
                 <th>GD</th>
-                <th>GI</th>
+                <th>GP</th>
                 <th>V</th>
                 <th>E</th>
-                <th>I</th>
+                <th>Î</th>
               </tr>
             </thead>
             <tbody id="statsBody"></tbody>
@@ -380,23 +387,25 @@
             <label>Selecteaza meciul
               <select id="scoreMatchSelect" required></select>
             </label>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-              <label>Goluri ATC Champion (GD)
-                <input id="goalsFor" type="number" min="0" value="0" required />
-              </label>
-              <label>Goluri incasate (GI)
-                <input id="goalsAgainst" type="number" min="0" value="0" required />
-              </label>
+            <div id="scoreInputsWrap" class="form-grid">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <label>Goluri ATC Champion (GD)
+                  <input id="goalsFor" type="number" min="0" value="0" />
+                </label>
+                <label>Goluri primite (GP)
+                  <input id="goalsAgainst" type="number" min="0" value="0" />
+                </label>
+              </div>
+              <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;">
+                <label>Marcator ATC Champion
+                  <input id="scorerName" type="text" placeholder="ex. (numele tau)" />
+                </label>
+                <label>Minutul
+                  <input id="scorerMin" type="text" placeholder="ex. 14'" />
+                </label>
+              </div>
             </div>
-            <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;">
-              <label>Marcator ATC Champion
-                <input id="scorerName" type="text" placeholder="ex. (numele tau)" />
-              </label>
-              <label>Minutul
-                <input id="scorerMin" type="text" placeholder="ex. 14'" />
-              </label>
-            </div>
-            <button type="submit" class="primary">Salveaza scorul si marcatorul</button>
+            <button id="scoreSubmitBtn" type="submit" class="primary">Salveaza scorul si marcatorul</button>
           </form>
         </div>
       </section>
@@ -504,11 +513,16 @@
       const modes = ["login", "signup", "admin"];
       document.getElementById("modeThumb").style.transform = `translateX(${Math.max(0, modes.indexOf(mode)) * 100}%)`;
       document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+      const isAdminMode = mode === "admin";
+      document.getElementById("userFields").classList.toggle("hidden", isAdminMode);
       document.getElementById("nameField").classList.toggle("hidden", mode !== "signup");
-      document.getElementById("adminPassField").classList.toggle("hidden", mode !== "admin");
+      document.getElementById("adminPassField").classList.toggle("hidden", !isAdminMode);
+      document.getElementById("authEmail").required = !isAdminMode;
+      document.getElementById("authPassword").required = !isAdminMode;
+      document.getElementById("authAdminPass").required = isAdminMode;
       document.getElementById("authMsg").classList.add("hidden");
       document.getElementById("authSubmit").textContent =
-        mode === "admin" ? "Intra Admin" : mode === "signup" ? "Creeaza cont" : "Log In";
+        isAdminMode ? "Intra Admin" : mode === "signup" ? "Creeaza cont" : "Log In";
     }
 
     function applySession() {
@@ -522,7 +536,7 @@
       chip.classList.toggle("basic", !isAdmin);
       document.getElementById("adminAddQuickBtn").classList.toggle("hidden", !isAdmin);
       document.getElementById("adminScoreQuickBtn").classList.toggle("hidden", !isAdmin);
-      if (!isAdmin && (document.getElementById("viewAdminAdd").classList.contains("hidden") === false || document.getElementById("viewAdminScore").classList.contains("hidden") === false)) {
+      if (!isAdmin && (!document.getElementById("viewAdminAdd").classList.contains("hidden") || !document.getElementById("viewAdminScore").classList.contains("hidden"))) {
         switchView("viewHome");
       }
       document.getElementById("welcomeTitle").textContent = `${s.name || s.email}`;
@@ -648,22 +662,39 @@
       const cats = statsFilter === "ALL" ? ["2015 S1", "2014 S1"] : [statsFilter];
       const rowsHtml = cats.map((cat) => {
         const list = matches.filter((m) => m.cat === cat);
-        let gf = 0, ga = 0, v = 0, e = 0, i = 0;
+        let gd = 0, gp = 0, v = 0, e = 0, i = 0;
         for (const m of list) {
           const x = Number(m.scoreData.gf) || 0;
           const y = Number(m.scoreData.ga) || 0;
-          gf += x; ga += y;
+          gd += x; gp += y;
           if (x > y) v++; else if (x === y) e++; else i++;
         }
-        return `<tr><td><strong>${cat}</strong></td><td>${gf}</td><td>${ga}</td><td>${v}</td><td>${e}</td><td>${i}</td></tr>`;
+        return `<tr><td><strong>${cat}</strong></td><td>${gd}</td><td>${gp}</td><td>${v}</td><td>${e}</td><td>${i}</td></tr>`;
       }).join("");
       document.getElementById("statsBody").innerHTML = rowsHtml;
     }
 
+    function syncScoreFormState() {
+      const val = document.getElementById("scoreMatchSelect").value;
+      const isNone = val === "__NONE__";
+      document.getElementById("scoreInputsWrap").classList.toggle("hidden", isNone);
+      document.getElementById("scoreSubmitBtn").textContent = isNone
+        ? "Anuleaza scorul selectat"
+        : "Salveaza scorul si marcatorul";
+    }
+
     function populateScoreSelect() {
       const sel = document.getElementById("scoreMatchSelect");
+      const prevVal = sel.value;
       const matches = getAllMatches().filter((m) => !m.pending_return);
-      sel.innerHTML = matches.map((m) => `<option value="${m.id}">${m.cat} • ${m.half} • ${m.opponent}</option>`).join("");
+      sel.innerHTML =
+        `<option value="__NONE__">Niciun meci (anuleaza scorul)</option>` +
+        matches.map((m) => {
+          const sc = m.scoreData ? ` [${m.scoreData.gf}-${m.scoreData.ga}]` : "";
+          return `<option value="${m.id}">${m.cat} • ${m.half} • ${m.opponent}${sc}</option>`;
+        }).join("");
+      if (prevVal && [...sel.options].some((o) => o.value === prevVal)) sel.value = prevVal;
+      syncScoreFormState();
     }
 
     function render() {
@@ -749,7 +780,7 @@
     async function syncFromServer(manual = false) {
       const btn = document.getElementById("syncBtn");
       const info = document.getElementById("syncInfo");
-      btn.disabled = true; btn.textContent = "...";
+      btn.disabled = true; btn.textContent = "Actualizez...";
       try {
         const res = await fetch(`./matches.json?cb=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -771,10 +802,16 @@
 
     document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (authMode === "admin") {
+        const adminPass = document.getElementById("authAdminPass").value;
+        if (adminPass !== ADMIN_PASS) return showAuthMsg("Parola Admins este gresita.");
+        setSession({ email: "admin@club", name: "Admin", role: "admin" });
+        applySession(); render(); return;
+      }
+
       const email = document.getElementById("authEmail").value.trim().toLowerCase();
       const pass = document.getElementById("authPassword").value;
       const name = document.getElementById("authName").value.trim();
-      const adminPass = document.getElementById("authAdminPass").value;
       const err = validateAnyEmail(email);
       if (err) return showAuthMsg(err);
       if (pass.length < 6) return showAuthMsg("Parola trebuie sa aiba minim 6 caractere.");
@@ -791,12 +828,7 @@
       const acc = users[email];
       if (!acc) return showAuthMsg("Nu exista cont cu acest email. Fa Sign Up.");
       if (acc.passHash !== passHash) return showAuthMsg("Parola contului este gresita.");
-      if (authMode === "admin") {
-        if (adminPass !== ADMIN_PASS) return showAuthMsg("Parola Admins este gresita.");
-        setSession({ email, name: acc.name, role: "admin" });
-      } else {
-        setSession({ email, name: acc.name, role: "basic" });
-      }
+      setSession({ email, name: acc.name, role: "basic" });
       applySession(); render();
     });
 
@@ -818,6 +850,8 @@
       document.getElementById("statsThumb").style.transform = `translateX(${Math.max(0, tabOrder.indexOf(statsFilter)) * 100}%)`;
       renderStats();
     }));
+
+    document.getElementById("scoreMatchSelect").addEventListener("change", syncScoreFormState);
 
     document.getElementById("addForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -851,11 +885,20 @@
       e.preventDefault();
       if (getSession()?.role !== "admin") return;
       const id = document.getElementById("scoreMatchSelect").value;
+      const scores = getScores();
+      if (id === "__NONE__") {
+        const currentIds = new Set(getAllMatches().map((m) => m.id));
+        for (const k of Object.keys(scores)) {
+          if (currentIds.has(k)) delete scores[k];
+        }
+        setScores(scores);
+        render();
+        return;
+      }
       const gf = Number(document.getElementById("goalsFor").value) || 0;
       const ga = Number(document.getElementById("goalsAgainst").value) || 0;
       const scorerName = document.getElementById("scorerName").value.trim();
       const scorerMin = document.getElementById("scorerMin").value.trim();
-      const scores = getScores();
       const prev = scores[id] || { gf: 0, ga: 0, scorers: [] };
       const scorers = [...(prev.scorers || [])];
       if (scorerName) scorers.push({ name: scorerName, min: scorerMin });
