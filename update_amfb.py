@@ -9,28 +9,10 @@ SOURCES = [
     ("2014 S1", "https://amfb.ro/competitii/campionat-minifotbal/2014-seria1/"),
 ]
 
-DATE_RE = re.compile(r"\b(\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b")
-ISO_DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+DATE_DDMMYYYY_RE = re.compile(r"\b(\d{2}\.\d{2}\.\d{4})\b")
+DATE_ANY_RE = re.compile(r"\b(\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b")
+STAGE_RE = re.compile(r"\bETAPA\s*(\d+)\b", re.IGNORECASE)
 TIME_RE = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
-
-RO_MONTHS = {
-    "ian": "01", "ianuarie": "01",
-    "feb": "02", "februarie": "02",
-    "mar": "03", "martie": "03",
-    "apr": "04", "aprilie": "04",
-    "mai": "05",
-    "iun": "06", "iunie": "06",
-    "iul": "07", "iulie": "07",
-    "aug": "08", "august": "08",
-    "sep": "09", "sept": "09", "septembrie": "09",
-    "oct": "10", "octombrie": "10",
-    "noi": "11", "nov": "11", "noiembrie": "11",
-    "dec": "12", "decembrie": "12",
-}
-RO_DATE_WORD_RE = re.compile(
-    r"\b(\d{1,2})\s+(ian(?:uarie)?|feb(?:ruarie)?|mar(?:tie)?|apr(?:ilie)?|mai|iun(?:ie)?|iul(?:ie)?|aug(?:ust)?|sep(?:t|tembrie)?|oct(?:ombrie)?|noi(?:embrie)?|nov|dec(?:embrie)?)\s+(\d{4})\b",
-    re.IGNORECASE,
-)
 
 
 def fetch_html(url: str) -> str:
@@ -45,82 +27,85 @@ def fetch_html(url: str) -> str:
         return resp.read().decode("utf-8", errors="replace")
 
 
-def parse_date_parts(raw_date: str | None) -> tuple[str | None, str | None, str | None, str | None]:
+def to_iso_date(raw_date: str | None) -> tuple[str | None, str | None, str | None, str | None]:
     if not raw_date:
         return None, None, None, None
-
-    iso_m = ISO_DATE_RE.search(raw_date.strip())
-    if iso_m:
-        y, m, d = iso_m.group(1).split("-")
-        return f"{y}-{m}-{d}", d, m, y
-
-    word_m = RO_DATE_WORD_RE.search(raw_date)
-    if word_m:
-        d = word_m.group(1).zfill(2)
-        m = RO_MONTHS[word_m.group(2).lower()]
-        y = word_m.group(3)
-        return f"{y}-{m}-{d}", d, m, y
-
     norm = raw_date.strip().replace("-", ".").replace("/", ".")
     parts = norm.split(".")
     if len(parts) != 3:
         return None, None, None, None
-
-    day = parts[0].zfill(2)
-    month = parts[1].zfill(2)
-    year = parts[2]
+    day, month, year = parts[0].zfill(2), parts[1].zfill(2), parts[2]
     if len(year) == 2:
         year = "20" + year
     return f"{year}-{month}-{day}", day, month, year
 
 
-def find_date_in_text(text: str) -> str | None:
-    if not text:
-        return None
-    for rx in (ISO_DATE_RE, DATE_RE, RO_DATE_WORD_RE):
-        m = rx.search(text)
-        if m:
-            return m.group(1) if rx is not RO_DATE_WORD_RE else m.group(0)
-    return None
+def extract_stage_and_date(text: str) -> tuple[str | None, str | None]:
+    stage_m = STAGE_RE.search(text)
+    stage = f"Etapa {stage_m.group(1)}" if stage_m else None
+
+    date_m = DATE_DDMMYYYY_RE.search(text) or DATE_ANY_RE.search(text)
+    raw_date = date_m.group(1) if date_m else None
+    return stage, raw_date
 
 
 def parse_matches(cat: str, html: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     matches = []
 
-    for table in soup.select("table"):
-        caption = table.find("caption")
-        table_date = find_date_in_text(caption.get_text(" ", strip=True)) if caption else None
+    # Căutăm toate tabelele și blocurile care conțin etape, păstrând ultima dată de etapă întâlnită
+    current_date_raw = None
+    current_stage = None
 
-        if not table_date:
-            prev = table.find_previous_sibling(["h2", "h3", "h4", "p"])
-            if prev:
-                table_date = find_date_in_text(prev.get_text(" ", strip=True))
+    # Parcurgem în ordine documentul ca să legăm fiecare tabel/rând de "DATA ... - DD.MM.YYYY"
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "p", "div", "table"]):
+        if el.name != "table":
+            # Verificăm doar texte scurte (antete de etapă), nu containere mari
+            if el.find("table"):
+                continue
+            txt = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
+            if 0 < len(txt) <= 120 and ("data" in txt.lower() or "etapa" in txt.lower()):
+                stage, raw_date = extract_stage_and_date(txt)
+                if stage:
+                    current_stage = stage
+                if raw_date:
+                    current_date_raw = raw_date
+            continue
 
-        current_row_date = table_date
+        # În interiorul tabelului verificăm rândurile de header (DATA / ETAPA) și rândurile de meciuri
+        table_date_raw = current_date_raw
+        table_stage = current_stage
 
-        for tr in table.select("tr"):
+        for tr in el.select("tr"):
             cols = [re.sub(r"\s+", " ", td.get_text(" ", strip=True)) for td in tr.select("th, td")]
             if not cols:
                 continue
 
             line = " | ".join(cols)
-            row_date = find_date_in_text(line)
-            if row_date:
-                current_row_date = row_date
+            stage, raw_date = extract_stage_and_date(line)
+            if stage:
+                table_stage = stage
+                current_stage = stage
+            if raw_date:
+                table_date_raw = raw_date
+                current_date_raw = raw_date
 
-            if "champion" in line.lower():
-                raw_date = row_date or current_row_date
-                time_match = TIME_RE.search(line)
-                date_iso, day, month, year = parse_date_parts(raw_date)
-                time_str = f"{int(time_match.group(1)):02d}:{time_match.group(2)}" if time_match else None
+            if "champion" in line.lower() and TIME_RE.search(line):
+                time_m = TIME_RE.search(line)
+                time_str = f"{int(time_m.group(1)):02d}:{time_m.group(2)}"
+                date_iso, day, month, year = to_iso_date(table_date_raw)
+
+                # Scoatem echipele fără ora/data din față
+                teams_line = re.sub(r"^\d{1,2}:\d{2}\s*\|\s*", "", line)
+                display_line = f"{time_str} | {teams_line}" if not line.startswith(time_str) else line
 
                 matches.append({
                     "cat": cat,
-                    "raw": line,
+                    "stage": table_stage,
+                    "raw": display_line,
                     "cols": cols,
                     "venue": "Coresi",
-                    "date_raw": raw_date,
+                    "date_raw": table_date_raw,
                     "date": date_iso or "",
                     "date_iso": date_iso,
                     "day": day,
@@ -140,10 +125,15 @@ def main() -> None:
         except Exception as exc:
             all_matches.append({
                 "cat": cat,
+                "stage": None,
                 "raw": f"Eroare la citire: {exc}",
                 "venue": "Coresi",
+                "date_raw": None,
                 "date": "",
                 "date_iso": None,
+                "day": None,
+                "month": None,
+                "year": None,
                 "time": None,
             })
 
