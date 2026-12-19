@@ -53,14 +53,11 @@ def parse_matches(cat: str, html: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     matches = []
 
-    # Căutăm toate tabelele și blocurile care conțin etape, păstrând ultima dată de etapă întâlnită
     current_date_raw = None
     current_stage = None
 
-    # Parcurgem în ordine documentul ca să legăm fiecare tabel/rând de "DATA ... - DD.MM.YYYY"
     for el in soup.find_all(["h1", "h2", "h3", "h4", "p", "div", "table"]):
         if el.name != "table":
-            # Verificăm doar texte scurte (antete de etapă), nu containere mari
             if el.find("table"):
                 continue
             txt = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
@@ -72,7 +69,6 @@ def parse_matches(cat: str, html: str) -> list[dict]:
                     current_date_raw = raw_date
             continue
 
-        # În interiorul tabelului verificăm rândurile de header (DATA / ETAPA) și rândurile de meciuri
         table_date_raw = current_date_raw
         table_stage = current_stage
 
@@ -95,12 +91,12 @@ def parse_matches(cat: str, html: str) -> list[dict]:
                 time_str = f"{int(time_m.group(1)):02d}:{time_m.group(2)}"
                 date_iso, day, month, year = to_iso_date(table_date_raw)
 
-                # Scoatem echipele fără ora/data din față
                 teams_line = re.sub(r"^\d{1,2}:\d{2}\s*\|\s*", "", line)
                 display_line = f"{time_str} | {teams_line}" if not line.startswith(time_str) else line
 
                 matches.append({
                     "cat": cat,
+                    "half": "Tur",
                     "stage": table_stage,
                     "raw": display_line,
                     "cols": cols,
@@ -112,7 +108,26 @@ def parse_matches(cat: str, html: str) -> list[dict]:
                     "month": month,
                     "year": year,
                     "time": time_str,
+                    "pending_return": False,
                 })
+
+    matches.append({
+        "cat": cat,
+        "half": "Retur",
+        "stage": "Retur",
+        "raw": "Retur neafisat inca!",
+        "opponent": "Retur neafisat inca!",
+        "cols": [],
+        "venue": "Coresi",
+        "date_raw": None,
+        "date": "",
+        "date_iso": None,
+        "day": None,
+        "month": None,
+        "year": None,
+        "time": None,
+        "pending_return": True,
+    })
 
     return matches
 
@@ -125,6 +140,7 @@ def main() -> None:
         except Exception as exc:
             all_matches.append({
                 "cat": cat,
+                "half": "Tur",
                 "stage": None,
                 "raw": f"Eroare la citire: {exc}",
                 "venue": "Coresi",
@@ -135,6 +151,7 @@ def main() -> None:
                 "month": None,
                 "year": None,
                 "time": None,
+                "pending_return": False,
             })
 
     payload = {
