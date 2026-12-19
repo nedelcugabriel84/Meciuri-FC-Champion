@@ -171,6 +171,43 @@
     let swRegistration = null;
     let reloadingForUpdate = false;
 
+    const FALLBACK_DATES = {
+      "2014 S1": {
+        "csu stiinta bucuresti": "05.09.2026",
+        "css 1": "12.09.2026",
+        "lps mircea eliade": "19.09.2026",
+        "juniorii viitorului": "26.09.2026",
+        "as new stars football club": "03.10.2026",
+        "arsenal sport": "10.10.2026",
+        "acs herea fa": "17.10.2026",
+        "fc new champion": "24.10.2026",
+        "fc danilescu": "31.10.2026",
+        "acs all stars": "07.11.2026",
+        "acs victoria 2010": "14.11.2026",
+        "cs aif adrian mutu": "21.11.2026",
+        "real cadet": "28.11.2026",
+        "fc fcsb": "05.12.2026",
+        "fc rapid 1923 sa": "12.12.2026"
+      },
+      "2015 S1": {
+        "fc fcsb": "06.09.2026",
+        "acs sport team bucuresti": "13.09.2026",
+        "fc rapid 1923 sa": "20.09.2026",
+        "csu stiinta bucuresti": "27.09.2026",
+        "cs oxigen bucuresti": "04.10.2026",
+        "cs dinamo bucuresti": "11.10.2026",
+        "fc sfr": "18.10.2026",
+        "acs all stars": "25.10.2026",
+        "fc new champion": "01.11.2026",
+        "as new stars football club": "08.11.2026",
+        "juniorii viitorului": "15.11.2026",
+        "asterra": "22.11.2026",
+        "acs herea fa": "29.11.2026",
+        "acs super star junior 2020": "06.12.2026",
+        "csa steaua": "13.12.2026"
+      }
+    };
+
     const getLocal = () => JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
     const setLocal = (rows) => localStorage.setItem(LOCAL_KEY, JSON.stringify(rows));
     const getRemote = () => JSON.parse(localStorage.getItem(REMOTE_KEY) || "null");
@@ -205,14 +242,29 @@
       return "9999-99-99";
     }
 
+    function findFallbackDate(r) {
+      const catMap = FALLBACK_DATES[r.cat || "2015 S1"];
+      if (!catMap) return "";
+      const text = `${r.raw || ""} ${r.opponent || ""}`.toLowerCase();
+      for (const [team, dt] of Object.entries(catMap)) {
+        if (text.includes(team)) return dt;
+      }
+      return "";
+    }
+
     function extractDateAndTime(r) {
       const rawText = `${r.raw || ""} ${r.opponent || ""}`;
-      const candidate =
+      let candidate =
         r.match_date ||
         r.date_raw ||
         r.date_iso ||
         r.date ||
         (rawText.match(/\b(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b/)?.[0] || "");
+
+      let dateRo = toRoDate(candidate);
+      if (!dateRo && !r.pending_return) {
+        dateRo = findFallbackDate(r);
+      }
 
       let timeStr = r.time || "";
       if (!timeStr) {
@@ -220,8 +272,7 @@
         if (timeMatch) timeStr = `${timeMatch[1].padStart(2, "0")}:${timeMatch[2]}`;
       }
 
-      const dateRo = toRoDate(candidate);
-      return { dateRo, sortKey: toIsoSortKey(candidate), time: timeStr };
+      return { dateRo, sortKey: toIsoSortKey(dateRo), time: timeStr };
     }
 
     function renderCard(r) {
@@ -278,21 +329,23 @@
 
       const remoteObj = getRemote();
       const remoteRows = (remoteObj && Array.isArray(remoteObj.matches))
-        ? remoteObj.matches.map((r) => {
-            const { dateRo, sortKey, time } = extractDateAndTime(r);
-            return {
-              cat: r.cat || "2015 S1",
-              half: r.half || (r.pending_return ? "Retur" : "Tur"),
-              stage: r.stage || "",
-              dateRo,
-              sortKey,
-              time,
-              opponent: r.opponent || r.raw || "Meci AMFB",
-              venue: r.venue || "Coresi",
-              pending_return: Boolean(r.pending_return),
-              _src: "amfb.ro"
-            };
-          })
+        ? remoteObj.matches
+            .filter((r) => r.pending_return || /champion/i.test(`${r.raw || ""} ${r.opponent || ""}`))
+            .map((r) => {
+              const { dateRo, sortKey, time } = extractDateAndTime(r);
+              return {
+                cat: r.cat || "2015 S1",
+                half: r.half || (r.pending_return ? "Retur" : "Tur"),
+                stage: r.stage || "",
+                dateRo,
+                sortKey,
+                time,
+                opponent: r.opponent || r.raw || "Meci AMFB",
+                venue: r.venue || "Coresi",
+                pending_return: Boolean(r.pending_return),
+                _src: "amfb.ro"
+              };
+            })
         : [];
 
       const dot = document.getElementById("statusDot");
