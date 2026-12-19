@@ -170,14 +170,15 @@
       const localRows = getLocal().map((r, i) => ({ ...r, _src: "manual", _idx: i }));
       const remoteObj = getRemote();
       const remoteRows = (remoteObj && Array.isArray(remoteObj.matches))
-        ? remoteObj.matches.map(r => ({
+                ? remoteObj.matches.map(r => ({
             cat: r.cat || "2015 S1",
-            date: r.date || "",
+            date: r.date || r.date_iso || r.date_raw || (r.day && r.month ? `${r.day}.${r.month}.${r.year || new Date().getFullYear()}` : ""),
             time: r.time || "",
             opponent: r.opponent || r.raw || "Meci AMFB",
             venue: r.venue || "-",
             _src: "amfb.ro"
           }))
+
         : [];
 
       const dot = document.getElementById("statusDot");
