@@ -2,1010 +2,379 @@
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#060b16" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ATC Champion" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ATC Champion</title>
   <style>
-    :root {
-      --bg-0: #060b16;
-      --bg-1: #0c172b;
-      --border: rgba(255, 255, 255, 0.16);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #22c55e;
-      --accent-glow: rgba(34, 197, 94, 0.35);
-      --danger: #fb7185;
-      --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
-      --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    * {
-      box-sizing: border-box;
-      font-family: "SF Pro Display", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
     body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
       margin: 0;
-      min-height: 100dvh;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 14% 10%, rgba(34, 197, 94, 0.24), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.22), transparent 46%),
-        linear-gradient(165deg, var(--bg-0), var(--bg-1));
-      padding-bottom: 102px;
-      overflow-x: hidden;
+      padding: 20px;
     }
-    .blob {
-      position: fixed; pointer-events: none; z-index: 0; border-radius: 999px;
-      filter: blur(72px); opacity: 0.36; animation: drift 14s ease-in-out infinite alternate;
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
     }
-    .blob.a { width: 240px; height: 240px; top: 10%; left: -80px; background: #16a34a; }
-    .blob.b { width: 260px; height: 260px; bottom: 16%; right: -90px; background: #2563eb; animation-delay: -6s; }
-    @keyframes drift {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(14px, -20px, 0) scale(1.08); }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
     }
-
-    .glass {
-      position: relative;
-      background: linear-gradient(150deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
-      backdrop-filter: blur(24px) saturate(175%);
-      -webkit-backdrop-filter: blur(24px) saturate(175%);
-      border: 1px solid var(--border);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    .countdown {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: #1e293b;
+      padding: 10px 16px;
+      border-radius: 10px;
     }
-
-    @keyframes viewIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .controls, .card {
+      background: #1e293b;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
     }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .view-section:not(.hidden) { animation: viewIn 0.28s var(--ease-smooth) both; }
-    .shake { animation: shake 0.32s var(--ease-smooth); }
-
-    #authScreen {
-      position: relative; z-index: 50;
-      min-height: 100dvh; display: grid; place-items: center; padding: 20px;
+    input, button {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      font-size: 0.95rem;
     }
-    .auth-card { width: 100%; max-width: 420px; border-radius: 28px; padding: 24px; display: grid; gap: 16px; }
-    .auth-head { display: flex; align-items: center; gap: 12px; }
-    .auth-head img { width: 52px; height: 52px; border-radius: 15px; object-fit: cover; }
-    .auth-head h2 { margin: 0; font-size: 1.3rem; }
-    .auth-head p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
-
-    .mode-switch {
-      position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      padding: 4px; border-radius: 16px; background: rgba(2, 6, 23, 0.55); border: 1px solid rgba(255,255,255,0.12);
+    input {
+      background: #0f172a;
+      color: #f8fafc;
+      flex: 1 1 140px;
     }
-    .mode-thumb {
-      position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 3);
-      border-radius: 12px; background: rgba(34, 197, 94, 0.32);
-      border: 1px solid rgba(134, 239, 172, 0.45); transition: transform 0.32s var(--ease-spring); pointer-events: none;
-    }
-    .mode-btn {
-      position: relative; z-index: 1; background: transparent; border: none; color: var(--muted);
-      font-weight: 800; font-size: 0.83rem; padding: 10px 6px; border-radius: 12px; cursor: pointer;
-    }
-    .mode-btn.active { color: #fff; }
-
-    .form-grid { display: grid; gap: 11px; }
-    label { font-size: 0.79rem; color: var(--muted); display: grid; gap: 5px; font-weight: 700; }
-    input, select, textarea {
-      width: 100%; border-radius: 14px; padding: 11px 13px; font-size: 0.95rem;
-      color: var(--text); background: rgba(2, 6, 23, 0.58); border: 1px solid rgba(255,255,255,0.15); outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: rgba(74, 222, 128, 0.85); }
-
-    #appShell { position: relative; z-index: 10; }
-    header {
-      position: sticky; top: 0; z-index: 25;
-      padding: 12px 16px; display: flex; flex-direction: column; gap: 10px;
-      border-radius: 0 0 22px 22px;
-    }
-    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    h1 { margin: 0; font-size: 1.04rem; display: flex; align-items: center; gap: 8px; }
-    .brand-logo { width: 30px; height: 30px; border-radius: 9px; object-fit: cover; }
-    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; }
-    .status-dot.ok { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
-    .role-chip {
-      font-size: 0.68rem; font-weight: 900; padding: 3px 8px; border-radius: 999px;
-      background: rgba(250, 204, 21, 0.22); border: 1px solid rgba(250, 204, 21, 0.5); color: #fef08a;
-    }
-    .role-chip.basic { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); color: #e2e8f0; }
-    .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .sync-btn {
-      background: rgba(255,255,255,0.12); color: var(--text); border: 1px solid var(--border);
-      border-radius: 12px; padding: 7px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-    }
-    .admin-pill-btn {
-      background: linear-gradient(135deg, #4ade80, #16a34a); color: #052e16; border: none;
-      border-radius: 12px; padding: 7px 11px; font-size: 0.8rem; font-weight: 900; cursor: pointer;
-    }
-
-    .container { padding: 14px 16px; max-width: 640px; margin: 0 auto; display: grid; gap: 12px; }
-    .hero { border-radius: 24px; padding: 18px; display: grid; gap: 12px; }
-    .hero-title { font-size: 1.24rem; font-weight: 850; }
-    .cd-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .cd-box {
-      border-radius: 14px; padding: 10px 4px; text-align: center;
-      background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(255,255,255,0.13);
-    }
-    .cd-val { font-size: 1.15rem; font-weight: 900; color: #86efac; }
-    .cd-lbl { font-size: 0.68rem; color: var(--muted); }
-
-    .tabs {
-      position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 16px;
-      background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(255,255,255,0.12);
-    }
-    .tab-thumb {
-      position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 3);
-      border-radius: 12px; background: rgba(34, 197, 94, 0.32); border: 1px solid rgba(134,239,172,0.45);
-      transition: transform 0.3s var(--ease-spring); pointer-events: none;
-    }
-    .tab {
-      position: relative; z-index: 1; flex: 1; padding: 9px 6px; border: none; background: transparent;
-      color: var(--muted); font-size: 0.84rem; font-weight: 800; cursor: pointer;
-    }
-    .tab.active { color: #fff; }
-
-    .card { border-radius: 22px; padding: 15px; display: grid; gap: 9px; }
-    .card.pending-return { border-style: dashed; background: rgba(15, 23, 42, 0.45); }
-    .match-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
-      background: rgba(34, 197, 94, 0.24); border: 1px solid rgba(134, 239, 172, 0.45); color: #dcfce7;
-    }
-    .pill-2014 { background: rgba(56, 189, 248, 0.24); border-color: rgba(125, 211, 252, 0.48); color: #e0f2fe; }
-    .pill-half { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.22); color: #f8fafc; }
-    .score-badge {
-      padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 900;
-      background: rgba(250, 204, 21, 0.2); border: 1px solid rgba(250, 204, 21, 0.48); color: #fef08a;
-    }
-    .match-title { font-size: 1.02rem; font-weight: 800; }
-    .match-meta { color: var(--muted); font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 10px; }
-    .scorers-list { font-size: 0.82rem; color: #bbf7d0; }
-
-    table.stats-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    table.stats-table th, table.stats-table td {
-      padding: 9px 6px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    table.stats-table th { color: var(--muted); font-size: 0.76rem; }
-    table.stats-table td:first-child, table.stats-table th:first-child { text-align: left; }
-
-    button.primary {
-      width: 100%; border: none; border-radius: 15px; padding: 12px; font-size: 0.94rem; font-weight: 850;
-      color: #052e16; background: linear-gradient(135deg, #4ade80, #22c55e);
-      box-shadow: 0 8px 22px var(--accent-glow); cursor: pointer;
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
     }
     button.secondary {
-      width: 100%; border-radius: 15px; padding: 11px; font-size: 0.9rem; font-weight: 700;
-      color: var(--text); background: rgba(255,255,255,0.12); border: 1px solid var(--border); cursor: pointer;
+      background: #334155;
     }
-    .sub-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .links { display: grid; gap: 8px; }
-    .links a {
-      display: block; text-align: center; text-decoration: none; color: #bbf7d0;
-      background: rgba(22, 101, 52, 0.34); border: 1px solid rgba(134, 239, 172, 0.35);
-      border-radius: 15px; padding: 11px; font-weight: 700; font-size: 0.88rem;
+    button.danger {
+      background: #dc2626;
+      padding: 6px 10px;
+      font-size: 0.85rem;
     }
-
-    .bottom-nav {
-      position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 35;
-      max-width: 620px; margin: 0 auto; border-radius: 26px;
-      display: flex; justify-content: space-around; align-items: center; padding: 8px 6px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
     }
-    .nav-item {
-      background: none; border: none; color: var(--muted); font-size: 0.72rem; font-weight: 700;
-      display: grid; justify-items: center; gap: 2px; padding: 6px 8px; cursor: pointer;
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #334155;
+      text-align: left;
     }
-    .nav-item.active { color: #86efac; }
-    .hidden { display: none !important; }
-    .muted { color: var(--muted); font-size: 0.82rem; }
-    .err { color: #fda4af; font-size: 0.83rem; font-weight: 700; }
-    .ok { color: #86efac; font-size: 0.83rem; font-weight: 700; }
+    .muted {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
-  <div class="blob a"></div>
-  <div class="blob b"></div>
-
-  <!-- AUTH -->
-  <section id="authScreen">
-    <div class="glass auth-card" id="authCard">
-      <div class="auth-head">
-        <img src="./icon.svg" alt="ATC Champion" />
-        <div>
-          <h2>ATC Champion</h2>
-          <p>Cont club • AMFB 2014 & 2015</p>
-        </div>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 style="margin:0;">ATC Champion</h1>
+        <div class="muted" id="status-text">Se încarcă datele...</div>
       </div>
-
-      <div class="mode-switch">
-        <div class="mode-thumb" id="modeThumb"></div>
-        <button class="mode-btn active" data-mode="login" type="button">Log In</button>
-        <button class="mode-btn" data-mode="signup" type="button">Sign Up</button>
-        <button class="mode-btn" data-mode="admin" type="button">Admins</button>
-      </div>
-
-      <form id="authForm" class="form-grid">
-        <div id="userFields" class="form-grid">
-          <label id="nameField" class="hidden">Nume
-            <input id="authName" type="text" placeholder="ex. (numele tau)" />
-          </label>
-          <label>Email
-            <input id="authEmail" type="email" inputmode="email" placeholder="ex. nume@yahoo.com" />
-          </label>
-          <label>Parola cont
-            <input id="authPassword" type="password" placeholder="Minim 6 caractere" />
-          </label>
-        </div>
-        <label id="adminPassField" class="hidden">Parola Admins
-          <input id="authAdminPass" type="password" placeholder="Parola admin" />
-        </label>
-        <div id="authMsg" class="hidden"></div>
-        <button id="authSubmit" class="primary" type="submit">Log In</button>
-      </form>
+      <div class="countdown" id="countdown">00:00:00</div>
     </div>
-  </section>
 
-  <!-- APP -->
-  <div id="appShell" class="hidden">
-    <header class="glass">
-      <div class="header-top">
-        <h1>
-          <span id="statusDot" class="status-dot"></span>
-          <img src="./icon.svg" alt="ATC Champion" class="brand-logo" />
-          <span>ATC Champion</span>
-          <span id="roleChip" class="role-chip basic">BASIC</span>
-        </h1>
-        <div class="header-actions">
-          <button id="adminAddQuickBtn" class="admin-pill-btn hidden" data-view="viewAdminAdd" type="button">+ Meci</button>
-          <button id="adminScoreQuickBtn" class="sync-btn hidden" data-view="viewAdminScore" type="button">Scor</button>
-        </div>
+    <div class="controls">
+      <div class="row">
+        <input id="home-team" type="text" placeholder="Echipa gazdă" />
+        <input id="home-score" type="number" min="0" placeholder="Goluri gazdă" />
+        <input id="away-team" type="text" placeholder="Echipa oaspete" />
+        <input id="away-score" type="number" min="0" placeholder="Goluri oaspete" />
+        <button id="btn-add-match" type="button">Adaugă meci</button>
       </div>
-      <div class="header-actions">
-        <button class="sync-btn" id="syncBtn" type="button">Actualizeaza</button>
+      <div class="row" style="margin-bottom:0;">
+        <input id="countdown-minutes" type="number" min="1" placeholder="Minute countdown (ex. 90)" />
+        <button id="btn-set-countdown" type="button" class="secondary">Setează countdown</button>
+        <button id="btn-clear-countdown" type="button" class="secondary">Oprește countdown</button>
+        <button id="btn-export-json" type="button">Exportă data.json</button>
       </div>
-    </header>
+    </div>
 
-    <main class="container">
-      <!-- ACASA -->
-      <section id="viewHome" class="view-section">
-        <div class="glass hero">
-          <div class="hero-title" id="welcomeTitle">Bine ai venit</div>
-          <div id="syncInfo" class="muted">Sincronizare locala</div>
-          <div class="muted" style="font-weight:700; color:#e2e8f0;">Countdown retur — 6 martie 2027 (primul meci 2014)</div>
-          <div class="cd-grid">
-            <div class="cd-box"><div class="cd-val" id="cdMonths">0</div><div class="cd-lbl">Luni</div></div>
-            <div class="cd-box"><div class="cd-val" id="cdDays">0</div><div class="cd-lbl">Zile</div></div>
-            <div class="cd-box"><div class="cd-val" id="cdHours">0</div><div class="cd-lbl">Ore</div></div>
-            <div class="cd-box"><div class="cd-val" id="cdMins">0</div><div class="cd-lbl">Min</div></div>
-            <div class="cd-box"><div class="cd-val" id="cdSecs">0</div><div class="cd-lbl">Sec</div></div>
-          </div>
-        </div>
-        <div id="nextMatchBox" style="display:grid; gap:10px;"></div>
-      </section>
+    <div class="card">
+      <h2 style="margin-top:0;">Clasament</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Echipă</th>
+            <th>M</th>
+            <th>Pct</th>
+          </tr>
+        </thead>
+        <tbody id="standings-body"></tbody>
+      </table>
+    </div>
 
-      <!-- MECIURI -->
-      <section id="viewMatches" class="view-section hidden">
-        <div class="tabs">
-          <div class="tab-thumb" id="tabThumb"></div>
-          <button class="tab active" data-cat="ALL" type="button">Toate</button>
-          <button class="tab" data-cat="2015 S1" type="button">2015 S1</button>
-          <button class="tab" data-cat="2014 S1" type="button">2014 S1</button>
-        </div>
-        <div id="matchList" style="display:grid; gap:10px;"></div>
-      </section>
-
-      <!-- RETUR -->
-      <section id="viewReturn" class="view-section hidden">
-        <div id="returnList" style="display:grid; gap:10px;"></div>
-      </section>
-
-      <!-- CLASAMENT / STATISTICI -->
-      <section id="viewStats" class="view-section hidden">
-        <div class="tabs">
-          <div class="tab-thumb" id="statsThumb"></div>
-          <button class="tab active" data-stats-cat="ALL" type="button">Toate</button>
-          <button class="tab" data-stats-cat="2015 S1" type="button">2015 S1</button>
-          <button class="tab" data-stats-cat="2014 S1" type="button">2014 S1</button>
-        </div>
-        <div class="glass card">
-          <div style="font-weight:800;">Bilant goluri si rezultate</div>
-          <table class="stats-table">
-            <thead>
-              <tr>
-                <th>Grupa</th>
-                <th>GD</th>
-                <th>GP</th>
-                <th>V</th>
-                <th>E</th>
-                <th>Î</th>
-              </tr>
-            </thead>
-            <tbody id="statsBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ADMIN: ADAUGA MECI -->
-      <section id="viewAdminAdd" class="view-section hidden">
-        <div class="sub-nav">
-          <button class="primary" data-view="viewAdminAdd" type="button">Adauga meci</button>
-          <button class="secondary" data-view="viewAdminScore" type="button">Scor & Marcatori</button>
-        </div>
-        <div class="glass card">
-          <form id="addForm" class="form-grid">
-            <label>Categorie
-              <select id="cat">
-                <option value="2015 S1">2015 Seria 1</option>
-                <option value="2014 S1">2014 Seria 1</option>
-              </select>
-            </label>
-            <label>Parte campionat
-              <select id="half">
-                <option value="Tur">Tur</option>
-                <option value="Retur">Retur</option>
-              </select>
-            </label>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-              <label>Data <input id="date" type="date" required /></label>
-              <label>Ora <input id="time" type="time" value="11:00" required /></label>
-            </div>
-            <label>Adversar <input id="opponent" type="text" placeholder="ex. CSA Steaua" required /></label>
-            <label>Baza <input id="venue" type="text" value="Coresi" /></label>
-            <button type="submit" class="primary">Salveaza meciul</button>
-          </form>
-        </div>
-        <div class="glass card">
-          <div style="font-weight:800;">Import rapid (cate un meci pe linie)</div>
-          <textarea id="bulkInput" rows="3" placeholder="2014 S1 | 2027-03-06 | 11:00 | Adversar | Coresi"></textarea>
-          <button type="button" class="secondary" id="importBtn">Importa liniile</button>
-        </div>
-      </section>
-
-      <!-- ADMIN: SCOR & MARCATORI -->
-      <section id="viewAdminScore" class="view-section hidden">
-        <div class="sub-nav">
-          <button class="secondary" data-view="viewAdminAdd" type="button">Adauga meci</button>
-          <button class="primary" data-view="viewAdminScore" type="button">Scor & Marcatori</button>
-        </div>
-        <div class="glass card">
-          <form id="scoreForm" class="form-grid">
-            <label>Selecteaza meciul
-              <select id="scoreMatchSelect" required></select>
-            </label>
-            <div id="scoreInputsWrap" class="form-grid">
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                <label>Goluri ATC Champion (GD)
-                  <input id="goalsFor" type="number" min="0" value="0" />
-                </label>
-                <label>Goluri primite (GP)
-                  <input id="goalsAgainst" type="number" min="0" value="0" />
-                </label>
-              </div>
-              <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;">
-                <label>Marcator ATC Champion
-                  <input id="scorerName" type="text" placeholder="ex. (numele tau)" />
-                </label>
-                <label>Minutul
-                  <input id="scorerMin" type="text" placeholder="ex. 14'" />
-                </label>
-              </div>
-            </div>
-            <button id="scoreSubmitBtn" type="submit" class="primary">Salveaza scorul si marcatorul</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- OPTIUNI -->
-      <section id="viewMore" class="view-section hidden">
-        <div class="glass card" style="gap:10px;">
-          <label>URL sincronizare globala (JSON endpoint / Worker)
-            <input id="globalApiInput" type="url" placeholder="https://..." />
-          </label>
-          <button class="secondary" id="saveGlobalApiBtn" type="button">Salveaza URL global</button>
-          <button class="primary" id="enableNotifBtn" type="button">Activeaza notificari zilnice (18:00)</button>
-          <div id="notifStatus" class="muted" style="text-align:center;">Notificari: neverificate</div>
-          <button class="secondary" id="copyWa" type="button">Copiaza program pt WhatsApp</button>
-          <button class="secondary" id="exportIcs" type="button">Exporta memento Vineri 09:00 (.ics)</button>
-          <button class="secondary" id="resetCacheBtn" type="button">Goleste cache si reincarca app</button>
-          <button class="secondary" id="clearLocal" type="button" style="color:#fda4af;">Sterge meciurile manuale</button>
-          <button class="secondary" id="logoutBtn" type="button" style="color:#fde047;">Deconectare</button>
-        </div>
-        <div class="glass card links">
-          <a href="https://amfb.ro/competitii/campionat-minifotbal/2015-seria1/" target="_blank" rel="noopener">Deschide AMFB 2015 Seria 1</a>
-          <a href="https://amfb.ro/competitii/campionat-minifotbal/2014-seria1/" target="_blank" rel="noopener">Deschide AMFB 2014 Seria 1</a>
-        </div>
-      </section>
-    </main>
-
-    <nav class="glass bottom-nav">
-      <button class="nav-item active" data-view="viewHome" type="button"><span>🏠</span><span>Acasa</span></button>
-      <button class="nav-item" data-view="viewMatches" type="button"><span>⚽</span><span>Meciuri</span></button>
-      <button class="nav-item" data-view="viewReturn" type="button"><span>🔁</span><span>Retur</span></button>
-      <button class="nav-item" data-view="viewStats" type="button"><span>📊</span><span>Clasament</span></button>
-      <button class="nav-item" data-view="viewMore" type="button"><span>⚙️</span><span>Optiuni</span></button>
-    </nav>
+    <div class="card">
+      <h2 style="margin-top:0;">Meciuri</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Gazde</th>
+            <th>Scor</th>
+            <th>Oaspeți</th>
+            <th>Acțiuni</th>
+          </tr>
+        </thead>
+        <tbody id="matches-body"></tbody>
+      </table>
+    </div>
   </div>
 
   <script>
-    const LOCAL_KEY = "champion_amfb_local_v3";
-    const REMOTE_KEY = "champion_amfb_remote_v2";
-    const USERS_KEY = "champion_amfb_users_v3";
-    const SESSION_KEY = "champion_amfb_session_v3";
-    const SCORES_KEY = "champion_amfb_scores_v1";
-    const DAILY_NOTIF_KEY = "champion_amfb_daily_18_v1";
-    const GLOBAL_API_KEY = "champion_amfb_global_api_v1";
-    const DEFAULT_GLOBAL_API_URL = "";
-    const ADMIN_PASS = "zapakitat1";
-    const RETUR_START = new Date(2027, 2, 6, 9, 0, 0);
-
-    let authMode = "login";
-    let currentFilter = "ALL";
-    let statsFilter = "ALL";
-    let swRegistration = null;
-
-    const BLOCKED_LOCAL_PARTS = new Set(["test", "admin", "aaa", "bbb", "ccc", "asd", "qwe", "123", "fake", "temp"]);
-    const FALLBACK_DATES = {
-      "2014 S1": {
-        "csu stiinta bucuresti": "05.09.2026", "css 1": "12.09.2026", "lps mircea eliade": "19.09.2026",
-        "juniorii viitorului": "26.09.2026", "as new stars football club": "03.10.2026", "arsenal sport": "10.10.2026",
-        "acs herea fa": "17.10.2026", "fc new champion": "24.10.2026", "fc danilescu": "31.10.2026",
-        "acs all stars": "07.11.2026", "acs victoria 2010": "14.11.2026", "cs aif adrian mutu": "21.11.2026",
-        "real cadet": "28.11.2026", "fc fcsb": "05.12.2026", "fc rapid 1923 sa": "12.12.2026"
-      },
-      "2015 S1": {
-        "fc fcsb": "06.09.2026", "acs sport team bucuresti": "13.09.2026", "fc rapid 1923 sa": "20.09.2026",
-        "csu stiinta bucuresti": "27.09.2026", "cs oxigen bucuresti": "04.10.2026", "cs dinamo bucuresti": "11.10.2026",
-        "fc sfr": "18.10.2026", "acs all stars": "25.10.2026", "fc new champion": "01.11.2026",
-        "as new stars football club": "08.11.2026", "juniorii viitorului": "15.11.2026", "asterra": "22.11.2026",
-        "acs herea fa": "29.11.2026", "acs super star junior 2020": "06.12.2026", "csa steaua": "13.12.2026"
-      }
+    const STORAGE_KEY = "atc_champion_local_state";
+    let clubState = {
+      scores: {},
+      manualMatches: [],
+      countdownEndAt: null,
+      updated_at: ""
     };
+    let countdownTimer = null;
 
-    const getLocal = () => JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
-    const setLocal = (r) => localStorage.setItem(LOCAL_KEY, JSON.stringify(r));
-    const getRemote = () => JSON.parse(localStorage.getItem(REMOTE_KEY) || "null");
-    const getUsers = () => JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
-    const setUsers = (u) => localStorage.setItem(USERS_KEY, JSON.stringify(u));
-    const getSession = () => JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-    const setSession = (s) => localStorage.setItem(SESSION_KEY, JSON.stringify(s));
-    const getScores = () => JSON.parse(localStorage.getItem(SCORES_KEY) || "{}");
-    const setScores = (s) => localStorage.setItem(SCORES_KEY, JSON.stringify(s));
-    const getGlobalApiUrl = () => (localStorage.getItem(GLOBAL_API_KEY) || DEFAULT_GLOBAL_API_URL).trim();
-
-    function validateAnyEmail(email) {
-      const clean = email.trim().toLowerCase();
-      if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(clean)) {
-        return "Introdu o adresa de email valida.";
-      }
-      const [localPart, domain] = clean.split("@");
-      const tld = domain.split(".").pop();
-      if (localPart.length < 2 || domain.length < 4 || tld.length < 2) return "Email incomplet.";
-      if (BLOCKED_LOCAL_PARTS.has(localPart)) return "Foloseste o adresa de email reala.";
-      return "";
+    function normalizeState(raw) {
+      return {
+        scores: raw && typeof raw.scores === "object" && raw.scores !== null ? raw.scores : {},
+        manualMatches: Array.isArray(raw?.manualMatches) ? raw.manualMatches : [],
+        countdownEndAt: typeof raw?.countdownEndAt === "string" ? raw.countdownEndAt : null,
+        updated_at: typeof raw?.updated_at === "string" ? raw.updated_at : ""
+      };
     }
 
-    async function hashPass(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    function showAuthMsg(text, isErr = true) {
-      const el = document.getElementById("authMsg");
-      el.textContent = text;
-      el.className = isErr ? "err" : "ok";
-      el.classList.remove("hidden");
-      if (isErr) {
-        const card = document.getElementById("authCard");
-        card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
-      }
-    }
-
-    function setAuthMode(mode) {
-      authMode = mode;
-      const modes = ["login", "signup", "admin"];
-      document.getElementById("modeThumb").style.transform = `translateX(${Math.max(0, modes.indexOf(mode)) * 100}%)`;
-      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
-      const isAdminMode = mode === "admin";
-      document.getElementById("userFields").classList.toggle("hidden", isAdminMode);
-      document.getElementById("nameField").classList.toggle("hidden", mode !== "signup");
-      document.getElementById("adminPassField").classList.toggle("hidden", !isAdminMode);
-      document.getElementById("authEmail").required = !isAdminMode;
-      document.getElementById("authPassword").required = !isAdminMode;
-      document.getElementById("authAdminPass").required = isAdminMode;
-      document.getElementById("authMsg").classList.add("hidden");
-      document.getElementById("authSubmit").textContent =
-        isAdminMode ? "Intra Admin" : mode === "signup" ? "Creeaza cont" : "Log In";
-    }
-
-    function applySession() {
-      const s = getSession();
-      document.getElementById("authScreen").classList.toggle("hidden", Boolean(s));
-      document.getElementById("appShell").classList.toggle("hidden", !s);
-      if (!s) return;
-      const isAdmin = s.role === "admin";
-      const chip = document.getElementById("roleChip");
-      chip.textContent = isAdmin ? "ADMIN" : "BASIC";
-      chip.classList.toggle("basic", !isAdmin);
-      document.getElementById("adminAddQuickBtn").classList.toggle("hidden", !isAdmin);
-      document.getElementById("adminScoreQuickBtn").classList.toggle("hidden", !isAdmin);
-      if (!isAdmin && (!document.getElementById("viewAdminAdd").classList.contains("hidden") || !document.getElementById("viewAdminScore").classList.contains("hidden"))) {
-        switchView("viewHome");
-      }
-      document.getElementById("welcomeTitle").textContent = `${s.name || s.email}`;
-    }
-
-    function switchView(viewId) {
-      const s = getSession();
-      if ((viewId === "viewAdminAdd" || viewId === "viewAdminScore") && (!s || s.role !== "admin")) return;
-      document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === viewId));
-      ["viewHome", "viewMatches", "viewReturn", "viewStats", "viewAdminAdd", "viewAdminScore", "viewMore"].forEach((id) => {
-        const sec = document.getElementById(id);
-        const show = id === viewId;
-        sec.classList.toggle("hidden", !show);
-        if (show) { sec.style.animation = "none"; void sec.offsetWidth; sec.style.animation = "viewIn 0.28s var(--ease-smooth) both"; }
-      });
-    }
-
-    function toRoDate(v) {
-      if (!v) return "";
-      const s = String(v).trim();
-      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (iso) return `${iso[3]}.${iso[2]}.${iso[1]}`;
-      const ro = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);
-      if (ro) return `${ro[1].padStart(2,"0")}.${ro[2].padStart(2,"0")}.${ro[3].length===2?"20"+ro[3]:ro[3]}`;
-      return "";
-    }
-
-    function toIsoSortKey(v) {
-      const ro = toRoDate(v);
-      if (!ro) return "9999-99-99";
-      const [d, m, y] = ro.split(".");
-      return `${y}-${m}-${d}`;
-    }
-
-    function extractDateAndTime(r) {
-      const rawText = `${r.raw || ""} ${r.opponent || ""}`;
-      let cand = r.match_date || r.date_raw || r.date_iso || r.date ||
-        (rawText.match(/\b(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b/)?.[0] || "");
-      let dateRo = toRoDate(cand);
-      if (!dateRo && !r.pending_return) {
-        const map = FALLBACK_DATES[r.cat || "2015 S1"] || {};
-        const low = rawText.toLowerCase();
-        for (const [team, dt] of Object.entries(map)) {
-          if (low.includes(team)) { dateRo = dt; break; }
+    async function loadClubState() {
+      let remoteState = normalizeState(null);
+      try {
+        const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          remoteState = normalizeState(await res.json());
         }
-      }
-      let timeStr = r.time || "";
-      if (!timeStr) {
-        const tm = rawText.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-        if (tm) timeStr = `${tm[1].padStart(2,"0")}:${tm[2]}`;
-      }
-      return { dateRo, sortKey: toIsoSortKey(dateRo), time: timeStr };
-    }
-
-    function buildMatchId(m) {
-      return `${m.cat}|${m.half || "Tur"}|${m.sortKey}|${m.opponent}|${m.time || ""}`;
-    }
-
-    function getAllMatches() {
-      const scores = getScores();
-      const localRows = getLocal().map((r, i) => {
-        const base = { ...r, ...extractDateAndTime(r), half: r.half || "Tur", _src: "manual", _idx: i };
-        const id = buildMatchId(base);
-        return { ...base, id, scoreData: scores[id] || null };
-      });
-      const remoteObj = getRemote();
-      const remoteRows = (remoteObj && Array.isArray(remoteObj.matches))
-        ? remoteObj.matches
-            .filter((r) => r.pending_return || /champion/i.test(`${r.raw || ""} ${r.opponent || ""}`))
-            .map((r) => {
-              const base = {
-                cat: r.cat || "2015 S1", half: r.half || (r.pending_return ? "Retur" : "Tur"),
-                stage: r.stage || "", opponent: r.opponent || r.raw || "Meci AMFB",
-                venue: r.venue || "Coresi", pending_return: Boolean(r.pending_return),
-                ...extractDateAndTime(r), _src: "amfb.ro"
-              };
-              const id = buildMatchId(base);
-              return { ...base, id, scoreData: scores[id] || null };
-            })
-        : [];
-      return [...remoteRows, ...localRows];
-    }
-
-    function renderCard(r, prefix = "") {
-      const catClass = r.cat.startsWith("2014") ? "pill-2014" : "";
-      if (r.pending_return) {
-        return `
-          <div class="glass card pending-return">
-            <div class="match-top">
-              <div class="badges"><span class="pill ${catClass}">${r.cat}</span><span class="pill pill-half">Retur</span></div>
-              <span class="muted">amfb.ro</span>
-            </div>
-            <div class="match-title">Retur neafisat inca!</div>
-            <div class="match-meta"><span>Baza: ${r.venue || "Coresi"}</span></div>
-          </div>`;
-      }
-      const sc = r.scoreData;
-      const scorersHtml = sc && sc.scorers && sc.scorers.length
-        ? `<div class="scorers-list">Marcatori: ${sc.scorers.map((x) => `${x.name}${x.min ? ` (${x.min})` : ""}`).join(", ")}</div>`
-        : "";
-      return `
-        <div class="glass card">
-          <div class="match-top">
-            <div class="badges">
-              ${prefix ? `<span class="pill pill-half">${prefix}</span>` : ""}
-              <span class="pill ${catClass}">${r.cat}</span>
-              <span class="pill pill-half">${r.half || "Tur"}</span>
-            </div>
-            ${sc ? `<span class="score-badge">${sc.gf} - ${sc.ga}</span>` : `<span class="muted">amfb.ro</span>`}
-          </div>
-          <div class="match-title">${r._src === "manual" ? `ATC Champion vs ${r.opponent}` : r.opponent}</div>
-          <div class="match-meta">
-            <span>Data: ${r.dateRo || "Data nepublicata pe AMFB"}</span>
-            ${r.time ? `<span>Ora ${r.time}</span>` : ""}
-            <span>Baza: ${r.venue || "Coresi"}</span>
-          </div>
-          ${scorersHtml}
-        </div>`;
-    }
-
-    function renderStats() {
-      const matches = getAllMatches().filter((m) => !m.pending_return && m.scoreData);
-      const cats = statsFilter === "ALL" ? ["2015 S1", "2014 S1"] : [statsFilter];
-      const rowsHtml = cats.map((cat) => {
-        const list = matches.filter((m) => m.cat === cat);
-        let gd = 0, gp = 0, v = 0, e = 0, i = 0;
-        for (const m of list) {
-          const x = Number(m.scoreData.gf) || 0;
-          const y = Number(m.scoreData.ga) || 0;
-          gd += x; gp += y;
-          if (x > y) v++; else if (x === y) e++; else i++;
-        }
-        return `<tr><td><strong>${cat}</strong></td><td>${gd}</td><td>${gp}</td><td>${v}</td><td>${e}</td><td>${i}</td></tr>`;
-      }).join("");
-      document.getElementById("statsBody").innerHTML = rowsHtml;
-    }
-
-    function syncScoreFormState() {
-      const val = document.getElementById("scoreMatchSelect").value;
-      const isNone = val === "__NONE__";
-      document.getElementById("scoreInputsWrap").classList.toggle("hidden", isNone);
-      document.getElementById("scoreSubmitBtn").textContent = isNone
-        ? "Anuleaza scorul selectat"
-        : "Salveaza scorul si marcatorul";
-    }
-
-    function populateScoreSelect() {
-      const sel = document.getElementById("scoreMatchSelect");
-      const prevVal = sel.value;
-      const matches = getAllMatches().filter((m) => !m.pending_return);
-      sel.innerHTML =
-        `<option value="__NONE__">Niciun meci (anuleaza scorul)</option>` +
-        matches.map((m) => {
-          const sc = m.scoreData ? ` [${m.scoreData.gf}-${m.scoreData.ga}]` : "";
-          return `<option value="${m.id}">${m.cat} • ${m.half} • ${m.opponent}${sc}</option>`;
-        }).join("");
-      if (prevVal && [...sel.options].some((o) => o.value === prevVal)) sel.value = prevVal;
-      syncScoreFormState();
-    }
-
-    function render() {
-      const all = getAllMatches();
-      const tur = all.filter((m) => !m.pending_return && m.half !== "Retur")
-        .sort((a, b) => `${a.sortKey} ${a.time||""}`.localeCompare(`${b.sortKey} ${b.time||""}`));
-
-      const todayIso = new Date().toISOString().slice(0, 10);
-      const nextCards = ["2015 S1", "2014 S1"].map((cat) => {
-        const list = tur.filter((m) => m.cat === cat);
-        const nxt = list.find((m) => m.sortKey >= todayIso) || list[list.length - 1];
-        return nxt ? renderCard(nxt, `Urmatorul ${cat}`) : "";
-      }).filter(Boolean);
-      document.getElementById("nextMatchBox").innerHTML = nextCards.join("");
-
-      const filteredTur = tur.filter((m) => currentFilter === "ALL" || m.cat === currentFilter);
-      document.getElementById("matchList").innerHTML = filteredTur.length
-        ? filteredTur.map((m) => renderCard(m)).join("")
-        : `<div class="glass card muted">Niciun meci.</div>`;
-
-      const ret = all.filter((m) => (m.pending_return || m.half === "Retur") && (currentFilter === "ALL" || m.cat === currentFilter));
-      document.getElementById("returnList").innerHTML = ret.length
-        ? ret.map((m) => renderCard(m)).join("")
-        : `<div class="glass card pending-return"><div class="match-title">Retur neafisat inca!</div></div>`;
-
-      const remoteObj = getRemote();
-      const dot = document.getElementById("statusDot");
-      const info = document.getElementById("syncInfo");
-      if (remoteObj && remoteObj.updated_at) {
-        dot.classList.add("ok");
-        if (!info.dataset.manualStatus) info.textContent = "Actualizat: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
+      } catch (err) {
+        console.warn("Nu s-a putut citi data.json:", err);
       }
 
-      renderStats();
-      populateScoreSelect();
+      let localState = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) localState = normalizeState(JSON.parse(raw));
+      } catch (err) {
+        localState = null;
+      }
+
+      if (localState && localState.updated_at && localState.updated_at > remoteState.updated_at) {
+        return localState;
+      }
+      return remoteState;
     }
 
-    function updateCountdown() {
-      const now = new Date();
-      let diff = RETUR_START.getTime() - now.getTime();
-      if (diff < 0) diff = 0;
-      const totalSecs = Math.floor(diff / 1000);
-      const months = Math.floor(totalSecs / (30 * 86400));
-      const remAfterMonths = totalSecs % (30 * 86400);
-      const days = Math.floor(remAfterMonths / 86400);
-      const hours = Math.floor((totalSecs % 86400) / 3600);
-      const mins = Math.floor((totalSecs % 3600) / 60);
-      const secs = totalSecs % 60;
-      document.getElementById("cdMonths").textContent = months;
-      document.getElementById("cdDays").textContent = days;
-      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
-    }
-
-    async function pushGlobalState() {
-      const url = getGlobalApiUrl();
-      if (!url) return false;
+    function saveLocalState(state) {
       const payload = {
-        scores: getScores(),
-        manualMatches: getLocal(),
+        scores: state.scores || {},
+        manualMatches: Array.isArray(state.manualMatches) ? state.manualMatches : [],
+        countdownEndAt: state.countdownEndAt || null,
         updated_at: new Date().toISOString()
       };
-      const res = await fetch(url, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error(`Global PUT HTTP ${res.status}`);
-      return true;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      clubState = payload;
+      return payload;
     }
 
-    async function pullGlobalState() {
-      const url = getGlobalApiUrl();
-      if (!url) return false;
-      const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}cb=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error(`Global GET HTTP ${res.status}`);
-      const data = await res.json();
-      const doc = data?.record || data;
-      if (doc && typeof doc === "object") {
-        if (doc.scores && typeof doc.scores === "object") setScores(doc.scores);
-        if (Array.isArray(doc.manualMatches)) setLocal(doc.manualMatches);
-      }
-      return true;
+    function exportStateJson(state) {
+      const payload = saveLocalState(state);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "data.json";
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
-    async function syncFromServer(manual = false) {
-      const btn = document.getElementById("syncBtn");
-      const info = document.getElementById("syncInfo");
-      btn.disabled = true; btn.textContent = "Actualizez...";
-      try {
-        const res = await fetch(`./matches.json?cb=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          localStorage.setItem(REMOTE_KEY, JSON.stringify(data));
+    function recomputeScores(matches) {
+      const scores = {};
+      for (const m of matches) {
+        const h = (m.home || "").trim();
+        const a = (m.away || "").trim();
+        const hg = Number(m.homeGoals) || 0;
+        const ag = Number(m.awayGoals) || 0;
+        if (!h || !a) continue;
+
+        if (!scores[h]) scores[h] = { played: 0, points: 0 };
+        if (!scores[a]) scores[a] = { played: 0, points: 0 };
+
+        scores[h].played += 1;
+        scores[a].played += 1;
+
+        if (hg > ag) scores[h].points += 3;
+        else if (ag > hg) scores[a].points += 3;
+        else {
+          scores[h].points += 1;
+          scores[a].points += 1;
         }
-        const syncedGlobal = await pullGlobalState().catch(() => false);
-        info.dataset.manualStatus = "1";
-        info.textContent = (syncedGlobal ? "Global actualizat la " : "Local actualizat la ") + new Date().toLocaleTimeString("ro-RO");
-        render();
-        if (manual && swRegistration) await swRegistration.update();
-      } catch (e) {
-        info.dataset.manualStatus = "1";
-        info.textContent = "Eroare: " + e.message;
-      } finally {
-        btn.disabled = false; btn.textContent = "Actualizeaza";
       }
+      return scores;
     }
 
-    async function showMatchNotification(title, body) {
-      if (!("Notification" in window) || Notification.permission !== "granted") return;
-      try {
-        const reg = swRegistration || (await navigator.serviceWorker?.getRegistration?.());
-        if (reg && reg.showNotification) { await reg.showNotification(title, { body, icon: "./icon.svg" }); return; }
-      } catch (_) {}
-      try { new Notification(title, { body, icon: "./icon.svg" }); } catch (_) {}
-    }
+    function renderStandings() {
+      const tbody = document.getElementById("standings-body");
+      const entries = Object.entries(clubState.scores || {}).sort(
+        (a, b) => (b[1].points - a[1].points) || (b[1].played - a[1].played) || a[0].localeCompare(b[0])
+      );
 
-    async function triggerDaily18Notification(forceTest = false) {
-      if (!("Notification" in window) || Notification.permission !== "granted") return;
-      const now = new Date();
-      const todayIso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-      if (!forceTest && localStorage.getItem(DAILY_NOTIF_KEY) === todayIso) return;
-      const t = new Date(); t.setDate(t.getDate() + 1);
-      const tomIso = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
-      const tomMatches = getAllMatches().filter((m) => !m.pending_return && m.sortKey === tomIso);
-      if (tomMatches.length) {
-        for (const m of tomMatches) {
-          await showMatchNotification(`ATC Champion • ${m.cat}`, `maine ai meci cu ${m.opponent}, ${m.time || "ora nepublicata"}, ${m.dateRo || toRoDate(tomIso)}, si baza ''${m.venue || "Coresi"}''`);
-        }
-      } else {
-        await showMatchNotification("ATC Champion • 18:00", `Verificare zilnica (${toRoDate(todayIso)}): nu ai meci maine.`);
-      }
-      if (!forceTest) localStorage.setItem(DAILY_NOTIF_KEY, todayIso);
-    }
-
-    document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setAuthMode(b.dataset.mode)));
-
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (authMode === "admin") {
-        const adminPass = document.getElementById("authAdminPass").value;
-        if (adminPass !== ADMIN_PASS) return showAuthMsg("Parola Admins este gresita.");
-        setSession({ email: "admin@club", name: "Admin", role: "admin" });
-        applySession(); render(); return;
-      }
-
-      const email = document.getElementById("authEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("authPassword").value;
-      const name = document.getElementById("authName").value.trim();
-      const err = validateAnyEmail(email);
-      if (err) return showAuthMsg(err);
-      if (pass.length < 6) return showAuthMsg("Parola trebuie sa aiba minim 6 caractere.");
-
-      const users = getUsers();
-      const passHash = await hashPass(pass);
-      if (authMode === "signup") {
-        if (users[email]) return showAuthMsg("Contul exista deja.");
-        users[email] = { name: name || email.split("@")[0], passHash };
-        setUsers(users);
-        setSession({ email, name: users[email].name, role: "basic" });
-        applySession(); render(); return;
-      }
-      const acc = users[email];
-      if (!acc) return showAuthMsg("Nu exista cont cu acest email. Fa Sign Up.");
-      if (acc.passHash !== passHash) return showAuthMsg("Parola contului este gresita.");
-      setSession({ email, name: acc.name, role: "basic" });
-      applySession(); render();
-    });
-
-    document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
-
-    const tabOrder = ["ALL", "2015 S1", "2014 S1"];
-    document.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
-      document.querySelectorAll("[data-cat]").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      currentFilter = b.dataset.cat;
-      document.getElementById("tabThumb").style.transform = `translateX(${Math.max(0, tabOrder.indexOf(currentFilter)) * 100}%)`;
-      render();
-    }));
-
-    document.querySelectorAll("[data-stats-cat]").forEach((b) => b.addEventListener("click", () => {
-      document.querySelectorAll("[data-stats-cat]").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      statsFilter = b.dataset.statsCat;
-      document.getElementById("statsThumb").style.transform = `translateX(${Math.max(0, tabOrder.indexOf(statsFilter)) * 100}%)`;
-      renderStats();
-    }));
-
-    document.getElementById("scoreMatchSelect").addEventListener("change", syncScoreFormState);
-
-    document.getElementById("addForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (getSession()?.role !== "admin") return;
-      const rows = getLocal();
-      rows.push({
-        cat: document.getElementById("cat").value,
-        half: document.getElementById("half").value,
-        date: document.getElementById("date").value,
-        time: document.getElementById("time").value,
-        opponent: document.getElementById("opponent").value.trim(),
-        venue: document.getElementById("venue").value.trim() || "Coresi"
-      });
-      setLocal(rows); e.target.reset(); document.getElementById("venue").value = "Coresi";
-      await pushGlobalState().catch(() => {});
-      switchView("viewMatches"); render();
-    });
-
-    document.getElementById("importBtn").addEventListener("click", async () => {
-      if (getSession()?.role !== "admin") return;
-      const lines = document.getElementById("bulkInput").value.split("\n").map((l) => l.trim()).filter(Boolean);
-      const rows = getLocal();
-      for (const l of lines) {
-        const [cat, date, time, opponent, venue] = l.split("|").map((s) => (s || "").trim());
-        if (cat && date && time && opponent) rows.push({ cat, half: "Retur", date, time, opponent, venue: venue || "Coresi" });
-      }
-      setLocal(rows); document.getElementById("bulkInput").value = "";
-      await pushGlobalState().catch(() => {});
-      switchView("viewReturn"); render();
-    });
-
-    document.getElementById("scoreForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (getSession()?.role !== "admin") return;
-      const id = document.getElementById("scoreMatchSelect").value;
-      const scores = getScores();
-      if (id === "__NONE__") {
-        const currentIds = new Set(getAllMatches().map((m) => m.id));
-        for (const k of Object.keys(scores)) {
-          if (currentIds.has(k)) delete scores[k];
-        }
-        setScores(scores);
-        await pushGlobalState().catch(() => {});
-        render();
+      if (!entries.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="muted">Niciun meci încă.</td></tr>`;
         return;
       }
-      const gf = Number(document.getElementById("goalsFor").value) || 0;
-      const ga = Number(document.getElementById("goalsAgainst").value) || 0;
-      const scorerName = document.getElementById("scorerName").value.trim();
-      const scorerMin = document.getElementById("scorerMin").value.trim();
-      const prev = scores[id] || { gf: 0, ga: 0, scorers: [] };
-      const scorers = [...(prev.scorers || [])];
-      if (scorerName) scorers.push({ name: scorerName, min: scorerMin });
-      scores[id] = { gf, ga, scorers };
-      setScores(scores);
-      document.getElementById("scorerName").value = "";
-      document.getElementById("scorerMin").value = "";
-      await pushGlobalState().catch(() => {});
-      switchView("viewStats");
-      render();
-    });
 
-    document.getElementById("saveGlobalApiBtn").addEventListener("click", async () => {
-      const val = document.getElementById("globalApiInput").value.trim();
-      localStorage.setItem(GLOBAL_API_KEY, val);
-      await syncFromServer(true);
-    });
-
-    document.getElementById("enableNotifBtn").addEventListener("click", async () => {
-      if (!("Notification" in window)) return alert("Browserul nu suporta notificari.");
-      const perm = await Notification.requestPermission();
-      document.getElementById("notifStatus").textContent = "Notificari zilnice 18:00: " + perm;
-      if (perm === "granted") await triggerDaily18Notification(true);
-    });
-
-    document.getElementById("copyWa").addEventListener("click", () => {
-      const lines = getAllMatches().filter((m) => !m.pending_return).map((m) => {
-        const sc = m.scoreData ? ` [${m.scoreData.gf}-${m.scoreData.ga}]` : "";
-        return `- ${m.cat} | ${m.half} | ${m.dateRo || ""} ${m.time || ""} - ${m.opponent}${sc} (${m.venue || "Coresi"})`;
-      });
-      navigator.clipboard.writeText("Program ATC Champion:\n" + lines.join("\n")).then(() => alert("Copiat!"));
-    });
-
-    document.getElementById("exportIcs").addEventListener("click", () => {
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART:20270305T090000","RRULE:FREQ=WEEKLY;BYDAY=FR","SUMMARY:Verifica meciurile ATC Champion","END:VEVENT","END:VCALENDAR"].join("\r\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-      a.download = "champion-amfb-vineri.ics"; a.click();
-    });
-
-    document.getElementById("resetCacheBtn").addEventListener("click", async () => {
-      if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
-      if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); }
-      location.reload();
-    });
-
-    document.getElementById("clearLocal").addEventListener("click", async () => {
-      localStorage.removeItem(LOCAL_KEY);
-      await pushGlobalState().catch(() => {});
-      render();
-    });
-    document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); applySession(); });
-    document.getElementById("syncBtn").addEventListener("click", () => syncFromServer(true));
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").then((r) => { swRegistration = r; }).catch(() => {});
+      tbody.innerHTML = entries
+        .map(([team, info], i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${escapeHtml(team)}</td>
+            <td>${info.played}</td>
+            <td>${info.points}</td>
+          </tr>
+        `)
+        .join("");
     }
 
-    document.getElementById("globalApiInput").value = getGlobalApiUrl();
-    setAuthMode("login");
-    applySession();
-    render();
-    syncFromServer(false);
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-    setInterval(() => { const n = new Date(); if (n.getHours() === 18 && n.getMinutes() === 0) triggerDaily18Notification(false); }, 30000);
+    function renderMatches() {
+      const tbody = document.getElementById("matches-body");
+      const list = clubState.manualMatches || [];
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="muted">Nu există meciuri adăugate.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list
+        .map((m, idx) => `
+          <tr>
+            <td>${escapeHtml(m.home)}</td>
+            <td><strong>${Number(m.homeGoals)} - ${Number(m.awayGoals)}</strong></td>
+            <td>${escapeHtml(m.away)}</td>
+            <td><button class="danger" type="button" onclick="deleteMatch(${idx})">Șterge</button></td>
+          </tr>
+        `)
+        .join("");
+    }
+
+    function renderCountdown() {
+      if (countdownTimer) clearInterval(countdownTimer);
+      const el = document.getElementById("countdown");
+      const target = clubState.countdownEndAt ? Date.parse(clubState.countdownEndAt) : NaN;
+
+      const tick = () => {
+        if (!Number.isFinite(target)) {
+          el.textContent = "00:00:00";
+          return;
+        }
+        const diff = Math.max(0, target - Date.now());
+        const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+        el.textContent = `${h}:${m}:${s}`;
+      };
+
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
+
+    function updateStatus() {
+      const el = document.getElementById("status-text");
+      el.textContent = clubState.updated_at
+        ? `Ultima salvare locală/JSON: ${clubState.updated_at}`
+        : "Pregătit";
+    }
+
+    function renderAll() {
+      renderStandings();
+      renderMatches();
+      renderCountdown();
+      updateStatus();
+    }
+
+    function deleteMatch(index) {
+      clubState.manualMatches.splice(index, 1);
+      clubState.scores = recomputeScores(clubState.manualMatches);
+      saveLocalState(clubState);
+      renderAll();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    document.getElementById("btn-add-match").addEventListener("click", () => {
+      const home = document.getElementById("home-team").value.trim();
+      const away = document.getElementById("away-team").value.trim();
+      const homeGoals = Number(document.getElementById("home-score").value);
+      const awayGoals = Number(document.getElementById("away-score").value);
+
+      if (!home || !away || Number.isNaN(homeGoals) || Number.isNaN(awayGoals)) return;
+
+      clubState.manualMatches.push({ home, homeGoals, away, awayGoals });
+      clubState.scores = recomputeScores(clubState.manualMatches);
+      saveLocalState(clubState);
+
+      document.getElementById("home-team").value = "";
+      document.getElementById("home-score").value = "";
+      document.getElementById("away-team").value = "";
+      document.getElementById("away-score").value = "";
+
+      renderAll();
+    });
+
+    document.getElementById("btn-set-countdown").addEventListener("click", () => {
+      const mins = Number(document.getElementById("countdown-minutes").value);
+      if (!mins || mins <= 0) return;
+      clubState.countdownEndAt = new Date(Date.now() + mins * 60000).toISOString();
+      saveLocalState(clubState);
+      renderCountdown();
+      updateStatus();
+    });
+
+    document.getElementById("btn-clear-countdown").addEventListener("click", () => {
+      clubState.countdownEndAt = null;
+      saveLocalState(clubState);
+      renderCountdown();
+      updateStatus();
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      exportStateJson(clubState);
+    });
+
+    (async () => {
+      clubState = await loadClubState();
+      if ((!clubState.scores || !Object.keys(clubState.scores).length) && clubState.manualMatches.length) {
+        clubState.scores = recomputeScores(clubState.manualMatches);
+      }
+      saveLocalState(clubState);
+      renderAll();
+    })();
   </script>
 </body>
 </html>
