@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#050914" />
+  <meta name="theme-color" content="#060b16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ATC Champion" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>ATC Champion — Liquid Glass OS</title>
+  <title>ATC Champion</title>
   <style>
     :root {
-      --bg-0: #050914;
-      --bg-1: #0b1326;
-      --border: rgba(255, 255, 255, 0.2);
+      --bg-0: #060b16;
+      --bg-1: #0c172b;
+      --border: rgba(255, 255, 255, 0.16);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --accent: #22c55e;
-      --accent-glow: rgba(34, 197, 94, 0.45);
+      --accent-glow: rgba(34, 197, 94, 0.35);
       --danger: #fb7185;
       --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
       --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -34,262 +34,200 @@
       min-height: 100dvh;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 12%, rgba(34, 197, 94, 0.32), transparent 40%),
-        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.3), transparent 44%),
-        radial-gradient(circle at 50% 88%, rgba(168, 85, 247, 0.22), transparent 52%),
+        radial-gradient(circle at 14% 10%, rgba(34, 197, 94, 0.24), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.22), transparent 46%),
         linear-gradient(165deg, var(--bg-0), var(--bg-1));
-      padding-bottom: 108px;
+      padding-bottom: 102px;
       overflow-x: hidden;
     }
-
     .blob {
       position: fixed; pointer-events: none; z-index: 0; border-radius: 999px;
-      filter: blur(65px); opacity: 0.5; animation: drift 12s ease-in-out infinite alternate;
+      filter: blur(72px); opacity: 0.36; animation: drift 14s ease-in-out infinite alternate;
     }
-    .blob.a { width: 260px; height: 260px; top: 8%; left: -80px; background: #10b981; }
-    .blob.b { width: 290px; height: 290px; top: 45%; right: -100px; background: #3b82f6; animation-delay: -5s; }
-    .blob.c { width: 220px; height: 220px; bottom: 8%; left: 25%; background: #a855f7; animation-delay: -9s; }
+    .blob.a { width: 240px; height: 240px; top: 10%; left: -80px; background: #16a34a; }
+    .blob.b { width: 260px; height: 260px; bottom: 16%; right: -90px; background: #2563eb; animation-delay: -6s; }
     @keyframes drift {
       from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(18px, -24px, 0) scale(1.12); }
+      to { transform: translate3d(14px, -20px, 0) scale(1.08); }
     }
 
     .glass {
       position: relative;
-      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.035));
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      background: linear-gradient(150deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
       border: 1px solid var(--border);
-      box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.26);
     }
 
     @keyframes viewIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(6px); }
-      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
     }
-    .view-section:not(.hidden) { animation: viewIn 0.34s var(--ease-smooth) both; }
-    .shake { animation: shake 0.36s var(--ease-smooth); }
+    .view-section:not(.hidden) { animation: viewIn 0.28s var(--ease-smooth) both; }
+    .shake { animation: shake 0.32s var(--ease-smooth); }
 
+    /* AUTH */
     #authScreen {
       position: relative; z-index: 50;
       min-height: 100dvh; display: grid; place-items: center; padding: 20px;
     }
-    .auth-card {
-      width: 100%; max-width: 435px; border-radius: 32px; padding: 26px;
-      display: grid; gap: 16px; animation: viewIn 0.45s var(--ease-spring) both;
-    }
-    .auth-head { display: flex; align-items: center; gap: 13px; }
-    .auth-head img { width: 56px; height: 56px; border-radius: 17px; object-fit: cover; box-shadow: 0 10px 26px rgba(0,0,0,0.45); }
-    .auth-head h2 { margin: 0; font-size: 1.38rem; letter-spacing: -0.03em; }
-    .auth-head p { margin: 3px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .auth-card { width: 100%; max-width: 420px; border-radius: 28px; padding: 24px; display: grid; gap: 16px; }
+    .auth-head { display: flex; align-items: center; gap: 12px; }
+    .auth-head img { width: 52px; height: 52px; border-radius: 15px; object-fit: cover; }
+    .auth-head h2 { margin: 0; font-size: 1.3rem; }
+    .auth-head p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
 
     .mode-switch {
-      position: relative;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      padding: 5px; border-radius: 19px;
-      background: rgba(2, 6, 23, 0.56); border: 1px solid rgba(255,255,255,0.12);
+      position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      padding: 4px; border-radius: 16px; background: rgba(2, 6, 23, 0.55); border: 1px solid rgba(255,255,255,0.12);
     }
     .mode-thumb {
-      position: absolute; top: 5px; bottom: 5px; left: 5px;
-      width: calc((100% - 18px) / 3);
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(74, 222, 128, 0.38), rgba(255,255,255,0.22));
-      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.25), inset 0 1px 0 rgba(255,255,255,0.48);
-      transition: transform 0.36s var(--ease-spring);
-      pointer-events: none;
+      position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 3);
+      border-radius: 12px; background: rgba(34, 197, 94, 0.32);
+      border: 1px solid rgba(134, 239, 172, 0.45); transition: transform 0.32s var(--ease-spring); pointer-events: none;
     }
     .mode-btn {
-      position: relative; z-index: 1;
-      background: transparent; border: none; color: var(--muted); font-weight: 800;
-      font-size: 0.84rem; padding: 10px 6px; border-radius: 14px; cursor: pointer;
-      transition: color 0.22s ease, transform 0.18s var(--ease-spring);
+      position: relative; z-index: 1; background: transparent; border: none; color: var(--muted);
+      font-weight: 800; font-size: 0.83rem; padding: 10px 6px; border-radius: 12px; cursor: pointer;
     }
-    .mode-btn:active { transform: scale(0.95); }
     .mode-btn.active { color: #fff; }
 
-    .form-grid { display: grid; gap: 12px; }
+    .form-grid { display: grid; gap: 11px; }
     label { font-size: 0.79rem; color: var(--muted); display: grid; gap: 5px; font-weight: 700; }
     input, select, textarea {
-      width: 100%; border-radius: 16px; padding: 12px 14px; font-size: 0.96rem;
-      color: var(--text); background: rgba(2, 6, 23, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.16); outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.2s var(--ease-spring);
+      width: 100%; border-radius: 14px; padding: 11px 13px; font-size: 0.95rem;
+      color: var(--text); background: rgba(2, 6, 23, 0.58); border: 1px solid rgba(255,255,255,0.15); outline: none;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: rgba(74, 222, 128, 0.88);
-      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
-      transform: translateY(-1px);
-    }
+    input:focus, select:focus, textarea:focus { border-color: rgba(74, 222, 128, 0.85); }
 
+    /* HEADER */
     #appShell { position: relative; z-index: 10; }
     header {
       position: sticky; top: 0; z-index: 25;
-      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
-      border-radius: 0 0 26px 26px;
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border-radius: 0 0 22px 22px;
     }
-    h1 { margin: 0; font-size: 1.06rem; display: flex; align-items: center; gap: 8px; }
-    .brand-logo { width: 32px; height: 32px; border-radius: 10px; object-fit: cover; }
+    h1 { margin: 0; font-size: 1.04rem; display: flex; align-items: center; gap: 8px; }
+    .brand-logo { width: 30px; height: 30px; border-radius: 9px; object-fit: cover; }
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; }
-    .status-dot.ok { background: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+    .status-dot.ok { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
     .role-chip {
-      font-size: 0.7rem; font-weight: 900; padding: 3px 9px; border-radius: 999px;
-      background: linear-gradient(135deg, rgba(250,204,21,0.32), rgba(255,255,255,0.14));
-      border: 1px solid rgba(250,204,21,0.55); color: #fef08a;
+      font-size: 0.68rem; font-weight: 900; padding: 3px 8px; border-radius: 999px;
+      background: rgba(250, 204, 21, 0.22); border: 1px solid rgba(250, 204, 21, 0.5); color: #fef08a;
     }
-    .role-chip.basic {
-      background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); color: #e2e8f0;
-    }
+    .role-chip.basic { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); color: #e2e8f0; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
     .sync-btn {
-      background: rgba(255,255,255,0.13); color: var(--text); border: 1px solid var(--border);
-      border-radius: 14px; padding: 8px 13px; font-size: 0.83rem; font-weight: 700; cursor: pointer;
-      transition: transform 0.2s var(--ease-spring), background 0.2s ease;
+      background: rgba(255,255,255,0.12); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
-    .sync-btn:active { transform: scale(0.93); }
+    .admin-pill-btn {
+      background: linear-gradient(135deg, #4ade80, #16a34a); color: #052e16; border: none;
+      border-radius: 12px; padding: 8px 11px; font-size: 0.8rem; font-weight: 900; cursor: pointer;
+    }
 
-    .container { padding: 14px 16px; max-width: 620px; margin: 0 auto; display: grid; gap: 12px; }
-    .hero { border-radius: 28px; padding: 20px; display: grid; gap: 12px; }
-    .hero-kicker { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.12em; color: #86efac; font-weight: 800; }
-    .hero-title { font-size: 1.32rem; font-weight: 850; letter-spacing: -0.025em; }
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-box {
-      border-radius: 18px; padding: 12px 10px; text-align: center;
-      background: rgba(2, 6, 23, 0.36); border: 1px solid rgba(255,255,255,0.14);
-      transition: transform 0.25s var(--ease-spring);
+    .container { padding: 14px 16px; max-width: 640px; margin: 0 auto; display: grid; gap: 12px; }
+    .hero { border-radius: 24px; padding: 18px; display: grid; gap: 12px; }
+    .hero-title { font-size: 1.24rem; font-weight: 850; }
+    .cd-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .cd-box {
+      border-radius: 14px; padding: 10px 4px; text-align: center;
+      background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(255,255,255,0.13);
     }
-    .stat-box:hover { transform: translateY(-2px); }
-    .stat-num { font-size: 1.25rem; font-weight: 850; }
-    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+    .cd-val { font-size: 1.15rem; font-weight: 900; color: #86efac; }
+    .cd-lbl { font-size: 0.68rem; color: var(--muted); }
 
     .tabs {
-      position: relative; display: flex; gap: 6px; padding: 4px; border-radius: 19px;
-      background: rgba(2, 6, 23, 0.42); border: 1px solid rgba(255,255,255,0.12);
+      position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 16px;
+      background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(255,255,255,0.12);
     }
     .tab-thumb {
-      position: absolute; top: 4px; bottom: 4px; left: 4px;
-      width: calc((100% - 20px) / 3);
-      border-radius: 15px;
-      background: linear-gradient(135deg, rgba(74, 222, 128, 0.36), rgba(255,255,255,0.2));
-      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.22), inset 0 1px 0 rgba(255,255,255,0.45);
-      transition: transform 0.34s var(--ease-spring);
-      pointer-events: none;
+      position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 3);
+      border-radius: 12px; background: rgba(34, 197, 94, 0.32); border: 1px solid rgba(134,239,172,0.45);
+      transition: transform 0.3s var(--ease-spring); pointer-events: none;
     }
     .tab {
-      position: relative; z-index: 1; flex: 1; text-align: center; padding: 10px 6px; border-radius: 15px;
-      background: transparent; border: none; color: var(--muted);
-      font-size: 0.85rem; font-weight: 700; cursor: pointer;
-      transition: color 0.2s ease, transform 0.18s var(--ease-spring);
+      position: relative; z-index: 1; flex: 1; padding: 9px 6px; border: none; background: transparent;
+      color: var(--muted); font-size: 0.84rem; font-weight: 800; cursor: pointer;
     }
-    .tab:active { transform: scale(0.95); }
     .tab.active { color: #fff; }
 
-    .card {
-      border-radius: 24px; padding: 16px; display: grid; gap: 9px;
-      transition: transform 0.25s var(--ease-spring), border-color 0.2s ease;
-    }
-    .card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.32); }
+    .card { border-radius: 22px; padding: 15px; display: grid; gap: 9px; }
     .card.pending-return { border-style: dashed; background: rgba(15, 23, 42, 0.45); }
     .match-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .pill {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      background: rgba(34, 197, 94, 0.25); border: 1px solid rgba(134, 239, 172, 0.48);
-      color: #dcfce7; font-size: 0.72rem; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      background: rgba(34, 197, 94, 0.24); border: 1px solid rgba(134, 239, 172, 0.45); color: #dcfce7;
     }
-    .pill-2014 { background: rgba(56, 189, 248, 0.24); border-color: rgba(125, 211, 252, 0.5); color: #e0f2fe; }
-    .pill-half { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.24); color: #f8fafc; }
-    .match-title { font-size: 1.03rem; font-weight: 800; }
-    .match-meta { color: var(--muted); font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn-del { background: transparent; color: var(--danger); border: none; font-size: 1rem; font-weight: 900; cursor: pointer; }
+    .pill-2014 { background: rgba(56, 189, 248, 0.24); border-color: rgba(125, 211, 252, 0.48); color: #e0f2fe; }
+    .pill-half { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.22); color: #f8fafc; }
+    .score-badge {
+      padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 900;
+      background: rgba(250, 204, 21, 0.2); border: 1px solid rgba(250, 204, 21, 0.48); color: #fef08a;
+    }
+    .match-title { font-size: 1.02rem; font-weight: 800; }
+    .match-meta { color: var(--muted); font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 10px; }
+    .scorers-list { font-size: 0.82rem; color: #bbf7d0; }
 
-    button.primary, button.secondary {
-      position: relative; overflow: hidden;
-      transition: transform 0.2s var(--ease-spring), box-shadow 0.25s ease, filter 0.2s ease;
+    table.stats-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table.stats-table th, table.stats-table td {
+      padding: 9px 6px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);
     }
+    table.stats-table th { color: var(--muted); font-size: 0.76rem; }
+    table.stats-table td:first-child, table.stats-table th:first-child { text-align: left; }
+
     button.primary {
-      width: 100%; border: none; border-radius: 17px; padding: 12px; font-size: 0.96rem; font-weight: 800;
+      width: 100%; border: none; border-radius: 15px; padding: 12px; font-size: 0.94rem; font-weight: 850;
       color: #052e16; background: linear-gradient(135deg, #4ade80, #22c55e);
-      box-shadow: 0 10px 26px var(--accent-glow); cursor: pointer;
+      box-shadow: 0 8px 22px var(--accent-glow); cursor: pointer;
     }
-    button.primary:active, button.secondary:active { transform: scale(0.96); }
     button.secondary {
-      width: 100%; border-radius: 17px; padding: 11px; font-size: 0.92rem; font-weight: 700;
-      color: var(--text); background: rgba(255,255,255,0.13); border: 1px solid var(--border); cursor: pointer;
+      width: 100%; border-radius: 15px; padding: 11px; font-size: 0.9rem; font-weight: 700;
+      color: var(--text); background: rgba(255,255,255,0.12); border: 1px solid var(--border); cursor: pointer;
     }
-    .ripple {
-      position: absolute; border-radius: 999px; transform: scale(0);
-      background: rgba(255,255,255,0.45); pointer-events: none;
-      animation: rippleAnim 0.55s ease-out forwards;
-    }
-    @keyframes rippleAnim {
-      to { transform: scale(3.5); opacity: 0; }
-    }
-
+    .sub-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .links { display: grid; gap: 8px; }
     .links a {
       display: block; text-align: center; text-decoration: none; color: #bbf7d0;
-      background: rgba(22, 101, 52, 0.34); border: 1px solid rgba(134, 239, 172, 0.38);
-      border-radius: 17px; padding: 11px; font-weight: 700; font-size: 0.9rem;
-      transition: transform 0.2s var(--ease-spring);
+      background: rgba(22, 101, 52, 0.34); border: 1px solid rgba(134, 239, 172, 0.35);
+      border-radius: 15px; padding: 11px; font-weight: 700; font-size: 0.88rem;
     }
-    .links a:active { transform: scale(0.97); }
 
     .bottom-nav {
-      position: fixed; bottom: 14px; left: 14px; right: 14px; z-index: 35;
-      max-width: 600px; margin: 0 auto; border-radius: 30px;
-      display: flex; justify-content: space-around; align-items: center;
-      padding: 8px 10px;
+      position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 35;
+      max-width: 620px; margin: 0 auto; border-radius: 26px;
+      display: flex; justify-content: space-around; align-items: center; padding: 8px 6px;
     }
     .nav-item {
       background: none; border: none; color: var(--muted); font-size: 0.72rem; font-weight: 700;
       display: grid; justify-items: center; gap: 2px; padding: 6px 8px; cursor: pointer;
-      transition: transform 0.25s var(--ease-spring), color 0.2s ease;
     }
-    .nav-item:active { transform: scale(0.88); }
-    .nav-item.active { color: #86efac; transform: translateY(-2px); }
-    .nav-plus {
-      width: 54px; height: 54px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.55);
-      background: linear-gradient(145deg, #4ade80, #16a34a); color: #052e16;
-      font-size: 1.75rem; font-weight: 900; line-height: 1; display: grid; place-items: center;
-      box-shadow: 0 12px 28px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.75);
-      cursor: pointer; transform: translateY(-7px);
-      transition: transform 0.28s var(--ease-spring), box-shadow 0.25s ease;
-    }
-    .nav-plus:active { transform: translateY(-4px) scale(0.9); }
-
+    .nav-item.active { color: #86efac; }
     .hidden { display: none !important; }
-    .muted { color: var(--muted); font-size: 0.83rem; }
-    .err { color: #fda4af; font-size: 0.84rem; font-weight: 700; }
-    .ok { color: #86efac; font-size: 0.84rem; font-weight: 700; }
-    .verify-box {
-      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
-      padding: 10px 12px; border-radius: 16px;
-      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(134, 239, 172, 0.32);
-    }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .err { color: #fda4af; font-size: 0.83rem; font-weight: 700; }
+    .ok { color: #86efac; font-size: 0.83rem; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="blob a"></div>
   <div class="blob b"></div>
-  <div class="blob c"></div>
 
   <!-- AUTH -->
   <section id="authScreen">
     <div class="glass auth-card" id="authCard">
       <div class="auth-head">
-        <img src="./icon.svg" alt="Champion Football Academy" />
+        <img src="./icon.svg" alt="ATC Champion" />
         <div>
           <h2>ATC Champion</h2>
-          <p>Liquid Glass Auth • Gmail verificat local + anti-spam</p>
+          <p>Cont club • AMFB 2014 & 2015</p>
         </div>
       </div>
 
@@ -301,29 +239,20 @@
       </div>
 
       <form id="authForm" class="form-grid">
-        <label id="nameField" class="hidden">Nume jucator / parinte
-          <input id="authName" type="text" placeholder="ex. Anto" />
+        <label id="nameField" class="hidden">Nume
+          <input id="authName" type="text" placeholder="ex. (numele tau)" />
         </label>
-        <label>Cont Gmail (@gmail.com)
-          <input id="authEmail" type="email" inputmode="email" placeholder="ex. prenume.nume@gmail.com" required />
+        <label>Email
+          <input id="authEmail" type="email" inputmode="email" placeholder="ex. nume@yahoo.com" required />
         </label>
         <label>Parola cont
           <input id="authPassword" type="password" placeholder="Minim 6 caractere" required />
         </label>
-
-        <div id="verifyBox" class="verify-box hidden">
-          <div style="flex:1; min-width: 180px;">
-            <div class="ok" id="verifyHint">Cod generat: ------</div>
-            <div class="muted">Pe GitHub Pages nu exista server Google; confirma codul local.</div>
-          </div>
-          <input id="authCode" type="text" inputmode="numeric" maxlength="6" placeholder="Cod 6 cifre" style="max-width:130px;" />
-        </div>
-
         <label id="adminPassField" class="hidden">Parola Admins
-          <input id="authAdminPass" type="password" placeholder="Introdu parola admin" />
+          <input id="authAdminPass" type="password" placeholder="Parola admin" />
         </label>
         <div id="authMsg" class="hidden"></div>
-        <button id="authSubmit" class="primary" type="submit">Log In cu Gmail</button>
+        <button id="authSubmit" class="primary" type="submit">Log In</button>
       </form>
     </div>
   </section>
@@ -333,28 +262,36 @@
     <header class="glass">
       <h1>
         <span id="statusDot" class="status-dot"></span>
-        <img src="./icon.svg" alt="Champion Football Academy" class="brand-logo" />
+        <img src="./icon.svg" alt="ATC Champion" class="brand-logo" />
         <span>ATC Champion</span>
         <span id="roleChip" class="role-chip basic">BASIC</span>
       </h1>
-      <button class="sync-btn" id="syncBtn" type="button">Actualizeaza</button>
+      <div class="header-actions">
+        <button id="adminAddQuickBtn" class="admin-pill-btn hidden" data-view="viewAdminAdd" type="button">+ Meci</button>
+        <button id="adminScoreQuickBtn" class="sync-btn hidden" data-view="viewAdminScore" type="button">Scor</button>
+        <button class="sync-btn" id="syncBtn" type="button">Actualizeaza</button>
+      </div>
     </header>
 
     <main class="container">
+      <!-- ACASA -->
       <section id="viewHome" class="view-section">
         <div class="glass hero">
-          <div class="hero-kicker">Liquid Glass Match OS</div>
-          <div class="hero-title" id="welcomeTitle">Bine ai venit!</div>
-          <div id="syncInfo" class="muted">Sincronizare offline / local</div>
-          <div class="stats-row">
-            <div class="stat-box"><div class="stat-num" id="statAll">0</div><div class="stat-lbl">Meciuri Tur</div></div>
-            <div class="stat-box"><div class="stat-num" id="stat2015">0</div><div class="stat-lbl">2015 S1</div></div>
-            <div class="stat-box"><div class="stat-num" id="stat2014">0</div><div class="stat-lbl">2014 S1</div></div>
+          <div class="hero-title" id="welcomeTitle">Bine ai venit</div>
+          <div id="syncInfo" class="muted">Sincronizare locala</div>
+          <div class="muted" style="font-weight:700; color:#e2e8f0;">Countdown retur — 6 martie 2027 (primul meci 2014)</div>
+          <div class="cd-grid">
+            <div class="cd-box"><div class="cd-val" id="cdMonths">0</div><div class="cd-lbl">Luni</div></div>
+            <div class="cd-box"><div class="cd-val" id="cdDays">0</div><div class="cd-lbl">Zile</div></div>
+            <div class="cd-box"><div class="cd-val" id="cdHours">0</div><div class="cd-lbl">Ore</div></div>
+            <div class="cd-box"><div class="cd-val" id="cdMins">0</div><div class="cd-lbl">Min</div></div>
+            <div class="cd-box"><div class="cd-val" id="cdSecs">0</div><div class="cd-lbl">Sec</div></div>
           </div>
         </div>
         <div id="nextMatchBox" style="display:grid; gap:10px;"></div>
       </section>
 
+      <!-- MECIURI -->
       <section id="viewMatches" class="view-section hidden">
         <div class="tabs">
           <div class="tab-thumb" id="tabThumb"></div>
@@ -362,10 +299,46 @@
           <button class="tab" data-cat="2015 S1" type="button">2015 S1</button>
           <button class="tab" data-cat="2014 S1" type="button">2014 S1</button>
         </div>
-        <div id="matchList" style="display: grid; gap: 10px;"></div>
+        <div id="matchList" style="display:grid; gap:10px;"></div>
       </section>
 
-      <section id="viewAdd" class="view-section hidden">
+      <!-- RETUR -->
+      <section id="viewReturn" class="view-section hidden">
+        <div id="returnList" style="display:grid; gap:10px;"></div>
+      </section>
+
+      <!-- CLASAMENT / STATISTICI -->
+      <section id="viewStats" class="view-section hidden">
+        <div class="tabs">
+          <div class="tab-thumb" id="statsThumb"></div>
+          <button class="tab active" data-stats-cat="ALL" type="button">Toate</button>
+          <button class="tab" data-stats-cat="2015 S1" type="button">2015 S1</button>
+          <button class="tab" data-stats-cat="2014 S1" type="button">2014 S1</button>
+        </div>
+        <div class="glass card">
+          <div style="font-weight:800;">Bilant goluri si rezultate</div>
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th>Grupa</th>
+                <th>GD</th>
+                <th>GI</th>
+                <th>V</th>
+                <th>E</th>
+                <th>I</th>
+              </tr>
+            </thead>
+            <tbody id="statsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ADMIN: ADAUGA MECI -->
+      <section id="viewAdminAdd" class="view-section hidden">
+        <div class="sub-nav">
+          <button class="primary" data-view="viewAdminAdd" type="button">Adauga meci</button>
+          <button class="secondary" data-view="viewAdminScore" type="button">Scor & Marcatori</button>
+        </div>
         <div class="glass card">
           <form id="addForm" class="form-grid">
             <label>Categorie
@@ -374,35 +347,70 @@
                 <option value="2014 S1">2014 Seria 1</option>
               </select>
             </label>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <label>Parte campionat
+              <select id="half">
+                <option value="Tur">Tur</option>
+                <option value="Retur">Retur</option>
+              </select>
+            </label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
               <label>Data <input id="date" type="date" required /></label>
               <label>Ora <input id="time" type="time" value="11:00" required /></label>
             </div>
-            <label>Adversar <input id="opponent" type="text" placeholder="ex. FC FCSB" required /></label>
-            <label>Locatie / Baza <input id="venue" type="text" value="Coresi" /></label>
-            <button type="submit" class="primary">+ Salveaza meciul</button>
+            <label>Adversar <input id="opponent" type="text" placeholder="ex. CSA Steaua" required /></label>
+            <label>Baza <input id="venue" type="text" value="Coresi" /></label>
+            <button type="submit" class="primary">Salveaza meciul</button>
           </form>
         </div>
         <div class="glass card">
-          <div style="font-weight: 700; font-size: 0.92rem;">Import rapid (cate un meci pe linie)</div>
-          <textarea id="bulkInput" rows="3" placeholder="2015 S1 | 2027-03-14 | 11:10 | FC FCSB | Coresi"></textarea>
+          <div style="font-weight:800;">Import rapid (cate un meci pe linie)</div>
+          <textarea id="bulkInput" rows="3" placeholder="2014 S1 | 2027-03-06 | 11:00 | Adversar | Coresi"></textarea>
           <button type="button" class="secondary" id="importBtn">Importa liniile</button>
         </div>
       </section>
 
-      <section id="viewReturn" class="view-section hidden">
-        <div id="returnList" style="display: grid; gap: 10px;"></div>
+      <!-- ADMIN: SCOR & MARCATORI -->
+      <section id="viewAdminScore" class="view-section hidden">
+        <div class="sub-nav">
+          <button class="secondary" data-view="viewAdminAdd" type="button">Adauga meci</button>
+          <button class="primary" data-view="viewAdminScore" type="button">Scor & Marcatori</button>
+        </div>
+        <div class="glass card">
+          <form id="scoreForm" class="form-grid">
+            <label>Selecteaza meciul
+              <select id="scoreMatchSelect" required></select>
+            </label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <label>Goluri ATC Champion (GD)
+                <input id="goalsFor" type="number" min="0" value="0" required />
+              </label>
+              <label>Goluri incasate (GI)
+                <input id="goalsAgainst" type="number" min="0" value="0" required />
+              </label>
+            </div>
+            <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;">
+              <label>Marcator ATC Champion
+                <input id="scorerName" type="text" placeholder="ex. (numele tau)" />
+              </label>
+              <label>Minutul
+                <input id="scorerMin" type="text" placeholder="ex. 14'" />
+              </label>
+            </div>
+            <button type="submit" class="primary">Salveaza scorul si marcatorul</button>
+          </form>
+        </div>
       </section>
 
+      <!-- OPTIUNI -->
       <section id="viewMore" class="view-section hidden">
-        <div class="glass card" style="gap: 10px;">
+        <div class="glass card" style="gap:10px;">
           <button class="primary" id="enableNotifBtn" type="button">Activeaza notificari zilnice (18:00)</button>
           <div id="notifStatus" class="muted" style="text-align:center;">Notificari: neverificate</div>
           <button class="secondary" id="copyWa" type="button">Copiaza program pt WhatsApp</button>
           <button class="secondary" id="exportIcs" type="button">Exporta memento Vineri 09:00 (.ics)</button>
           <button class="secondary" id="resetCacheBtn" type="button">Goleste cache si reincarca app</button>
-          <button class="secondary" id="clearLocal" type="button" style="color: #fda4af;">Sterge meciurile manuale</button>
-          <button class="secondary" id="logoutBtn" type="button" style="color: #fde047;">Deconectare</button>
+          <button class="secondary" id="clearLocal" type="button" style="color:#fda4af;">Sterge meciurile manuale</button>
+          <button class="secondary" id="logoutBtn" type="button" style="color:#fde047;">Deconectare</button>
         </div>
         <div class="glass card links">
           <a href="https://amfb.ro/competitii/campionat-minifotbal/2015-seria1/" target="_blank" rel="noopener">Deschide AMFB 2015 Seria 1</a>
@@ -414,27 +422,28 @@
     <nav class="glass bottom-nav">
       <button class="nav-item active" data-view="viewHome" type="button"><span>🏠</span><span>Acasa</span></button>
       <button class="nav-item" data-view="viewMatches" type="button"><span>⚽</span><span>Meciuri</span></button>
-      <button id="adminPlusBtn" class="nav-plus hidden" data-view="viewAdd" type="button" aria-label="Adauga meci">+</button>
       <button class="nav-item" data-view="viewReturn" type="button"><span>🔁</span><span>Retur</span></button>
+      <button class="nav-item" data-view="viewStats" type="button"><span>📊</span><span>Clasament</span></button>
       <button class="nav-item" data-view="viewMore" type="button"><span>⚙️</span><span>Optiuni</span></button>
     </nav>
   </div>
 
   <script>
-    const LOCAL_KEY = "champion_amfb_local_v2";
+    const LOCAL_KEY = "champion_amfb_local_v3";
     const REMOTE_KEY = "champion_amfb_remote_v2";
-    const USERS_KEY = "champion_amfb_gmail_users_v2";
-    const SESSION_KEY = "champion_amfb_session_v2";
+    const USERS_KEY = "champion_amfb_users_v3";
+    const SESSION_KEY = "champion_amfb_session_v3";
+    const SCORES_KEY = "champion_amfb_scores_v1";
     const DAILY_NOTIF_KEY = "champion_amfb_daily_18_v1";
     const ADMIN_PASS = "zapakitat1";
+    const RETUR_START = new Date(2027, 2, 6, 9, 0, 0);
 
     let authMode = "login";
-    let pendingCode = "";
     let currentFilter = "ALL";
+    let statsFilter = "ALL";
     let swRegistration = null;
 
-    const BLOCKED_LOCAL_PARTS = new Set(["test", "admin", "aaa", "bbb", "ccc", "asd", "qwe", "123", "fake", "temp", "mail", "gmail"]);
-
+    const BLOCKED_LOCAL_PARTS = new Set(["test", "admin", "aaa", "bbb", "ccc", "asd", "qwe", "123", "fake", "temp"]);
     const FALLBACK_DATES = {
       "2014 S1": {
         "csu stiinta bucuresti": "05.09.2026", "css 1": "12.09.2026", "lps mircea eliade": "19.09.2026",
@@ -459,15 +468,18 @@
     const setUsers = (u) => localStorage.setItem(USERS_KEY, JSON.stringify(u));
     const getSession = () => JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
     const setSession = (s) => localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    const getScores = () => JSON.parse(localStorage.getItem(SCORES_KEY) || "{}");
+    const setScores = (s) => localStorage.setItem(SCORES_KEY, JSON.stringify(s));
 
-    function validateStrictGmail(email) {
+    function validateAnyEmail(email) {
       const clean = email.trim().toLowerCase();
-      if (!/^[a-z0-9.]+@gmail\.com$/.test(clean)) return "Introdu un Gmail valid (ex. nume.prenume@gmail.com).";
-      const localPart = clean.split("@")[0];
-      if (localPart.length < 4 || localPart.length > 30) return "Numele dinainte de @gmail.com trebuie sa aiba 4-30 caractere.";
-      if (localPart.startsWith(".") || localPart.endsWith(".") || localPart.includes("..")) return "Punctele din Gmail nu sunt valide.";
-      if (/^(.)\1+$/.test(localPart)) return "Adresa Gmail pare inventata.";
-      if (BLOCKED_LOCAL_PARTS.has(localPart)) return "Foloseste o adresa Gmail reala, nu de test.";
+      if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(clean)) {
+        return "Introdu o adresa de email valida.";
+      }
+      const [localPart, domain] = clean.split("@");
+      const tld = domain.split(".").pop();
+      if (localPart.length < 2 || domain.length < 4 || tld.length < 2) return "Email incomplet.";
+      if (BLOCKED_LOCAL_PARTS.has(localPart)) return "Foloseste o adresa de email reala.";
       return "";
     }
 
@@ -476,45 +488,27 @@
       return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
 
-    function triggerShake(el) {
-      el.classList.remove("shake");
-      void el.offsetWidth;
-      el.classList.add("shake");
-    }
-
     function showAuthMsg(text, isErr = true) {
       const el = document.getElementById("authMsg");
       el.textContent = text;
       el.className = isErr ? "err" : "ok";
       el.classList.remove("hidden");
-      if (isErr) triggerShake(document.getElementById("authCard"));
-    }
-
-    function updateThumb(thumbId, index) {
-      const thumb = document.getElementById(thumbId);
-      if (!thumb) return;
-      thumb.style.transform = `translateX(${index * 100}%)`;
+      if (isErr) {
+        const card = document.getElementById("authCard");
+        card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      }
     }
 
     function setAuthMode(mode) {
       authMode = mode;
       const modes = ["login", "signup", "admin"];
-      updateThumb("modeThumb", Math.max(0, modes.indexOf(mode)));
+      document.getElementById("modeThumb").style.transform = `translateX(${Math.max(0, modes.indexOf(mode)) * 100}%)`;
       document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
       document.getElementById("nameField").classList.toggle("hidden", mode !== "signup");
       document.getElementById("adminPassField").classList.toggle("hidden", mode !== "admin");
-      document.getElementById("verifyBox").classList.toggle("hidden", mode !== "signup");
       document.getElementById("authMsg").classList.add("hidden");
-
-      if (mode === "signup") {
-        pendingCode = String(Math.floor(100000 + Math.random() * 900000));
-        document.getElementById("verifyHint").textContent = `Cod confirmare: ${pendingCode}`;
-        document.getElementById("authSubmit").textContent = "Confirma si creeaza cont";
-      } else if (mode === "admin") {
-        document.getElementById("authSubmit").textContent = "Admin Log In cu Gmail";
-      } else {
-        document.getElementById("authSubmit").textContent = "Log In cu Gmail";
-      }
+      document.getElementById("authSubmit").textContent =
+        mode === "admin" ? "Intra Admin" : mode === "signup" ? "Creeaza cont" : "Log In";
     }
 
     function applySession() {
@@ -522,29 +516,27 @@
       document.getElementById("authScreen").classList.toggle("hidden", Boolean(s));
       document.getElementById("appShell").classList.toggle("hidden", !s);
       if (!s) return;
-
       const isAdmin = s.role === "admin";
       const chip = document.getElementById("roleChip");
       chip.textContent = isAdmin ? "ADMIN" : "BASIC";
       chip.classList.toggle("basic", !isAdmin);
-      document.getElementById("adminPlusBtn").classList.toggle("hidden", !isAdmin);
-      if (!isAdmin && !document.getElementById("viewAdd").classList.contains("hidden")) switchView("viewHome");
-      document.getElementById("welcomeTitle").textContent = `${s.name || s.email} • ${isAdmin ? "Admin" : "Basic"}`;
+      document.getElementById("adminAddQuickBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("adminScoreQuickBtn").classList.toggle("hidden", !isAdmin);
+      if (!isAdmin && (document.getElementById("viewAdminAdd").classList.contains("hidden") === false || document.getElementById("viewAdminScore").classList.contains("hidden") === false)) {
+        switchView("viewHome");
+      }
+      document.getElementById("welcomeTitle").textContent = `${s.name || s.email}`;
     }
 
     function switchView(viewId) {
       const s = getSession();
-      if (viewId === "viewAdd" && (!s || s.role !== "admin")) return;
+      if ((viewId === "viewAdminAdd" || viewId === "viewAdminScore") && (!s || s.role !== "admin")) return;
       document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === viewId));
-      ["viewHome", "viewMatches", "viewAdd", "viewReturn", "viewMore"].forEach((id) => {
+      ["viewHome", "viewMatches", "viewReturn", "viewStats", "viewAdminAdd", "viewAdminScore", "viewMore"].forEach((id) => {
         const sec = document.getElementById(id);
         const show = id === viewId;
         sec.classList.toggle("hidden", !show);
-        if (show) {
-          sec.style.animation = "none";
-          void sec.offsetWidth;
-          sec.style.animation = "viewIn 0.34s var(--ease-smooth) both";
-        }
+        if (show) { sec.style.animation = "none"; void sec.offsetWidth; sec.style.animation = "viewIn 0.28s var(--ease-smooth) both"; }
       });
     }
 
@@ -563,15 +555,6 @@
       if (!ro) return "9999-99-99";
       const [d, m, y] = ro.split(".");
       return `${y}-${m}-${d}`;
-    }
-
-    function extractOpponentName(r) {
-      if (r._src === "manual") return `ATC Champion vs ${r.opponent}`;
-      const raw = String(r.opponent || r.raw || "").trim();
-      const parts = raw.split("|").map((p) => p.trim()).filter(Boolean);
-      const teams = parts.filter((p) => !/^\d{1,2}:\d{2}$/.test(p));
-      const opp = teams.find((t) => !/champion/i.test(t));
-      return opp || raw;
     }
 
     function extractDateAndTime(r) {
@@ -594,8 +577,36 @@
       return { dateRo, sortKey: toIsoSortKey(dateRo), time: timeStr };
     }
 
-    function renderCard(r, labelPrefix = "") {
-      const isAdmin = getSession()?.role === "admin";
+    function buildMatchId(m) {
+      return `${m.cat}|${m.half || "Tur"}|${m.sortKey}|${m.opponent}|${m.time || ""}`;
+    }
+
+    function getAllMatches() {
+      const scores = getScores();
+      const localRows = getLocal().map((r, i) => {
+        const base = { ...r, ...extractDateAndTime(r), half: r.half || "Tur", _src: "manual", _idx: i };
+        const id = buildMatchId(base);
+        return { ...base, id, scoreData: scores[id] || null };
+      });
+      const remoteObj = getRemote();
+      const remoteRows = (remoteObj && Array.isArray(remoteObj.matches))
+        ? remoteObj.matches
+            .filter((r) => r.pending_return || /champion/i.test(`${r.raw || ""} ${r.opponent || ""}`))
+            .map((r) => {
+              const base = {
+                cat: r.cat || "2015 S1", half: r.half || (r.pending_return ? "Retur" : "Tur"),
+                stage: r.stage || "", opponent: r.opponent || r.raw || "Meci AMFB",
+                venue: r.venue || "Coresi", pending_return: Boolean(r.pending_return),
+                ...extractDateAndTime(r), _src: "amfb.ro"
+              };
+              const id = buildMatchId(base);
+              return { ...base, id, scoreData: scores[id] || null };
+            })
+        : [];
+      return [...remoteRows, ...localRows];
+    }
+
+    function renderCard(r, prefix = "") {
       const catClass = r.cat.startsWith("2014") ? "pill-2014" : "";
       if (r.pending_return) {
         return `
@@ -608,16 +619,19 @@
             <div class="match-meta"><span>Baza: ${r.venue || "Coresi"}</span></div>
           </div>`;
       }
+      const sc = r.scoreData;
+      const scorersHtml = sc && sc.scorers && sc.scorers.length
+        ? `<div class="scorers-list">Marcatori: ${sc.scorers.map((x) => `${x.name}${x.min ? ` (${x.min})` : ""}`).join(", ")}</div>`
+        : "";
       return `
         <div class="glass card">
           <div class="match-top">
             <div class="badges">
-              ${labelPrefix ? `<span class="pill pill-half">${labelPrefix}</span>` : ""}
+              ${prefix ? `<span class="pill pill-half">${prefix}</span>` : ""}
               <span class="pill ${catClass}">${r.cat}</span>
               <span class="pill pill-half">${r.half || "Tur"}</span>
-              ${r.stage ? `<span class="muted">${r.stage}</span>` : ""}
             </div>
-            ${r._src === "manual" && isAdmin ? `<button class="btn-del" onclick="removeLocal(${r._idx})">x</button>` : `<span class="muted">amfb.ro</span>`}
+            ${sc ? `<span class="score-badge">${sc.gf} - ${sc.ga}</span>` : `<span class="muted">amfb.ro</span>`}
           </div>
           <div class="match-title">${r._src === "manual" ? `ATC Champion vs ${r.opponent}` : r.opponent}</div>
           <div class="match-meta">
@@ -625,80 +639,84 @@
             ${r.time ? `<span>Ora ${r.time}</span>` : ""}
             <span>Baza: ${r.venue || "Coresi"}</span>
           </div>
+          ${scorersHtml}
         </div>`;
     }
 
-    function getAllTurMatches() {
-      const localRows = getLocal().map((r, i) => ({ ...r, ...extractDateAndTime(r), half: r.half || "Tur", _src: "manual", _idx: i }));
-      const remoteObj = getRemote();
-      const remoteRows = (remoteObj && Array.isArray(remoteObj.matches))
-        ? remoteObj.matches
-            .filter((r) => !r.pending_return && r.half !== "Retur" && /champion/i.test(`${r.raw || ""} ${r.opponent || ""}`))
-            .map((r) => ({
-              cat: r.cat || "2015 S1", half: r.half || "Tur",
-              stage: r.stage || "", opponent: r.opponent || r.raw || "Meci AMFB",
-              venue: r.venue || "Coresi", pending_return: false,
-              ...extractDateAndTime(r), _src: "amfb.ro"
-            }))
-        : [];
+    function renderStats() {
+      const matches = getAllMatches().filter((m) => !m.pending_return && m.scoreData);
+      const cats = statsFilter === "ALL" ? ["2015 S1", "2014 S1"] : [statsFilter];
+      const rowsHtml = cats.map((cat) => {
+        const list = matches.filter((m) => m.cat === cat);
+        let gf = 0, ga = 0, v = 0, e = 0, i = 0;
+        for (const m of list) {
+          const x = Number(m.scoreData.gf) || 0;
+          const y = Number(m.scoreData.ga) || 0;
+          gf += x; ga += y;
+          if (x > y) v++; else if (x === y) e++; else i++;
+        }
+        return `<tr><td><strong>${cat}</strong></td><td>${gf}</td><td>${ga}</td><td>${v}</td><td>${e}</td><td>${i}</td></tr>`;
+      }).join("");
+      document.getElementById("statsBody").innerHTML = rowsHtml;
+    }
 
-      return [...remoteRows, ...localRows]
-        .sort((a, b) => `${a.sortKey} ${a.time || ""}`.localeCompare(`${b.sortKey} ${b.time || ""}`));
+    function populateScoreSelect() {
+      const sel = document.getElementById("scoreMatchSelect");
+      const matches = getAllMatches().filter((m) => !m.pending_return);
+      sel.innerHTML = matches.map((m) => `<option value="${m.id}">${m.cat} • ${m.half} • ${m.opponent}</option>`).join("");
     }
 
     function render() {
-      const remoteObj = getRemote();
-      const turAll = getAllTurMatches();
-
-      document.getElementById("statAll").textContent = turAll.length;
-      document.getElementById("stat2015").textContent = turAll.filter((r) => r.cat === "2015 S1").length;
-      document.getElementById("stat2014").textContent = turAll.filter((r) => r.cat === "2014 S1").length;
+      const all = getAllMatches();
+      const tur = all.filter((m) => !m.pending_return && m.half !== "Retur")
+        .sort((a, b) => `${a.sortKey} ${a.time||""}`.localeCompare(`${b.sortKey} ${b.time||""}`));
 
       const todayIso = new Date().toISOString().slice(0, 10);
       const nextCards = ["2015 S1", "2014 S1"].map((cat) => {
-        const list = turAll.filter((r) => r.cat === cat);
-        const nextMatch = list.find((r) => r.sortKey >= todayIso) || list[list.length - 1];
-        return nextMatch ? renderCard(nextMatch, `Urmatorul ${cat}`) : "";
+        const list = tur.filter((m) => m.cat === cat);
+        const nxt = list.find((m) => m.sortKey >= todayIso) || list[list.length - 1];
+        return nxt ? renderCard(nxt, `Urmatorul ${cat}`) : "";
       }).filter(Boolean);
+      document.getElementById("nextMatchBox").innerHTML = nextCards.join("");
 
-      document.getElementById("nextMatchBox").innerHTML = nextCards.length
-        ? `<div class="muted" style="font-weight:700;">Urmatoarele meciuri (2015 & 2014)</div>${nextCards.join("")}`
-        : "";
-
-      const filteredTur = turAll.filter((r) => currentFilter === "ALL" || r.cat === currentFilter);
+      const filteredTur = tur.filter((m) => currentFilter === "ALL" || m.cat === currentFilter);
       document.getElementById("matchList").innerHTML = filteredTur.length
-        ? filteredTur.map((r) => renderCard(r)).join("")
-        : `<div class="glass card muted">Niciun meci gasit.</div>`;
+        ? filteredTur.map((m) => renderCard(m)).join("")
+        : `<div class="glass card muted">Niciun meci.</div>`;
 
-      const localRows = getLocal().map((r, i) => ({ ...r, ...extractDateAndTime(r), half: r.half || "Tur", _src: "manual", _idx: i }));
-      const remoteRet = (remoteObj?.matches || [])
-        .filter((r) => r.pending_return || r.half === "Retur")
-        .map((r) => ({
-          cat: r.cat || "2015 S1", half: "Retur", venue: r.venue || "Coresi",
-          pending_return: true, _src: "amfb.ro"
-        }));
-      const retRows = [...remoteRet, ...localRows.filter((r) => r.half === "Retur")]
-        .filter((r) => currentFilter === "ALL" || r.cat === currentFilter);
-      document.getElementById("returnList").innerHTML = retRows.length
-        ? retRows.map((r) => renderCard(r)).join("")
+      const ret = all.filter((m) => (m.pending_return || m.half === "Retur") && (currentFilter === "ALL" || m.cat === currentFilter));
+      document.getElementById("returnList").innerHTML = ret.length
+        ? ret.map((m) => renderCard(m)).join("")
         : `<div class="glass card pending-return"><div class="match-title">Retur neafisat inca!</div></div>`;
 
+      const remoteObj = getRemote();
       const dot = document.getElementById("statusDot");
       const info = document.getElementById("syncInfo");
       if (remoteObj && remoteObj.updated_at) {
         dot.classList.add("ok");
-        if (!info.dataset.manualStatus) info.textContent = "Actualizat AMFB: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
+        if (!info.dataset.manualStatus) info.textContent = "Actualizat: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
       }
+
+      renderStats();
+      populateScoreSelect();
     }
 
-    function getTodayIso() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-    }
-
-    function getTomorrowIso() {
-      const d = new Date(); d.setDate(d.getDate() + 1);
-      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    function updateCountdown() {
+      const now = new Date();
+      let diff = RETUR_START.getTime() - now.getTime();
+      if (diff < 0) diff = 0;
+      const totalSecs = Math.floor(diff / 1000);
+      const months = Math.floor(totalSecs / (30 * 86400));
+      const remAfterMonths = totalSecs % (30 * 86400);
+      const days = Math.floor(remAfterMonths / 86400);
+      const hours = Math.floor((totalSecs % 86400) / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+      document.getElementById("cdMonths").textContent = months;
+      document.getElementById("cdDays").textContent = days;
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
     }
 
     async function showMatchNotification(title, body) {
@@ -712,77 +730,42 @@
 
     async function triggerDaily18Notification(forceTest = false) {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
-      const today = getTodayIso();
-      if (!forceTest && localStorage.getItem(DAILY_NOTIF_KEY) === today) return;
-
-      const tomorrow = getTomorrowIso();
-      const tomorrowMatches = getAllTurMatches().filter((r) => r.sortKey === tomorrow);
-
-      if (tomorrowMatches.length) {
-        for (const m of tomorrowMatches) {
-          const team = extractOpponentName(m);
-          const ora = m.time || "ora nepublicata";
-          const data = m.dateRo || toRoDate(tomorrow);
-          const baza = m.venue || "Coresi";
-          await showMatchNotification(
-            `ATC Champion • ${m.cat}`,
-            `maine ai meci cu ${team}, ${ora}, ${data}, si baza ''${baza}''`
-          );
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+      if (!forceTest && localStorage.getItem(DAILY_NOTIF_KEY) === todayIso) return;
+      const t = new Date(); t.setDate(t.getDate() + 1);
+      const tomIso = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
+      const tomMatches = getAllMatches().filter((m) => !m.pending_return && m.sortKey === tomIso);
+      if (tomMatches.length) {
+        for (const m of tomMatches) {
+          await showMatchNotification(`ATC Champion • ${m.cat}`, `maine ai meci cu ${m.opponent}, ${m.time || "ora nepublicata"}, ${m.dateRo || toRoDate(tomIso)}, si baza ''${m.venue || "Coresi"}''`);
         }
       } else {
-        await showMatchNotification(
-          "ATC Champion • 18:00",
-          `Verificare zilnica (${toRoDate(today)}): nu ai meci maine.`
-        );
+        await showMatchNotification("ATC Champion • 18:00", `Verificare zilnica (${toRoDate(todayIso)}): nu ai meci maine.`);
       }
-
-      if (!forceTest) localStorage.setItem(DAILY_NOTIF_KEY, today);
-    }
-
-    function checkClockFor18() {
-      const now = new Date();
-      if (now.getHours() === 18 && now.getMinutes() === 0) {
-        triggerDaily18Notification(false);
-      }
+      if (!forceTest) localStorage.setItem(DAILY_NOTIF_KEY, todayIso);
     }
 
     async function syncFromServer(manual = false) {
       const btn = document.getElementById("syncBtn");
       const info = document.getElementById("syncInfo");
-      const nowTime = new Date().toLocaleTimeString("ro-RO");
-      btn.disabled = true; btn.textContent = "Actualizez...";
+      btn.disabled = true; btn.textContent = "...";
       try {
         const res = await fetch(`./matches.json?cb=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        const prev = localStorage.getItem(REMOTE_KEY);
-        const next = JSON.stringify(data);
-        localStorage.setItem(REMOTE_KEY, next);
+        localStorage.setItem(REMOTE_KEY, JSON.stringify(data));
         info.dataset.manualStatus = "1";
-        info.textContent = prev !== next ? `Date noi incarcate (${nowTime})` : `Verificat la ${nowTime}`;
+        info.textContent = "Actualizat la " + new Date().toLocaleTimeString("ro-RO");
         render();
         if (manual && swRegistration) await swRegistration.update();
       } catch (e) {
         info.dataset.manualStatus = "1";
-        info.textContent = `Eroare la ${nowTime}: ${e.message}`;
+        info.textContent = "Eroare: " + e.message;
       } finally {
         btn.disabled = false; btn.textContent = "Actualizeaza";
       }
     }
-
-    document.addEventListener("pointerdown", (e) => {
-      const btn = e.target.closest("button.primary, button.secondary");
-      if (!btn) return;
-      const rect = btn.getBoundingClientRect();
-      const span = document.createElement("span");
-      const size = Math.max(rect.width, rect.height);
-      span.className = "ripple";
-      span.style.width = span.style.height = `${size}px`;
-      span.style.left = `${e.clientX - rect.left - size / 2}px`;
-      span.style.top = `${e.clientY - rect.top - size / 2}px`;
-      btn.appendChild(span);
-      setTimeout(() => span.remove(), 600);
-    });
 
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setAuthMode(b.dataset.mode)));
 
@@ -791,60 +774,49 @@
       const email = document.getElementById("authEmail").value.trim().toLowerCase();
       const pass = document.getElementById("authPassword").value;
       const name = document.getElementById("authName").value.trim();
-      const code = document.getElementById("authCode").value.trim();
       const adminPass = document.getElementById("authAdminPass").value;
-
-      const emailErr = validateStrictGmail(email);
-      if (emailErr) return showAuthMsg(emailErr);
-      if (pass.length < 6) return showAuthMsg("Parola contului trebuie sa aiba minim 6 caractere.");
+      const err = validateAnyEmail(email);
+      if (err) return showAuthMsg(err);
+      if (pass.length < 6) return showAuthMsg("Parola trebuie sa aiba minim 6 caractere.");
 
       const users = getUsers();
       const passHash = await hashPass(pass);
-
       if (authMode === "signup") {
-        if (users[email]) return showAuthMsg("Acest cont Gmail exista deja. Foloseste Log In.");
-        if (code !== pendingCode) return showAuthMsg("Codul de confirmare de 6 cifre nu coincide.");
-        users[email] = { name: name || email.split("@")[0], passHash, verified: true };
+        if (users[email]) return showAuthMsg("Contul exista deja.");
+        users[email] = { name: name || email.split("@")[0], passHash };
         setUsers(users);
         setSession({ email, name: users[email].name, role: "basic" });
-        applySession();
-        render();
-        return;
+        applySession(); render(); return;
       }
-
-      const account = users[email];
-      if (!account || !account.verified) {
-        return showAuthMsg("Contul Gmail nu exista in aplicatie. Fa Sign Up mai intai.");
-      }
-      if (account.passHash !== passHash) {
-        return showAuthMsg("Parola contului Gmail este gresita.");
-      }
-
+      const acc = users[email];
+      if (!acc) return showAuthMsg("Nu exista cont cu acest email. Fa Sign Up.");
+      if (acc.passHash !== passHash) return showAuthMsg("Parola contului este gresita.");
       if (authMode === "admin") {
         if (adminPass !== ADMIN_PASS) return showAuthMsg("Parola Admins este gresita.");
-        setSession({ email, name: account.name, role: "admin" });
+        setSession({ email, name: acc.name, role: "admin" });
       } else {
-        setSession({ email, name: account.name, role: "basic" });
+        setSession({ email, name: acc.name, role: "basic" });
       }
-
-      applySession();
-      render();
+      applySession(); render();
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      localStorage.removeItem(SESSION_KEY);
-      applySession();
-    });
-
-    document.querySelectorAll(".nav-item, .nav-plus").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+    document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
 
     const tabOrder = ["ALL", "2015 S1", "2014 S1"];
-    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+    document.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-cat]").forEach((x) => x.classList.remove("active"));
       b.classList.add("active");
       currentFilter = b.dataset.cat;
-      updateThumb("tabThumb", Math.max(0, tabOrder.indexOf(currentFilter)));
+      document.getElementById("tabThumb").style.transform = `translateX(${Math.max(0, tabOrder.indexOf(currentFilter)) * 100}%)`;
       render();
+    }));
+
+    document.querySelectorAll("[data-stats-cat]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-stats-cat]").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      statsFilter = b.dataset.statsCat;
+      document.getElementById("statsThumb").style.transform = `translateX(${Math.max(0, tabOrder.indexOf(statsFilter)) * 100}%)`;
+      renderStats();
     }));
 
     document.getElementById("addForm").addEventListener("submit", (e) => {
@@ -852,8 +824,10 @@
       if (getSession()?.role !== "admin") return;
       const rows = getLocal();
       rows.push({
-        cat: document.getElementById("cat").value, half: "Tur",
-        date: document.getElementById("date").value, time: document.getElementById("time").value,
+        cat: document.getElementById("cat").value,
+        half: document.getElementById("half").value,
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value,
         opponent: document.getElementById("opponent").value.trim(),
         venue: document.getElementById("venue").value.trim() || "Coresi"
       });
@@ -867,16 +841,31 @@
       const rows = getLocal();
       for (const l of lines) {
         const [cat, date, time, opponent, venue] = l.split("|").map((s) => (s || "").trim());
-        if (cat && date && time && opponent) rows.push({ cat, half: "Tur", date, time, opponent, venue: venue || "Coresi" });
+        if (cat && date && time && opponent) rows.push({ cat, half: "Retur", date, time, opponent, venue: venue || "Coresi" });
       }
       setLocal(rows); document.getElementById("bulkInput").value = "";
-      switchView("viewMatches"); render();
+      switchView("viewReturn"); render();
     });
 
-    window.removeLocal = (idx) => {
+    document.getElementById("scoreForm").addEventListener("submit", (e) => {
+      e.preventDefault();
       if (getSession()?.role !== "admin") return;
-      const rows = getLocal(); rows.splice(idx, 1); setLocal(rows); render();
-    };
+      const id = document.getElementById("scoreMatchSelect").value;
+      const gf = Number(document.getElementById("goalsFor").value) || 0;
+      const ga = Number(document.getElementById("goalsAgainst").value) || 0;
+      const scorerName = document.getElementById("scorerName").value.trim();
+      const scorerMin = document.getElementById("scorerMin").value.trim();
+      const scores = getScores();
+      const prev = scores[id] || { gf: 0, ga: 0, scorers: [] };
+      const scorers = [...(prev.scorers || [])];
+      if (scorerName) scorers.push({ name: scorerName, min: scorerMin });
+      scores[id] = { gf, ga, scorers };
+      setScores(scores);
+      document.getElementById("scorerName").value = "";
+      document.getElementById("scorerMin").value = "";
+      switchView("viewStats");
+      render();
+    });
 
     document.getElementById("enableNotifBtn").addEventListener("click", async () => {
       if (!("Notification" in window)) return alert("Browserul nu suporta notificari.");
@@ -886,17 +875,15 @@
     });
 
     document.getElementById("copyWa").addEventListener("click", () => {
-      const remoteObj = getRemote();
-      const lines = (remoteObj?.matches || []).map((r) => {
-        if (r.pending_return) return `- ${r.cat} | Retur: Retur neafisat inca!`;
-        const { dateRo, time } = extractDateAndTime(r);
-        return `- ${r.cat} | ${dateRo} ${time || ""} - ${r.raw || r.opponent} (${r.venue || "Coresi"})`;
+      const lines = getAllMatches().filter((m) => !m.pending_return).map((m) => {
+        const sc = m.scoreData ? ` [${m.scoreData.gf}-${m.scoreData.ga}]` : "";
+        return `- ${m.cat} | ${m.half} | ${m.dateRo || ""} ${m.time || ""} - ${m.opponent}${sc} (${m.venue || "Coresi"})`;
       });
       navigator.clipboard.writeText("Program ATC Champion:\n" + lines.join("\n")).then(() => alert("Copiat!"));
     });
 
     document.getElementById("exportIcs").addEventListener("click", () => {
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART:20261225T090000","RRULE:FREQ=WEEKLY;BYDAY=FR","SUMMARY:Verifica meciurile ATC Champion","END:VEVENT","END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART:20270305T090000","RRULE:FREQ=WEEKLY;BYDAY=FR","SUMMARY:Verifica meciurile ATC Champion","END:VEVENT","END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       a.download = "champion-amfb-vineri.ics"; a.click();
@@ -908,8 +895,9 @@
       location.reload();
     });
 
-    document.getElementById("syncBtn").addEventListener("click", () => syncFromServer(true));
     document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
+    document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); applySession(); });
+    document.getElementById("syncBtn").addEventListener("click", () => syncFromServer(true));
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").then((r) => { swRegistration = r; }).catch(() => {});
@@ -919,8 +907,9 @@
     applySession();
     render();
     syncFromServer(false);
-    checkClockFor18();
-    setInterval(checkClockFor18, 30000);
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    setInterval(() => { const n = new Date(); if (n.getHours() === 18 && n.getMinutes() === 0) triggerDaily18Notification(false); }, 30000);
   </script>
 </body>
 </html>
