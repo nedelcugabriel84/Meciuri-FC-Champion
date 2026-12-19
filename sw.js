@@ -1,4 +1,4 @@
-const CACHE = "atc-champion-mobile-v4";
+const CACHE = "atc-champion-mobile-v5";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -27,7 +27,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Pentru pagină și manifest, încearcă întâi rețeaua ca să nu rămână versiunea veche
   if (event.request.mode === "navigate" || url.pathname.endsWith("manifest.json")) {
     event.respondWith(
       fetch(event.request)
