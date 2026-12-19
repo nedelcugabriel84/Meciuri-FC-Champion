@@ -29,6 +29,7 @@
       display: flex; justify-content: space-between; align-items: center;
     }
     h1 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+    .brand-logo { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; flex: 0 0 auto; }
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; display: inline-block; }
     .status-dot.ok { background: var(--accent); }
     .sync-btn {
@@ -47,14 +48,18 @@
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
     }
+    .card.pending-return { border-style: dashed; border-color: #475569; background: #111827; }
     .view-section { display: grid; gap: 12px; }
+    .section-title { font-size: 0.92rem; font-weight: 700; color: #e2e8f0; margin-top: 4px; }
     .match-card { display: grid; gap: 8px; }
-    .match-top { display: flex; justify-content: space-between; align-items: center; }
+    .match-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .pill {
       display: inline-block; padding: 3px 9px; border-radius: 999px;
       background: #14532d; color: #bbf7d0; font-size: 0.75rem; font-weight: 700;
     }
     .pill-2014 { background: #1e3a8a; color: #bfdbfe; }
+    .pill-half { background: #334155; color: #e2e8f0; }
     .match-title { font-size: 1.02rem; font-weight: 700; }
     .match-meta { color: var(--muted); font-size: 0.86rem; display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-del { background: transparent; color: #f87171; border: none; font-size: 1rem; padding: 4px 8px; }
@@ -95,7 +100,11 @@
 </head>
 <body>
   <header>
-    <h1><span id="statusDot" class="status-dot"></span> ATC Champion</h1>
+    <h1>
+      <span id="statusDot" class="status-dot"></span>
+      <img src="./icon.svg" alt="Champion Football Academy" class="brand-logo" />
+      <span>ATC Champion</span>
+    </h1>
     <button class="sync-btn" id="syncBtn" type="button">Actualizeaza</button>
   </header>
 
@@ -206,18 +215,68 @@
       }).format(dt);
     }
 
+    function renderCard(r) {
+      const catClass = r.cat.startsWith("2014") ? "pill-2014" : "";
+      const halfLabel = r.half || "Tur";
+
+      if (r.pending_return) {
+        return `
+          <div class="card match-card pending-return">
+            <div class="match-top">
+              <div class="badges">
+                <span class="pill ${catClass}">${r.cat}</span>
+                <span class="pill pill-half">Retur</span>
+              </div>
+              <span class="muted">amfb.ro</span>
+            </div>
+            <div class="match-title">Retur neafisat inca!</div>
+            <div class="match-meta">
+              <span>Baza: ${r.venue || "Coresi"}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const dateLabel = formatDateRo(r.date);
+      const dateText = dateLabel || "Data nepublicata pe AMFB";
+      const timeText = r.time ? `Ora ${r.time}` : "";
+      const venueText = r.venue || "Coresi";
+
+      return `
+        <div class="card match-card">
+          <div class="match-top">
+            <div class="badges">
+              <span class="pill ${catClass}">${r.cat}</span>
+              <span class="pill pill-half">${halfLabel}</span>
+              ${r.stage ? `<span class="muted">${r.stage}</span>` : ""}
+            </div>
+            ${r._src === "manual" ? `<button class="btn-del" onclick="removeLocal(${r._idx})">x</button>` : `<span class="muted">amfb.ro</span>`}
+          </div>
+          <div class="match-title">${r._src === "manual" ? `ATC Champion vs ${r.opponent}` : r.opponent}</div>
+          <div class="match-meta">
+            <span>Data: ${dateText}</span>
+            ${timeText ? `<span>${timeText}</span>` : ""}
+            <span>Baza: ${venueText}</span>
+          </div>
+        </div>
+      `;
+    }
+
     function render() {
-      const localRows = getLocal().map((r, i) => ({ ...r, _src: "manual", _idx: i }));
+      const localRows = getLocal().map((r, i) => ({ ...r, half: r.half || "Tur", _src: "manual", _idx: i }));
       const remoteObj = getRemote();
       const remoteRows = (remoteObj && Array.isArray(remoteObj.matches))
         ? remoteObj.matches.map((r) => {
             const { date, time } = extractDateAndTime(r);
             return {
               cat: r.cat || "2015 S1",
+              half: r.half || (r.pending_return ? "Retur" : "Tur"),
+              stage: r.stage || "",
               date,
               time,
               opponent: r.opponent || r.raw || "Meci AMFB",
               venue: r.venue || "Coresi",
+              pending_return: Boolean(r.pending_return),
               _src: "amfb.ro"
             };
           })
@@ -234,31 +293,31 @@
         dot.classList.remove("ok");
       }
 
-      const all = [...remoteRows, ...localRows]
-        .filter((r) => currentFilter === "ALL" || r.cat === currentFilter)
+      const filtered = [...remoteRows, ...localRows]
+        .filter((r) => currentFilter === "ALL" || r.cat === currentFilter);
+
+      const turRows = filtered
+        .filter((r) => !r.pending_return && r.half !== "Retur")
         .sort((a, b) => `${a.date || "9999-99-99"} ${a.time || ""}`.localeCompare(`${b.date || "9999-99-99"} ${b.time || ""}`));
 
+      const returRows = filtered.filter((r) => r.pending_return || r.half === "Retur");
+
       const list = document.getElementById("matchList");
-      list.innerHTML = all.length ? all.map((r) => {
-        const dateLabel = formatDateRo(r.date);
-        const dateText = dateLabel || "Data nepublicata pe AMFB";
-        const timeText = r.time ? `Ora ${r.time}` : "";
-        const venueText = r.venue || "Coresi";
-        return `
-          <div class="card match-card">
-            <div class="match-top">
-              <span class="pill ${r.cat.startsWith("2014") ? "pill-2014" : ""}">${r.cat}</span>
-              ${r._src === "manual" ? `<button class="btn-del" onclick="removeLocal(${r._idx})">x</button>` : `<span class="muted">amfb.ro</span>`}
-            </div>
-            <div class="match-title">${r._src === "manual" ? `ATC Champion vs ${r.opponent}` : r.opponent}</div>
-            <div class="match-meta">
-              <span>Data: ${dateText}</span>
-              ${timeText ? `<span>${timeText}</span>` : ""}
-              <span>Baza: ${venueText}</span>
-            </div>
-          </div>
-        `;
-      }).join("") : `<div class="card muted">Niciun meci gasit.</div>`;
+      if (!turRows.length && !returRows.length) {
+        list.innerHTML = `<div class="card muted">Niciun meci gasit.</div>`;
+        return;
+      }
+
+      const blocks = [];
+      if (turRows.length) {
+        blocks.push(`<div class="section-title">Tur</div>`);
+        blocks.push(...turRows.map(renderCard));
+      }
+      if (returRows.length) {
+        blocks.push(`<div class="section-title">Retur</div>`);
+        blocks.push(...returRows.map(renderCard));
+      }
+      list.innerHTML = blocks.join("");
     }
 
     async function checkAndApplyAppUpdate() {
@@ -290,13 +349,12 @@
         if (activated) return true;
       }
 
-      // Verifică și dacă index.html s-a schimbat pe server chiar fără schimbare în sw.js
       try {
         const res = await fetch(`./index.html?cb=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
           const html = await res.text();
           const prevHash = localStorage.getItem("atc_index_hash");
-          const nextHash = String(html.length) + ":" + (html.match(/CACHE\s*=\s*"([^"]+)"/)?.[1] || "");
+          const nextHash = String(html.length);
           if (prevHash && prevHash !== nextHash) {
             localStorage.setItem("atc_index_hash", nextHash);
             if ("caches" in window) {
@@ -392,6 +450,7 @@
       const rows = getLocal();
       rows.push({
         cat: document.getElementById("cat").value,
+        half: "Tur",
         date: document.getElementById("date").value,
         time: document.getElementById("time").value,
         opponent: document.getElementById("opponent").value.trim(),
@@ -409,7 +468,7 @@
       const rows = getLocal();
       for (const line of lines) {
         const [cat, date, time, opponent, venue] = line.split("|").map((s) => (s || "").trim());
-        if (cat && date && time && opponent) rows.push({ cat, date, time, opponent, venue: venue || "Coresi" });
+        if (cat && date && time && opponent) rows.push({ cat, half: "Tur", date, time, opponent, venue: venue || "Coresi" });
       }
       setLocal(rows);
       document.getElementById("bulkInput").value = "";
@@ -423,12 +482,13 @@
       const remoteRows = (remoteObj && Array.isArray(remoteObj.matches)) ? remoteObj.matches : [];
       const lines = [
         ...remoteRows.map((r) => {
+          if (r.pending_return) return `- ${r.cat} | Retur: Retur neafisat inca! (${r.venue || "Coresi"})`;
           const { date, time } = extractDateAndTime(r);
           const dt = [formatDateRo(date), time].filter(Boolean).join(" ");
           const venue = r.venue || "Coresi";
-          return `- ${r.cat} | ${dt ? dt + " - " : ""}${r.raw || r.opponent} (${venue})`;
+          return `- ${r.cat} | ${r.half || "Tur"} | ${dt ? dt + " - " : ""}${r.raw || r.opponent} (${venue})`;
         }),
-        ...localRows.map((r) => `- ${r.cat} | ${formatDateRo(r.date)} ${r.time} - ATC Champion vs ${r.opponent} (${r.venue || "Coresi"})`)
+        ...localRows.map((r) => `- ${r.cat} | ${r.half || "Tur"} | ${formatDateRo(r.date)} ${r.time} - ATC Champion vs ${r.opponent} (${r.venue || "Coresi"})`)
       ];
       if (!lines.length) return alert("Niciun meci de copiat!");
       const text = "Program ATC Champion (AMFB Seria 1):\n" + lines.join("\n");
