@@ -64,7 +64,7 @@ def parse_matches(cat: str, html: str) -> list[dict]:
             if el.find("table"):
                 continue
             txt = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
-            if 0 < len(txt) <= 140 and ("data" in txt.lower() or "etapa" in txt.lower()):
+            if 0 < len(txt) <= 160 and ("data" in txt.lower() or "etapa" in txt.lower()):
                 stage, raw_date = extract_stage_and_date(txt)
                 if stage:
                     current_stage = stage
