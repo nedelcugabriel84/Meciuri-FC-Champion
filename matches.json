@@ -1,4 +1,237 @@
 {
-  "updated_at": null,
-  "matches": []
+  "updated_at": "2026-12-19T06:28:06.060061+00:00",
+  "matches": [
+    {
+      "cat": "2015 S1",
+      "raw": "09:50 | ATC Champion | FC FCSB"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "16:30 | FC New Champion | CS Dinamo Bucuresti"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "09:40 | ACS Sport Team Bucuresti | ATC Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "15:30 | FC SFR | FC New Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "10:50 | ATC Champion | FC Rapid 1923 SA"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "16:40 | FC New Champion | ACS All Stars"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "10:50 | CSU Stiinta Bucuresti | ATC Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "16:40 | ACS Super Star Junior 2020 | FC New Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "12:00 | ATC Champion | CS Oxigen Bucuresti"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "16:40 | AS New Stars Football Club | FC New Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "12:00 | CS Dinamo Bucuresti | ATC Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "15:30 | FC New Champion | Juniorii Viitorului"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "13:10 | ATC Champion | FC SFR"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "15:30 | Asterra | FC New Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "13:10 | ACS All Stars | ATC Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "14:20 | FC New Champion | ACS Herea FA"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "14:20 | ATC Champion | FC New Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "13:10 | FC New Champion | CSA Steaua"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "14:20 | AS New Stars Football Club | ATC Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "13:10 | FC FCSB | FC New Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "15:30 | ATC Champion | Juniorii Viitorului"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "12:00 | FC New Champion | ACS Sport Team Bucuresti"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "15:30 | Asterra | ATC Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "12:00 | FC Rapid 1923 SA | FC New Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "16:40 | ATC Champion | ACS Herea FA"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "10:50 | FC New Champion | CSU Stiinta Bucuresti"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "16:40 | ATC Champion | ACS Super Star Junior 2020"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "10:50 | CS Oxigen Bucuresti | FC New Champion"
+    },
+    {
+      "cat": "2015 S1",
+      "raw": "16:40 | CSA Steaua | ATC Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "11:10 | ATC Champion | CSU Stiinta Bucuresti"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "16:30 | FC New Champion | AS New Stars Football Club"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "9:40 | Arsenal Sport | FC New Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "10:50 | CSS 1 | ATC Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "12:00 | ATC Champion | LPS Mircea Eliade"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "16:40 | FC New Champion | ACS Herea FA"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "12:00 | Juniorii Viitorului | ATC Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "16:40 | CS AIF Adrian Mutu | FC New Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "13:10 | ATC Champion | AS New Stars Football Club"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "16:40 | FC Danilescu | FC New Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "13:10 | Arsenal Sport | ATC Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "15:30 | FC New Champion | ACS All Stars"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "14:20 | ATC Champion | ACS Herea FA"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "15:30 | ACS Victoria 2010 | FC New Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "14:20 | FC New Champion | ATC Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "14:20 | Real Cadet | FC New Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "15:30 | ATC Champion | FC Danilescu"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "13:10 | FC New Champion | FC FCSB"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "15:30 | ACS All Stars | ATC Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "13:10 | FC Rapid 1923 SA | FC New Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "16:40 | ATC Champion | ACS Victoria 2010"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "12:00 | FC New Champion | CSU Stiinta Bucuresti"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "16:40 | ATC Champion | CS AIF Adrian Mutu"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "12:00 | CSS 1 | FC New Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "16:40 | Real Cadet | ATC Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "10:50 | FC New Champion | LPS Mircea Eliade"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "15:30 | ATC Champion | FC FCSB"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "10:50 | Juniorii Viitorului | FC New Champion"
+    },
+    {
+      "cat": "2014 S1",
+      "raw": "15:30 | FC Rapid 1923 SA | ATC Champion"
+    }
+  ]
 }
