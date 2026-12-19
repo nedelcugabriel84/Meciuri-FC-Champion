@@ -42,7 +42,6 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Liquid Blobs */
     .blob {
       position: fixed; pointer-events: none; z-index: 0; border-radius: 999px;
       filter: blur(65px); opacity: 0.5; animation: drift 12s ease-in-out infinite alternate;
@@ -67,7 +66,6 @@
         inset 0 -1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Animations */
     @keyframes viewIn {
       from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(6px); }
       to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
@@ -82,7 +80,6 @@
     .view-section:not(.hidden) { animation: viewIn 0.34s var(--ease-smooth) both; }
     .shake { animation: shake 0.36s var(--ease-smooth); }
 
-    /* AUTH */
     #authScreen {
       position: relative; z-index: 50;
       min-height: 100dvh; display: grid; place-items: center; padding: 20px;
@@ -96,7 +93,6 @@
     .auth-head h2 { margin: 0; font-size: 1.38rem; letter-spacing: -0.03em; }
     .auth-head p { margin: 3px 0 0; font-size: 0.82rem; color: var(--muted); }
 
-    /* Sliding Segmented Switch */
     .mode-switch {
       position: relative;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
@@ -135,7 +131,6 @@
       transform: translateY(-1px);
     }
 
-    /* SHELL */
     #appShell { position: relative; z-index: 10; }
     header {
       position: sticky; top: 0; z-index: 25;
@@ -248,7 +243,6 @@
     }
     .links a:active { transform: scale(0.97); }
 
-    /* Floating Liquid Dock */
     .bottom-nav {
       position: fixed; bottom: 14px; left: 14px; right: 14px; z-index: 35;
       max-width: 600px; margin: 0 auto; border-radius: 30px;
@@ -358,7 +352,7 @@
             <div class="stat-box"><div class="stat-num" id="stat2014">0</div><div class="stat-lbl">2014 S1</div></div>
           </div>
         </div>
-        <div id="nextMatchBox"></div>
+        <div id="nextMatchBox" style="display:grid; gap:10px;"></div>
       </section>
 
       <section id="viewMatches" class="view-section hidden">
@@ -402,7 +396,7 @@
 
       <section id="viewMore" class="view-section hidden">
         <div class="glass card" style="gap: 10px;">
-          <button class="primary" id="enableNotifBtn" type="button">Activeaza notificari (meciul de maine)</button>
+          <button class="primary" id="enableNotifBtn" type="button">Activeaza notificari zilnice (18:00)</button>
           <div id="notifStatus" class="muted" style="text-align:center;">Notificari: neverificate</div>
           <button class="secondary" id="copyWa" type="button">Copiaza program pt WhatsApp</button>
           <button class="secondary" id="exportIcs" type="button">Exporta memento Vineri 09:00 (.ics)</button>
@@ -431,7 +425,7 @@
     const REMOTE_KEY = "champion_amfb_remote_v2";
     const USERS_KEY = "champion_amfb_gmail_users_v2";
     const SESSION_KEY = "champion_amfb_session_v2";
-    const NOTIFIED_KEY = "champion_amfb_notified_v1";
+    const DAILY_NOTIF_KEY = "champion_amfb_daily_18_v1";
     const ADMIN_PASS = "zapakitat1";
 
     let authMode = "login";
@@ -465,8 +459,6 @@
     const setUsers = (u) => localStorage.setItem(USERS_KEY, JSON.stringify(u));
     const getSession = () => JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
     const setSession = (s) => localStorage.setItem(SESSION_KEY, JSON.stringify(s));
-    const getNotified = () => JSON.parse(localStorage.getItem(NOTIFIED_KEY) || "{}");
-    const setNotified = (o) => localStorage.setItem(NOTIFIED_KEY, JSON.stringify(o));
 
     function validateStrictGmail(email) {
       const clean = email.trim().toLowerCase();
@@ -573,6 +565,15 @@
       return `${y}-${m}-${d}`;
     }
 
+    function extractOpponentName(r) {
+      if (r._src === "manual") return `ATC Champion vs ${r.opponent}`;
+      const raw = String(r.opponent || r.raw || "").trim();
+      const parts = raw.split("|").map((p) => p.trim()).filter(Boolean);
+      const teams = parts.filter((p) => !/^\d{1,2}:\d{2}$/.test(p));
+      const opp = teams.find((t) => !/champion/i.test(t));
+      return opp || raw;
+    }
+
     function extractDateAndTime(r) {
       const rawText = `${r.raw || ""} ${r.opponent || ""}`;
       let cand = r.match_date || r.date_raw || r.date_iso || r.date ||
@@ -593,7 +594,7 @@
       return { dateRo, sortKey: toIsoSortKey(dateRo), time: timeStr };
     }
 
-    function renderCard(r) {
+    function renderCard(r, labelPrefix = "") {
       const isAdmin = getSession()?.role === "admin";
       const catClass = r.cat.startsWith("2014") ? "pill-2014" : "";
       if (r.pending_return) {
@@ -611,6 +612,7 @@
         <div class="glass card">
           <div class="match-top">
             <div class="badges">
+              ${labelPrefix ? `<span class="pill pill-half">${labelPrefix}</span>` : ""}
               <span class="pill ${catClass}">${r.cat}</span>
               <span class="pill pill-half">${r.half || "Tur"}</span>
               ${r.stage ? `<span class="muted">${r.stage}</span>` : ""}
@@ -626,42 +628,59 @@
         </div>`;
     }
 
-    function render() {
+    function getAllTurMatches() {
       const localRows = getLocal().map((r, i) => ({ ...r, ...extractDateAndTime(r), half: r.half || "Tur", _src: "manual", _idx: i }));
       const remoteObj = getRemote();
       const remoteRows = (remoteObj && Array.isArray(remoteObj.matches))
         ? remoteObj.matches
-            .filter((r) => r.pending_return || /champion/i.test(`${r.raw || ""} ${r.opponent || ""}`))
+            .filter((r) => !r.pending_return && r.half !== "Retur" && /champion/i.test(`${r.raw || ""} ${r.opponent || ""}`))
             .map((r) => ({
-              cat: r.cat || "2015 S1", half: r.half || (r.pending_return ? "Retur" : "Tur"),
+              cat: r.cat || "2015 S1", half: r.half || "Tur",
               stage: r.stage || "", opponent: r.opponent || r.raw || "Meci AMFB",
-              venue: r.venue || "Coresi", pending_return: Boolean(r.pending_return),
+              venue: r.venue || "Coresi", pending_return: false,
               ...extractDateAndTime(r), _src: "amfb.ro"
             }))
         : [];
 
-      const all = [...remoteRows, ...localRows];
-      const turAll = all.filter((r) => !r.pending_return && r.half !== "Retur")
+      return [...remoteRows, ...localRows]
         .sort((a, b) => `${a.sortKey} ${a.time || ""}`.localeCompare(`${b.sortKey} ${b.time || ""}`));
+    }
+
+    function render() {
+      const remoteObj = getRemote();
+      const turAll = getAllTurMatches();
 
       document.getElementById("statAll").textContent = turAll.length;
       document.getElementById("stat2015").textContent = turAll.filter((r) => r.cat === "2015 S1").length;
       document.getElementById("stat2014").textContent = turAll.filter((r) => r.cat === "2014 S1").length;
 
       const todayIso = new Date().toISOString().slice(0, 10);
-      const nextMatch = turAll.find((r) => r.sortKey >= todayIso) || turAll[turAll.length - 1];
-      document.getElementById("nextMatchBox").innerHTML = nextMatch
-        ? `<div class="muted" style="font-weight:700;margin-bottom:6px;">Urmatorul meci</div>${renderCard(nextMatch)}`
+      const nextCards = ["2015 S1", "2014 S1"].map((cat) => {
+        const list = turAll.filter((r) => r.cat === cat);
+        const nextMatch = list.find((r) => r.sortKey >= todayIso) || list[list.length - 1];
+        return nextMatch ? renderCard(nextMatch, `Urmatorul ${cat}`) : "";
+      }).filter(Boolean);
+
+      document.getElementById("nextMatchBox").innerHTML = nextCards.length
+        ? `<div class="muted" style="font-weight:700;">Urmatoarele meciuri (2015 & 2014)</div>${nextCards.join("")}`
         : "";
 
       const filteredTur = turAll.filter((r) => currentFilter === "ALL" || r.cat === currentFilter);
       document.getElementById("matchList").innerHTML = filteredTur.length
-        ? filteredTur.map(renderCard).join("")
+        ? filteredTur.map((r) => renderCard(r)).join("")
         : `<div class="glass card muted">Niciun meci gasit.</div>`;
 
-      const retRows = all.filter((r) => (r.pending_return || r.half === "Retur") && (currentFilter === "ALL" || r.cat === currentFilter));
+      const localRows = getLocal().map((r, i) => ({ ...r, ...extractDateAndTime(r), half: r.half || "Tur", _src: "manual", _idx: i }));
+      const remoteRet = (remoteObj?.matches || [])
+        .filter((r) => r.pending_return || r.half === "Retur")
+        .map((r) => ({
+          cat: r.cat || "2015 S1", half: "Retur", venue: r.venue || "Coresi",
+          pending_return: true, _src: "amfb.ro"
+        }));
+      const retRows = [...remoteRet, ...localRows.filter((r) => r.half === "Retur")]
+        .filter((r) => currentFilter === "ALL" || r.cat === currentFilter);
       document.getElementById("returnList").innerHTML = retRows.length
-        ? retRows.map(renderCard).join("")
+        ? retRows.map((r) => renderCard(r)).join("")
         : `<div class="glass card pending-return"><div class="match-title">Retur neafisat inca!</div></div>`;
 
       const dot = document.getElementById("statusDot");
@@ -670,6 +689,11 @@
         dot.classList.add("ok");
         if (!info.dataset.manualStatus) info.textContent = "Actualizat AMFB: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
       }
+    }
+
+    function getTodayIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
     }
 
     function getTomorrowIso() {
@@ -686,25 +710,40 @@
       try { new Notification(title, { body, icon: "./icon.svg" }); } catch (_) {}
     }
 
-    async function checkTomorrowMatches(forceTest = false) {
+    async function triggerDaily18Notification(forceTest = false) {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const today = getTodayIso();
+      if (!forceTest && localStorage.getItem(DAILY_NOTIF_KEY) === today) return;
+
       const tomorrow = getTomorrowIso();
-      const remoteObj = getRemote();
-      const rows = (remoteObj?.matches || []).filter((r) => !r.pending_return && /champion/i.test(`${r.raw||""} ${r.opponent||""}`))
-        .map((r) => ({ ...r, ...extractDateAndTime(r) }));
-      const matches = rows.filter((r) => r.sortKey === tomorrow);
-      const notified = getNotified();
-      if (!matches.length) {
-        if (forceTest) await showMatchNotification("ATC Champion", `Nu ai meci maine (${tomorrow}). Notificarile sunt active.`);
-        return;
+      const tomorrowMatches = getAllTurMatches().filter((r) => r.sortKey === tomorrow);
+
+      if (tomorrowMatches.length) {
+        for (const m of tomorrowMatches) {
+          const team = extractOpponentName(m);
+          const ora = m.time || "ora nepublicata";
+          const data = m.dateRo || toRoDate(tomorrow);
+          const baza = m.venue || "Coresi";
+          await showMatchNotification(
+            `ATC Champion • ${m.cat}`,
+            `maine ai meci cu ${team}, ${ora}, ${data}, si baza ''${baza}''`
+          );
+        }
+      } else {
+        await showMatchNotification(
+          "ATC Champion • 18:00",
+          `Verificare zilnica (${toRoDate(today)}): nu ai meci maine.`
+        );
       }
-      for (const m of matches) {
-        const k = `${m.cat}|${m.sortKey}|${m.time||""}`;
-        if (!forceTest && notified[k]) continue;
-        await showMatchNotification(`Meci maine — ${m.cat}`, `${m.raw || m.opponent} | ${m.dateRo} ${m.time || ""} | Coresi`);
-        notified[k] = Date.now();
+
+      if (!forceTest) localStorage.setItem(DAILY_NOTIF_KEY, today);
+    }
+
+    function checkClockFor18() {
+      const now = new Date();
+      if (now.getHours() === 18 && now.getMinutes() === 0) {
+        triggerDaily18Notification(false);
       }
-      setNotified(notified);
     }
 
     async function syncFromServer(manual = false) {
@@ -722,7 +761,6 @@
         info.dataset.manualStatus = "1";
         info.textContent = prev !== next ? `Date noi incarcate (${nowTime})` : `Verificat la ${nowTime}`;
         render();
-        await checkTomorrowMatches(false);
         if (manual && swRegistration) await swRegistration.update();
       } catch (e) {
         info.dataset.manualStatus = "1";
@@ -732,7 +770,6 @@
       }
     }
 
-    // Ripple effect on buttons
     document.addEventListener("pointerdown", (e) => {
       const btn = e.target.closest("button.primary, button.secondary");
       if (!btn) return;
@@ -844,8 +881,8 @@
     document.getElementById("enableNotifBtn").addEventListener("click", async () => {
       if (!("Notification" in window)) return alert("Browserul nu suporta notificari.");
       const perm = await Notification.requestPermission();
-      document.getElementById("notifStatus").textContent = "Notificari: " + perm;
-      if (perm === "granted") await checkTomorrowMatches(true);
+      document.getElementById("notifStatus").textContent = "Notificari zilnice 18:00: " + perm;
+      if (perm === "granted") await triggerDaily18Notification(true);
     });
 
     document.getElementById("copyWa").addEventListener("click", () => {
@@ -882,6 +919,8 @@
     applySession();
     render();
     syncFromServer(false);
+    checkClockFor18();
+    setInterval(checkClockFor18, 30000);
   </script>
 </body>
 </html>
