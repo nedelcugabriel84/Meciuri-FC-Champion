@@ -215,7 +215,7 @@
               date,
               time,
               opponent: r.opponent || r.raw || "Meci AMFB",
-              venue: r.venue || "-",
+              venue: r.venue || "Coresi",
               _src: "amfb.ro"
             };
           })
@@ -241,6 +241,7 @@
         const dateLabel = formatDateRo(r.date);
         const dateText = dateLabel || "Data nepublicata pe AMFB";
         const timeText = r.time ? `Ora ${r.time}` : "";
+        const venueText = r.venue || "Coresi";
         return `
           <div class="card match-card">
             <div class="match-top">
@@ -251,7 +252,7 @@
             <div class="match-meta">
               <span>Data: ${dateText}</span>
               ${timeText ? `<span>${timeText}</span>` : ""}
-              <span>Baza: ${r.venue || "-"}</span>
+              <span>Baza: ${venueText}</span>
             </div>
           </div>
         `;
@@ -332,7 +333,7 @@
         date: document.getElementById("date").value,
         time: document.getElementById("time").value,
         opponent: document.getElementById("opponent").value.trim(),
-        venue: document.getElementById("venue").value.trim()
+        venue: document.getElementById("venue").value.trim() || "Coresi"
       });
       setLocal(rows);
       e.target.reset();
@@ -362,9 +363,10 @@
         ...remoteRows.map((r) => {
           const { date, time } = extractDateAndTime(r);
           const dt = [formatDateRo(date), time].filter(Boolean).join(" ");
-          return `- ${r.cat} | ${dt ? dt + " - " : ""}${r.raw || r.opponent}`;
+          const venue = r.venue || "Coresi";
+          return `- ${r.cat} | ${dt ? dt + " - " : ""}${r.raw || r.opponent} (${venue})`;
         }),
-        ...localRows.map((r) => `- ${r.cat} | ${formatDateRo(r.date)} ${r.time} - ATC Champion vs ${r.opponent} (${r.venue})`)
+        ...localRows.map((r) => `- ${r.cat} | ${formatDateRo(r.date)} ${r.time} - ATC Champion vs ${r.opponent} (${r.venue || "Coresi"})`)
       ];
       if (!lines.length) return alert("Niciun meci de copiat!");
       const text = "Program ATC Champion (AMFB Seria 1):\n" + lines.join("\n");
