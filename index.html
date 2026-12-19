@@ -159,6 +159,8 @@
     const LOCAL_KEY = "champion_amfb_local_v2";
     const REMOTE_KEY = "champion_amfb_remote_v2";
     let currentFilter = "ALL";
+    let swRegistration = null;
+    let reloadingForUpdate = false;
 
     const getLocal = () => JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
     const setLocal = (rows) => localStorage.setItem(LOCAL_KEY, JSON.stringify(rows));
@@ -259,6 +261,59 @@
       }).join("") : `<div class="card muted">Niciun meci gasit.</div>`;
     }
 
+    async function checkAndApplyAppUpdate() {
+      if (!("serviceWorker" in navigator)) return false;
+      const reg = swRegistration || await navigator.serviceWorker.getRegistration();
+      if (!reg) return false;
+
+      await reg.update();
+
+      if (reg.waiting) {
+        reloadingForUpdate = true;
+        reg.waiting.postMessage({ type: "SKIP_WAITING" });
+        return true;
+      }
+
+      const installing = reg.installing;
+      if (installing) {
+        const activated = await new Promise((resolve) => {
+          const timeout = setTimeout(() => resolve(false), 4000);
+          installing.addEventListener("statechange", () => {
+            if (installing.state === "installed" && reg.waiting) {
+              clearTimeout(timeout);
+              reloadingForUpdate = true;
+              reg.waiting.postMessage({ type: "SKIP_WAITING" });
+              resolve(true);
+            }
+          });
+        });
+        if (activated) return true;
+      }
+
+      // Verifică și dacă index.html s-a schimbat pe server chiar fără schimbare în sw.js
+      try {
+        const res = await fetch(`./index.html?cb=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const html = await res.text();
+          const prevHash = localStorage.getItem("atc_index_hash");
+          const nextHash = String(html.length) + ":" + (html.match(/CACHE\s*=\s*"([^"]+)"/)?.[1] || "");
+          if (prevHash && prevHash !== nextHash) {
+            localStorage.setItem("atc_index_hash", nextHash);
+            if ("caches" in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.map((k) => caches.delete(k)));
+            }
+            reloadingForUpdate = true;
+            location.reload();
+            return true;
+          }
+          localStorage.setItem("atc_index_hash", nextHash);
+        }
+      } catch (_) {}
+
+      return false;
+    }
+
     async function syncFromServer(manual = false) {
       const btn = document.getElementById("syncBtn");
       const info = document.getElementById("syncInfo");
@@ -266,7 +321,7 @@
 
       if (btn) {
         btn.disabled = true;
-        btn.textContent = "Verific...";
+        btn.textContent = "Actualizez...";
       }
 
       try {
@@ -287,12 +342,19 @@
           : `Verificat la ${nowTime} - fara modificari in matches.json`;
 
         render();
+
+        if (manual) {
+          const updatedApp = await checkAndApplyAppUpdate();
+          if (updatedApp) {
+            info.textContent = "Versiune noua gasita, se reincarca aplicatia...";
+          }
+        }
       } catch (err) {
         info.dataset.manualStatus = "1";
         info.textContent = `Eroare la ${nowTime}: ${err.message}`;
         render();
       } finally {
-        if (btn) {
+        if (btn && !reloadingForUpdate) {
           btn.disabled = false;
           btn.textContent = "Actualizeaza";
         }
@@ -408,7 +470,12 @@
     document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (reloadingForUpdate) location.reload();
+      });
+      navigator.serviceWorker.register("./sw.js")
+        .then((reg) => { swRegistration = reg; })
+        .catch(() => {});
     }
 
     render();
