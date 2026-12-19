@@ -72,6 +72,7 @@
     .view-section:not(.hidden) { animation: viewIn 0.28s var(--ease-smooth) both; }
     .shake { animation: shake 0.32s var(--ease-smooth); }
 
+    /* AUTH */
     #authScreen {
       position: relative; z-index: 50;
       min-height: 100dvh; display: grid; place-items: center; padding: 20px;
@@ -105,6 +106,7 @@
     }
     input:focus, select:focus, textarea:focus { border-color: rgba(74, 222, 128, 0.85); }
 
+    /* HEADER */
     #appShell { position: relative; z-index: 10; }
     header {
       position: sticky; top: 0; z-index: 25;
@@ -312,7 +314,7 @@
         <div id="returnList" style="display:grid; gap:10px;"></div>
       </section>
 
-      <!-- CLASAMENT / STATISTICI -->
+      <!-- STATISTICI -->
       <section id="viewStats" class="view-section hidden">
         <div class="tabs">
           <div class="tab-thumb" id="statsThumb"></div>
@@ -411,10 +413,6 @@
       <!-- OPTIUNI -->
       <section id="viewMore" class="view-section hidden">
         <div class="glass card" style="gap:10px;">
-          <label>URL sincronizare globala (JSON endpoint / Worker)
-            <input id="globalApiInput" type="url" placeholder="https://..." />
-          </label>
-          <button class="secondary" id="saveGlobalApiBtn" type="button">Salveaza URL global</button>
           <button class="primary" id="enableNotifBtn" type="button">Activeaza notificari zilnice (18:00)</button>
           <div id="notifStatus" class="muted" style="text-align:center;">Notificari: neverificate</div>
           <button class="secondary" id="copyWa" type="button">Copiaza program pt WhatsApp</button>
@@ -434,7 +432,7 @@
       <button class="nav-item active" data-view="viewHome" type="button"><span>🏠</span><span>Acasa</span></button>
       <button class="nav-item" data-view="viewMatches" type="button"><span>⚽</span><span>Meciuri</span></button>
       <button class="nav-item" data-view="viewReturn" type="button"><span>🔁</span><span>Retur</span></button>
-      <button class="nav-item" data-view="viewStats" type="button"><span>📊</span><span>Clasament</span></button>
+      <button class="nav-item" data-view="viewStats" type="button"><span>📊</span><span>Statistici</span></button>
       <button class="nav-item" data-view="viewMore" type="button"><span>⚙️</span><span>Optiuni</span></button>
     </nav>
   </div>
@@ -446,8 +444,6 @@
     const SESSION_KEY = "champion_amfb_session_v3";
     const SCORES_KEY = "champion_amfb_scores_v1";
     const DAILY_NOTIF_KEY = "champion_amfb_daily_18_v1";
-    const GLOBAL_API_KEY = "champion_amfb_global_api_v1";
-    const DEFAULT_GLOBAL_API_URL = "";
     const ADMIN_PASS = "zapakitat1";
     const RETUR_START = new Date(2027, 2, 6, 9, 0, 0);
 
@@ -483,7 +479,6 @@
     const setSession = (s) => localStorage.setItem(SESSION_KEY, JSON.stringify(s));
     const getScores = () => JSON.parse(localStorage.getItem(SCORES_KEY) || "{}");
     const setScores = (s) => localStorage.setItem(SCORES_KEY, JSON.stringify(s));
-    const getGlobalApiUrl = () => (localStorage.getItem(GLOBAL_API_KEY) || DEFAULT_GLOBAL_API_URL).trim();
 
     function validateAnyEmail(email) {
       const clean = email.trim().toLowerCase();
@@ -755,60 +750,6 @@
       document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
     }
 
-    async function pushGlobalState() {
-      const url = getGlobalApiUrl();
-      if (!url) return false;
-      const payload = {
-        scores: getScores(),
-        manualMatches: getLocal(),
-        updated_at: new Date().toISOString()
-      };
-      const res = await fetch(url, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error(`Global PUT HTTP ${res.status}`);
-      return true;
-    }
-
-    async function pullGlobalState() {
-      const url = getGlobalApiUrl();
-      if (!url) return false;
-      const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}cb=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error(`Global GET HTTP ${res.status}`);
-      const data = await res.json();
-      const doc = data?.record || data;
-      if (doc && typeof doc === "object") {
-        if (doc.scores && typeof doc.scores === "object") setScores(doc.scores);
-        if (Array.isArray(doc.manualMatches)) setLocal(doc.manualMatches);
-      }
-      return true;
-    }
-
-    async function syncFromServer(manual = false) {
-      const btn = document.getElementById("syncBtn");
-      const info = document.getElementById("syncInfo");
-      btn.disabled = true; btn.textContent = "Actualizez...";
-      try {
-        const res = await fetch(`./matches.json?cb=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          localStorage.setItem(REMOTE_KEY, JSON.stringify(data));
-        }
-        const syncedGlobal = await pullGlobalState().catch(() => false);
-        info.dataset.manualStatus = "1";
-        info.textContent = (syncedGlobal ? "Global actualizat la " : "Local actualizat la ") + new Date().toLocaleTimeString("ro-RO");
-        render();
-        if (manual && swRegistration) await swRegistration.update();
-      } catch (e) {
-        info.dataset.manualStatus = "1";
-        info.textContent = "Eroare: " + e.message;
-      } finally {
-        btn.disabled = false; btn.textContent = "Actualizeaza";
-      }
-    }
-
     async function showMatchNotification(title, body) {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
       try {
@@ -834,6 +775,27 @@
         await showMatchNotification("ATC Champion • 18:00", `Verificare zilnica (${toRoDate(todayIso)}): nu ai meci maine.`);
       }
       if (!forceTest) localStorage.setItem(DAILY_NOTIF_KEY, todayIso);
+    }
+
+    async function syncFromServer(manual = false) {
+      const btn = document.getElementById("syncBtn");
+      const info = document.getElementById("syncInfo");
+      btn.disabled = true; btn.textContent = "Actualizez...";
+      try {
+        const res = await fetch(`./matches.json?cb=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        localStorage.setItem(REMOTE_KEY, JSON.stringify(data));
+        info.dataset.manualStatus = "1";
+        info.textContent = "Actualizat la " + new Date().toLocaleTimeString("ro-RO");
+        render();
+        if (manual && swRegistration) await swRegistration.update();
+      } catch (e) {
+        info.dataset.manualStatus = "1";
+        info.textContent = "Eroare: " + e.message;
+      } finally {
+        btn.disabled = false; btn.textContent = "Actualizeaza";
+      }
     }
 
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setAuthMode(b.dataset.mode)));
@@ -891,7 +853,7 @@
 
     document.getElementById("scoreMatchSelect").addEventListener("change", syncScoreFormState);
 
-    document.getElementById("addForm").addEventListener("submit", async (e) => {
+    document.getElementById("addForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (getSession()?.role !== "admin") return;
       const rows = getLocal();
@@ -904,11 +866,10 @@
         venue: document.getElementById("venue").value.trim() || "Coresi"
       });
       setLocal(rows); e.target.reset(); document.getElementById("venue").value = "Coresi";
-      await pushGlobalState().catch(() => {});
       switchView("viewMatches"); render();
     });
 
-    document.getElementById("importBtn").addEventListener("click", async () => {
+    document.getElementById("importBtn").addEventListener("click", () => {
       if (getSession()?.role !== "admin") return;
       const lines = document.getElementById("bulkInput").value.split("\n").map((l) => l.trim()).filter(Boolean);
       const rows = getLocal();
@@ -917,11 +878,10 @@
         if (cat && date && time && opponent) rows.push({ cat, half: "Retur", date, time, opponent, venue: venue || "Coresi" });
       }
       setLocal(rows); document.getElementById("bulkInput").value = "";
-      await pushGlobalState().catch(() => {});
       switchView("viewReturn"); render();
     });
 
-    document.getElementById("scoreForm").addEventListener("submit", async (e) => {
+    document.getElementById("scoreForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (getSession()?.role !== "admin") return;
       const id = document.getElementById("scoreMatchSelect").value;
@@ -932,7 +892,6 @@
           if (currentIds.has(k)) delete scores[k];
         }
         setScores(scores);
-        await pushGlobalState().catch(() => {});
         render();
         return;
       }
@@ -947,15 +906,8 @@
       setScores(scores);
       document.getElementById("scorerName").value = "";
       document.getElementById("scorerMin").value = "";
-      await pushGlobalState().catch(() => {});
       switchView("viewStats");
       render();
-    });
-
-    document.getElementById("saveGlobalApiBtn").addEventListener("click", async () => {
-      const val = document.getElementById("globalApiInput").value.trim();
-      localStorage.setItem(GLOBAL_API_KEY, val);
-      await syncFromServer(true);
     });
 
     document.getElementById("enableNotifBtn").addEventListener("click", async () => {
@@ -986,11 +938,7 @@
       location.reload();
     });
 
-    document.getElementById("clearLocal").addEventListener("click", async () => {
-      localStorage.removeItem(LOCAL_KEY);
-      await pushGlobalState().catch(() => {});
-      render();
-    });
+    document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
     document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); applySession(); });
     document.getElementById("syncBtn").addEventListener("click", () => syncFromServer(true));
 
@@ -998,7 +946,6 @@
       navigator.serviceWorker.register("./sw.js").then((r) => { swRegistration = r; }).catch(() => {});
     }
 
-    document.getElementById("globalApiInput").value = getGlobalApiUrl();
     setAuthMode("login");
     applySession();
     render();
