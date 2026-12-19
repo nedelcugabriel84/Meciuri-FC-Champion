@@ -100,7 +100,6 @@
   </header>
 
   <main class="container">
-    <!-- VIEW 1: MECIURI -->
     <section id="viewMatches" style="display: grid; gap: 12px;">
       <div class="tabs">
         <button class="tab active" data-cat="ALL">Toate</button>
@@ -111,7 +110,6 @@
       <div id="matchList" style="display: grid; gap: 10px;"></div>
     </section>
 
-    <!-- VIEW 2: ADAUGA -->
     <section id="viewAdd" class="hidden" style="display: grid; gap: 12px;">
       <div class="card">
         <form id="addForm" class="form-grid">
@@ -137,7 +135,6 @@
       </div>
     </section>
 
-    <!-- VIEW 3: SETARI / SHARE -->
     <section id="viewMore" class="hidden" style="display: grid; gap: 12px;">
       <div class="card" style="display: grid; gap: 10px;">
         <button class="primary" id="copyWa">📋 Copiază program pt WhatsApp</button>
@@ -166,19 +163,82 @@
     const setLocal = (rows) => localStorage.setItem(LOCAL_KEY, JSON.stringify(rows));
     const getRemote = () => JSON.parse(localStorage.getItem(REMOTE_KEY) || "null");
 
+    function extractDateAndTime(r) {
+      let dateStr = r.date || r.date_iso || r.date_raw || r.data || r.match_date || "";
+      let timeStr = r.time || r.ora || r.hour || "";
+
+      if (!dateStr && r.day && r.month) {
+        const d = String(r.day).padStart(2, "0");
+        const m = String(r.month).padStart(2, "0");
+        dateStr = `${r.year || new Date().getFullYear()}-${m}-${d}`;
+      }
+
+      const rawText = `${r.raw || ""} ${r.opponent || ""} ${r.title || ""}`;
+
+      if (!dateStr) {
+        const isoMatch = rawText.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+        const roMatch = rawText.match(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})\b/);
+        if (isoMatch) {
+          dateStr = `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+        } else if (roMatch) {
+          const d = roMatch[1].padStart(2, "0");
+          const m = roMatch[2].padStart(2, "0");
+          const y = roMatch[3].length === 2 ? `20${roMatch[3]}` : roMatch[3];
+          dateStr = `${y}-${m}-${d}`;
+        }
+      }
+
+      if (!timeStr) {
+        const timeMatch = rawText.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+        if (timeMatch) {
+          timeStr = `${timeMatch[1].padStart(2, "0")}:${timeMatch[2]}`;
+        }
+      }
+
+      return { date: dateStr, time: timeStr };
+    }
+
+    function formatDateRo(dateStr) {
+      if (!dateStr) return "";
+      const iso = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const ro = dateStr.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);
+
+      let dt = null;
+      if (iso) {
+        dt = new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+      } else if (ro) {
+        const y = ro[3].length === 2 ? Number("20" + ro[3]) : Number(ro[3]);
+        dt = new Date(y, Number(ro[2]) - 1, Number(ro[1]));
+      } else {
+        const parsed = new Date(dateStr);
+        if (!Number.isNaN(parsed.getTime())) dt = parsed;
+      }
+
+      if (!dt || Number.isNaN(dt.getTime())) return dateStr;
+
+      return new Intl.DateTimeFormat("ro-RO", {
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      }).format(dt);
+    }
+
     function render() {
       const localRows = getLocal().map((r, i) => ({ ...r, _src: "manual", _idx: i }));
       const remoteObj = getRemote();
       const remoteRows = (remoteObj && Array.isArray(remoteObj.matches))
-                ? remoteObj.matches.map(r => ({
-            cat: r.cat || "2015 S1",
-            date: r.date || r.date_iso || r.date_raw || (r.day && r.month ? `${r.day}.${r.month}.${r.year || new Date().getFullYear()}` : ""),
-            time: r.time || "",
-            opponent: r.opponent || r.raw || "Meci AMFB",
-            venue: r.venue || "-",
-            _src: "amfb.ro"
-          }))
-
+        ? remoteObj.matches.map(r => {
+            const { date, time } = extractDateAndTime(r);
+            return {
+              cat: r.cat || "2015 S1",
+              date,
+              time,
+              opponent: r.opponent || r.raw || "Meci AMFB",
+              venue: r.venue || "-",
+              _src: "amfb.ro"
+            };
+          })
         : [];
 
       const dot = document.getElementById("statusDot");
@@ -193,22 +253,26 @@
 
       const all = [...remoteRows, ...localRows]
         .filter(r => currentFilter === "ALL" || r.cat === currentFilter)
-        .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+        .sort((a, b) => `${a.date || "9999-99-99"} ${a.time || ""}`.localeCompare(`${b.date || "9999-99-99"} ${b.time || ""}`));
 
       const list = document.getElementById("matchList");
-      list.innerHTML = all.length ? all.map(r => `
-        <div class="card match-card">
-          <div class="match-top">
-            <span class="pill ${r.cat.startsWith("2014") ? "pill-2014" : ""}">${r.cat}</span>
-            ${r._src === "manual" ? `<button class="btn-del" onclick="removeLocal(${r._idx})">✕</button>` : `<span class="muted">amfb.ro</span>`}
+      list.innerHTML = all.length ? all.map(r => {
+        const dateLabel = formatDateRo(r.date);
+        const dateTimeDisplay = [dateLabel, r.time].filter(Boolean).join(" • ") || "Dată nepublicată pe AMFB";
+        return `
+          <div class="card match-card">
+            <div class="match-top">
+              <span class="pill ${r.cat.startsWith("2014") ? "pill-2014" : ""}">${r.cat}</span>
+              ${r._src === "manual" ? `<button class="btn-del" onclick="removeLocal(${r._idx})">✕</button>` : `<span class="muted">amfb.ro</span>`}
+            </div>
+            <div class="match-title">${r._src === "manual" ? `ATC Champion vs ${r.opponent}` : r.opponent}</div>
+            <div class="match-meta">
+              <span>📅 ${dateTimeDisplay}</span>
+              <span>📍 ${r.venue || "-"}</span>
+            </div>
           </div>
-          <div class="match-title">${r._src === "manual" ? `ATC Champion vs ${r.opponent}` : r.opponent}</div>
-          <div class="match-meta">
-            <span>📅 ${(r.date || r.time) ? `${r.date} ${r.time}`.trim() : "-"}</span>
-            <span>📍 ${r.venue || "-"}</span>
-          </div>
-        </div>
-      `).join("") : `<div class="card muted">Niciun meci găsit. Apasă „Adaugă” pentru a introduce primul meci.</div>`;
+        `;
+      }).join("") : `<div class="card muted">Niciun meci găsit. Apasă „Adaugă” pentru a introduce primul meci.</div>`;
     }
 
     async function syncFromServer() {
@@ -284,8 +348,12 @@
       const remoteObj = getRemote();
       const remoteRows = (remoteObj && Array.isArray(remoteObj.matches)) ? remoteObj.matches : [];
       const lines = [
-        ...remoteRows.map(r => `• ${r.cat} | ${r.raw || r.opponent}`),
-        ...localRows.map(r => `• ${r.cat} | ${r.date} ${r.time} — ATC Champion vs ${r.opponent} (${r.venue})`)
+        ...remoteRows.map(r => {
+          const { date, time } = extractDateAndTime(r);
+          const dt = [formatDateRo(date), time].filter(Boolean).join(" ");
+          return `• ${r.cat} | ${dt ? dt + " — " : ""}${r.raw || r.opponent}`;
+        }),
+        ...localRows.map(r => `• ${r.cat} | ${formatDateRo(r.date)} ${r.time} — ATC Champion vs ${r.opponent} (${r.venue})`)
       ];
       if (!lines.length) return alert("Niciun meci de copiat!");
       const text = "⚽ Program ATC Champion (AMFB Seria 1):\n" + lines.join("\n");
