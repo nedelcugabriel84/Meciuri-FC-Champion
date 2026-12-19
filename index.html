@@ -175,44 +175,53 @@
     const setLocal = (rows) => localStorage.setItem(LOCAL_KEY, JSON.stringify(rows));
     const getRemote = () => JSON.parse(localStorage.getItem(REMOTE_KEY) || "null");
 
-    function extractDateAndTime(r) {
-      let dateStr = r.date_iso || r.date || r.date_raw || "";
-      let timeStr = r.time || "";
-      const rawText = `${r.raw || ""} ${r.opponent || ""}`;
-
-      if (!dateStr) {
-        const isoMatch = rawText.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
-        const roMatch = rawText.match(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})\b/);
-        if (isoMatch) {
-          dateStr = `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
-        } else if (roMatch) {
-          const d = roMatch[1].padStart(2, "0");
-          const m = roMatch[2].padStart(2, "0");
-          const y = roMatch[3].length === 2 ? `20${roMatch[3]}` : roMatch[3];
-          dateStr = `${y}-${m}-${d}`;
-        }
+    function toRoDate(value) {
+      if (!value) return "";
+      const str = String(value).trim();
+      const iso = str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (iso) return `${iso[3]}.${iso[2]}.${iso[1]}`;
+      const ro = str.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);
+      if (ro) {
+        const d = ro[1].padStart(2, "0");
+        const m = ro[2].padStart(2, "0");
+        const y = ro[3].length === 2 ? `20${ro[3]}` : ro[3];
+        return `${d}.${m}.${y}`;
       }
+      return "";
+    }
 
+    function toIsoSortKey(roOrIso) {
+      if (!roOrIso) return "9999-99-99";
+      const s = String(roOrIso).trim();
+      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+      const ro = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);
+      if (ro) {
+        const d = ro[1].padStart(2, "0");
+        const m = ro[2].padStart(2, "0");
+        const y = ro[3].length === 2 ? `20${ro[3]}` : ro[3];
+        return `${y}-${m}-${d}`;
+      }
+      return "9999-99-99";
+    }
+
+    function extractDateAndTime(r) {
+      const rawText = `${r.raw || ""} ${r.opponent || ""}`;
+      const candidate =
+        r.match_date ||
+        r.date_raw ||
+        r.date_iso ||
+        r.date ||
+        (rawText.match(/\b(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b/)?.[0] || "");
+
+      let timeStr = r.time || "";
       if (!timeStr) {
         const timeMatch = rawText.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
         if (timeMatch) timeStr = `${timeMatch[1].padStart(2, "0")}:${timeMatch[2]}`;
       }
 
-      return { date: dateStr, time: timeStr };
-    }
-
-    function formatDateRo(dateStr) {
-      if (!dateStr) return "";
-      const iso = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (!iso) return "";
-      const dt = new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
-      if (Number.isNaN(dt.getTime())) return "";
-      return new Intl.DateTimeFormat("ro-RO", {
-        weekday: "short",
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      }).format(dt);
+      const dateRo = toRoDate(candidate);
+      return { dateRo, sortKey: toIsoSortKey(candidate), time: timeStr };
     }
 
     function renderCard(r) {
@@ -237,8 +246,7 @@
         `;
       }
 
-      const dateLabel = formatDateRo(r.date);
-      const dateText = dateLabel || "Data nepublicata pe AMFB";
+      const dateText = r.dateRo || "Data nepublicata pe AMFB";
       const timeText = r.time ? `Ora ${r.time}` : "";
       const venueText = r.venue || "Coresi";
 
@@ -263,16 +271,21 @@
     }
 
     function render() {
-      const localRows = getLocal().map((r, i) => ({ ...r, half: r.half || "Tur", _src: "manual", _idx: i }));
+      const localRows = getLocal().map((r, i) => {
+        const { dateRo, sortKey, time } = extractDateAndTime(r);
+        return { ...r, half: r.half || "Tur", dateRo, sortKey, time, _src: "manual", _idx: i };
+      });
+
       const remoteObj = getRemote();
       const remoteRows = (remoteObj && Array.isArray(remoteObj.matches))
         ? remoteObj.matches.map((r) => {
-            const { date, time } = extractDateAndTime(r);
+            const { dateRo, sortKey, time } = extractDateAndTime(r);
             return {
               cat: r.cat || "2015 S1",
               half: r.half || (r.pending_return ? "Retur" : "Tur"),
               stage: r.stage || "",
-              date,
+              dateRo,
+              sortKey,
               time,
               opponent: r.opponent || r.raw || "Meci AMFB",
               venue: r.venue || "Coresi",
@@ -298,7 +311,7 @@
 
       const turRows = filtered
         .filter((r) => !r.pending_return && r.half !== "Retur")
-        .sort((a, b) => `${a.date || "9999-99-99"} ${a.time || ""}`.localeCompare(`${b.date || "9999-99-99"} ${b.time || ""}`));
+        .sort((a, b) => `${a.sortKey} ${a.time || ""}`.localeCompare(`${b.sortKey} ${b.time || ""}`));
 
       const returRows = filtered.filter((r) => r.pending_return || r.half === "Retur");
 
@@ -483,12 +496,15 @@
       const lines = [
         ...remoteRows.map((r) => {
           if (r.pending_return) return `- ${r.cat} | Retur: Retur neafisat inca! (${r.venue || "Coresi"})`;
-          const { date, time } = extractDateAndTime(r);
-          const dt = [formatDateRo(date), time].filter(Boolean).join(" ");
+          const { dateRo, time } = extractDateAndTime(r);
+          const dt = [dateRo, time].filter(Boolean).join(" ");
           const venue = r.venue || "Coresi";
           return `- ${r.cat} | ${r.half || "Tur"} | ${dt ? dt + " - " : ""}${r.raw || r.opponent} (${venue})`;
         }),
-        ...localRows.map((r) => `- ${r.cat} | ${r.half || "Tur"} | ${formatDateRo(r.date)} ${r.time} - ATC Champion vs ${r.opponent} (${r.venue || "Coresi"})`)
+        ...localRows.map((r) => {
+          const { dateRo, time } = extractDateAndTime(r);
+          return `- ${r.cat} | ${r.half || "Tur"} | ${dateRo} ${time} - ATC Champion vs ${r.opponent} (${r.venue || "Coresi"})`;
+        })
       ];
       if (!lines.length) return alert("Niciun meci de copiat!");
       const text = "Program ATC Champion (AMFB Seria 1):\n" + lines.join("\n");
