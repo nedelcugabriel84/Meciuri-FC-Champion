@@ -1,4 +1,4 @@
-const CACHE = "atc-champion-liquid-v8";
+const CACHE = "atc-champion-liquid-v9";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
