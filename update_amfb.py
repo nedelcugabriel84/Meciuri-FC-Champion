@@ -53,12 +53,14 @@ def parse_matches(cat: str, html: str) -> list[dict]:
                 "raw": line,
                 "cols": cols,
                 "date_raw": raw_date,
+                "date": date_iso or raw_date or "",
                 "date_iso": date_iso,
                 "day": day,
                 "month": month,
                 "year": year,
                 "time": time_str,
             })
+
     return matches
 
 
