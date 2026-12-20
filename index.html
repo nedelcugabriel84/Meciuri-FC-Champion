@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#060b16" />
+  <meta name="theme-color" content="#030712" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ATC Champion" />
@@ -13,63 +13,149 @@
   <title>ATC Champion</title>
   <style>
     :root {
-      --bg-0: #060b16;
-      --bg-1: #0c172b;
-      --border: rgba(255, 255, 255, 0.16);
+      --bg-0: #020617;
+      --bg-1: #071426;
+      --bg-2: #041e2e;
+      --border: rgba(186, 230, 253, 0.18);
+      --border-strong: rgba(74, 222, 128, 0.42);
       --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #22c55e;
-      --accent-glow: rgba(34, 197, 94, 0.35);
+      --muted: #b6c8e0;
+      --green: #22c55e;
+      --green-neon: #4ade80;
+      --green-glow: rgba(34, 197, 94, 0.45);
+      --blue: #0ea5e9;
+      --blue-deep: #2563eb;
+      --blue-glow: rgba(14, 165, 233, 0.45);
       --danger: #fb7185;
-      --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
-      --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-spring: cubic-bezier(0.22, 1.32, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     * {
       box-sizing: border-box;
       font-family: "SF Pro Display", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
+
     body {
       margin: 0;
       min-height: 100dvh;
       color: var(--text);
       background:
-        radial-gradient(circle at 14% 10%, rgba(34, 197, 94, 0.24), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.22), transparent 46%),
-        linear-gradient(165deg, var(--bg-0), var(--bg-1));
-      padding-bottom: 102px;
+        radial-gradient(circle at 12% 8%, rgba(34, 197, 94, 0.28), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.30), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(37, 99, 235, 0.22), transparent 50%),
+        linear-gradient(165deg, var(--bg-0), var(--bg-1) 52%, var(--bg-2));
+      padding-bottom: 108px;
       overflow-x: hidden;
     }
-    .blob {
-      position: fixed; pointer-events: none; z-index: 0; border-radius: 999px;
-      filter: blur(72px); opacity: 0.36; animation: drift 14s ease-in-out infinite alternate;
-    }
-    .blob.a { width: 240px; height: 240px; top: 10%; left: -80px; background: #16a34a; }
-    .blob.b { width: 260px; height: 260px; bottom: 16%; right: -90px; background: #2563eb; animation-delay: -6s; }
-    @keyframes drift {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(14px, -20px, 0) scale(1.08); }
+
+    /* Subtle futuristic grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 197, 94, 0.035) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: radial-gradient(circle at 50% 30%, #000 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 35%, transparent 90%);
     }
 
+    /* Animated Aurora Blobs */
+    .blob {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 999px;
+      filter: blur(78px);
+      opacity: 0.42;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .blob.a {
+      width: 280px; height: 280px; top: 6%; left: -90px;
+      background: radial-gradient(circle, #4ade80, #16a34a 60%, transparent);
+    }
+    .blob.b {
+      width: 310px; height: 310px; bottom: 12%; right: -100px;
+      background: radial-gradient(circle, #38bdf8, #2563eb 65%, transparent);
+      animation-delay: -5s;
+    }
+    .blob.c {
+      width: 220px; height: 220px; top: 44%; left: 55%;
+      background: radial-gradient(circle, rgba(14,165,233,0.7), rgba(34,197,94,0.5));
+      animation: drift2 16s ease-in-out infinite alternate;
+      opacity: 0.24;
+    }
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(22px, -28px, 0) scale(1.12); }
+    }
+    @keyframes drift2 {
+      from { transform: translate3d(-20px, 10px, 0) scale(0.95); }
+      to { transform: translate3d(18px, -22px, 0) scale(1.15); }
+    }
+
+    /* LIQUID GLASS NEON */
     .glass {
+      --mx: 50%;
+      --my: 0%;
       position: relative;
-      background: linear-gradient(150deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
-      backdrop-filter: blur(24px) saturate(175%);
-      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(14, 165, 233, 0.05) 45%, rgba(34, 197, 94, 0.04));
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
       border: 1px solid var(--border);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(56, 189, 248, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(14, 165, 233, 0.12);
+      transition: transform 0.24s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        260px circle at var(--mx) var(--my),
+        rgba(74, 222, 128, 0.16),
+        rgba(56, 189, 248, 0.10) 40%,
+        transparent 70%
+      );
+      opacity: 0.75;
+    }
+    .glass > * { position: relative; z-index: 1; }
+
+    .card:active {
+      transform: scale(0.988);
+      border-color: rgba(74, 222, 128, 0.45);
     }
 
     @keyframes viewIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
     }
-    .view-section:not(.hidden) { animation: viewIn 0.28s var(--ease-smooth) both; }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 8px var(--green-glow), 0 0 16px rgba(34,197,94,0.35); transform: scale(1); }
+      50% { box-shadow: 0 0 14px #4ade80, 0 0 24px rgba(56,189,248,0.45); transform: scale(1.16); }
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(220%); }
+    }
+
+    .view-section:not(.hidden) { animation: viewIn 0.34s var(--ease-smooth) both; }
     .shake { animation: shake 0.32s var(--ease-smooth); }
 
     /* AUTH */
@@ -77,140 +163,282 @@
       position: relative; z-index: 50;
       min-height: 100dvh; display: grid; place-items: center; padding: 20px;
     }
-    .auth-card { width: 100%; max-width: 420px; border-radius: 28px; padding: 24px; display: grid; gap: 16px; }
-    .auth-head { display: flex; align-items: center; gap: 12px; }
-    .auth-head img { width: 52px; height: 52px; border-radius: 15px; object-fit: cover; }
-    .auth-head h2 { margin: 0; font-size: 1.3rem; }
+    .auth-card {
+      width: 100%; max-width: 420px; border-radius: 30px; padding: 26px; display: grid; gap: 18px;
+      border-color: rgba(74, 222, 128, 0.28);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.58),
+        0 0 40px rgba(14, 165, 233, 0.14),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .auth-head { display: flex; align-items: center; gap: 14px; }
+    .auth-head img {
+      width: 56px; height: 56px; border-radius: 17px; object-fit: cover;
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      box-shadow: 0 0 22px rgba(34, 197, 94, 0.32), 0 0 18px rgba(14, 165, 233, 0.25);
+    }
+    .auth-head h2 {
+      margin: 0; font-size: 1.42rem; font-weight: 900; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #bae6fd 55%, #86efac);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
     .auth-head p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
 
     .mode-switch {
       position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      padding: 4px; border-radius: 16px; background: rgba(2, 6, 23, 0.55); border: 1px solid rgba(255,255,255,0.12);
+      padding: 4px; border-radius: 18px;
+      background: rgba(2, 6, 23, 0.62);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.45);
     }
     .mode-thumb {
       position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 3);
-      border-radius: 12px; background: rgba(34, 197, 94, 0.32);
-      border: 1px solid rgba(134, 239, 172, 0.45); transition: transform 0.32s var(--ease-spring); pointer-events: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.38), rgba(14, 165, 233, 0.34));
+      border: 1px solid rgba(134, 239, 172, 0.58);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.28);
+      transition: transform 0.34s var(--ease-spring); pointer-events: none;
     }
     .mode-btn {
       position: relative; z-index: 1; background: transparent; border: none; color: var(--muted);
-      font-weight: 800; font-size: 0.83rem; padding: 10px 6px; border-radius: 12px; cursor: pointer;
+      font-weight: 800; font-size: 0.83rem; padding: 10px 6px; border-radius: 14px; cursor: pointer;
     }
-    .mode-btn.active { color: #fff; }
+    .mode-btn.active { color: #fff; text-shadow: 0 0 10px rgba(134,239,172,0.5); }
 
     .form-grid { display: grid; gap: 11px; }
     label { font-size: 0.79rem; color: var(--muted); display: grid; gap: 5px; font-weight: 700; }
     input, select, textarea {
-      width: 100%; border-radius: 14px; padding: 11px 13px; font-size: 0.95rem;
-      color: var(--text); background: rgba(2, 6, 23, 0.58); border: 1px solid rgba(255,255,255,0.15); outline: none;
+      width: 100%; border-radius: 15px; padding: 12px 14px; font-size: 0.95rem;
+      color: var(--text);
+      background: rgba(2, 6, 23, 0.62);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    input:focus, select:focus, textarea:focus { border-color: rgba(74, 222, 128, 0.85); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green-neon);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18), 0 0 18px rgba(14, 165, 233, 0.22);
+    }
 
     /* HEADER */
     #appShell { position: relative; z-index: 10; }
     header {
-      position: sticky; top: 0; z-index: 25;
-      padding: 12px 16px; display: flex; flex-direction: column; gap: 10px;
-      border-radius: 0 0 22px 22px;
+      position: sticky; top: 8px; z-index: 25;
+      margin: 0 10px;
+      padding: 12px 15px;
+      display: flex; flex-direction: column; gap: 10px;
+      border-radius: 24px;
+      border-color: rgba(125, 211, 252, 0.24);
     }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    h1 { margin: 0; font-size: 1.04rem; display: flex; align-items: center; gap: 8px; }
-    .brand-logo { width: 30px; height: 30px; border-radius: 9px; object-fit: cover; }
-    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; }
-    .status-dot.ok { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+    h1 {
+      margin: 0; font-size: 1.06rem; font-weight: 900; letter-spacing: -0.01em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .brand-logo {
+      width: 32px; height: 32px; border-radius: 10px; object-fit: cover;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.35);
+    }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #38bdf8; }
+    .status-dot.ok {
+      background: var(--green-neon);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
     .role-chip {
-      font-size: 0.68rem; font-weight: 900; padding: 3px 8px; border-radius: 999px;
-      background: rgba(250, 204, 21, 0.22); border: 1px solid rgba(250, 204, 21, 0.5); color: #fef08a;
+      font-size: 0.66rem; font-weight: 900; letter-spacing: 0.04em;
+      padding: 3px 9px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(34,197,94,0.28), rgba(14,165,233,0.28));
+      border: 1px solid rgba(134, 239, 172, 0.55);
+      color: #dcfce7;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.25);
     }
-    .role-chip.basic { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); color: #e2e8f0; }
-    .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .role-chip.basic {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(125, 211, 252, 0.32);
+      color: #e0f2fe;
+      box-shadow: none;
+    }
+    .header-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
     .sync-btn {
-      background: rgba(255,255,255,0.12); color: var(--text); border: 1px solid var(--border);
-      border-radius: 12px; padding: 7px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      background: linear-gradient(135deg, rgba(14,165,233,0.20), rgba(255,255,255,0.08));
+      color: var(--text);
+      border: 1px solid rgba(125, 211, 252, 0.30);
+      border-radius: 13px; padding: 7px 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+      transition: transform 0.18s var(--ease-spring), border-color 0.2s ease;
     }
+    .sync-btn:active { transform: scale(0.95); }
     .admin-pill-btn {
-      background: linear-gradient(135deg, #4ade80, #16a34a); color: #052e16; border: none;
-      border-radius: 12px; padding: 7px 11px; font-size: 0.8rem; font-weight: 900; cursor: pointer;
+      background: linear-gradient(135deg, #4ade80, #0ea5e9);
+      color: #031522; border: none;
+      border-radius: 13px; padding: 7px 12px; font-size: 0.8rem; font-weight: 900; cursor: pointer;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.35), 0 0 14px rgba(14, 165, 233, 0.28);
     }
 
-    .container { padding: 14px 16px; max-width: 640px; margin: 0 auto; display: grid; gap: 12px; }
-    .hero { border-radius: 24px; padding: 18px; display: grid; gap: 12px; }
-    .hero-title { font-size: 1.24rem; font-weight: 850; }
-    .cd-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .container { padding: 14px 12px; max-width: 640px; margin: 0 auto; display: grid; gap: 13px; }
+
+    /* HERO */
+    .hero {
+      border-radius: 28px; padding: 20px; display: grid; gap: 14px;
+      border-color: rgba(74, 222, 128, 0.30);
+      box-shadow:
+        0 20px 50px rgba(0,0,0,0.5),
+        0 0 36px rgba(14, 165, 233, 0.16),
+        inset 0 1px 0 rgba(255,255,255,0.42);
+    }
+    .hero-title {
+      font-size: 1.38rem; font-weight: 900; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #bae6fd 52%, #86efac);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .cd-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
     .cd-box {
-      border-radius: 14px; padding: 10px 4px; text-align: center;
-      background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 16px; padding: 11px 4px; text-align: center;
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.14), rgba(2, 6, 23, 0.62));
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 16px rgba(0,0,0,0.3);
     }
-    .cd-val { font-size: 1.15rem; font-weight: 900; color: #86efac; }
-    .cd-lbl { font-size: 0.68rem; color: var(--muted); }
+    .cd-val {
+      font-size: 1.2rem; font-weight: 900;
+      background: linear-gradient(180deg, #bbf7d0, #38bdf8);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 0 18px rgba(34, 197, 94, 0.25);
+    }
+    .cd-lbl { font-size: 0.66rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 
+    /* TABS */
     .tabs {
-      position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 16px;
-      background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(255,255,255,0.12);
+      position: relative; display: flex; gap: 4px; padding: 5px; border-radius: 18px;
+      background: rgba(2, 6, 23, 0.56);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.42);
     }
     .tab-thumb {
-      position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 3);
-      border-radius: 12px; background: rgba(34, 197, 94, 0.32); border: 1px solid rgba(134,239,172,0.45);
-      transition: transform 0.3s var(--ease-spring); pointer-events: none;
+      position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 18px) / 3);
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.36), rgba(14, 165, 233, 0.34));
+      border: 1px solid rgba(134, 239, 172, 0.55);
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.24), 0 0 14px rgba(34, 197, 94, 0.22);
+      transition: transform 0.34s var(--ease-spring); pointer-events: none;
     }
     .tab {
       position: relative; z-index: 1; flex: 1; padding: 9px 6px; border: none; background: transparent;
       color: var(--muted); font-size: 0.84rem; font-weight: 800; cursor: pointer;
     }
-    .tab.active { color: #fff; }
+    .tab.active { color: #fff; text-shadow: 0 0 10px rgba(125, 211, 252, 0.5); }
 
-    .card { border-radius: 22px; padding: 15px; display: grid; gap: 9px; }
-    .card.pending-return { border-style: dashed; background: rgba(15, 23, 42, 0.45); }
+    /* CARDS */
+    .card { border-radius: 24px; padding: 16px; display: grid; gap: 9px; }
+    .card.pending-return {
+      border-style: dashed;
+      border-color: rgba(125, 211, 252, 0.35);
+      background: rgba(7, 20, 38, 0.52);
+    }
     .match-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .pill {
-      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
-      background: rgba(34, 197, 94, 0.24); border: 1px solid rgba(134, 239, 172, 0.45); color: #dcfce7;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      background: rgba(34, 197, 94, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #dcfce7;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.22);
     }
-    .pill-2014 { background: rgba(56, 189, 248, 0.24); border-color: rgba(125, 211, 252, 0.48); color: #e0f2fe; }
-    .pill-half { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.22); color: #f8fafc; }
+    .pill-2014 {
+      background: rgba(14, 165, 233, 0.24);
+      border-color: rgba(125, 211, 252, 0.58);
+      color: #e0f2fe;
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.26);
+    }
+    .pill-half {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.22);
+      color: #f8fafc;
+      box-shadow: none;
+    }
     .score-badge {
-      padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 900;
-      background: rgba(250, 204, 21, 0.2); border: 1px solid rgba(250, 204, 21, 0.48); color: #fef08a;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 900;
+      background: linear-gradient(135deg, rgba(34,197,94,0.28), rgba(14,165,233,0.32));
+      border: 1px solid rgba(134, 239, 172, 0.65);
+      color: #ecfeff;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.30);
     }
-    .match-title { font-size: 1.02rem; font-weight: 800; }
+    .match-title { font-size: 1.04rem; font-weight: 850; letter-spacing: -0.01em; color: #f8fafc; }
     .match-meta { color: var(--muted); font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 10px; }
-    .scorers-list { font-size: 0.82rem; color: #bbf7d0; }
+    .scorers-list { font-size: 0.82rem; color: #86efac; font-weight: 600; }
 
-    table.stats-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    /* TABLE */
+    table.stats-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     table.stats-table th, table.stats-table td {
-      padding: 9px 6px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 6px; text-align: center; border-bottom: 1px solid rgba(125, 211, 252, 0.14);
     }
-    table.stats-table th { color: var(--muted); font-size: 0.76rem; }
+    table.stats-table th { color: #7dd3fc; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
     table.stats-table td:first-child, table.stats-table th:first-child { text-align: left; }
 
+    /* BUTTONS */
     button.primary {
-      width: 100%; border: none; border-radius: 15px; padding: 12px; font-size: 0.94rem; font-weight: 850;
-      color: #052e16; background: linear-gradient(135deg, #4ade80, #22c55e);
-      box-shadow: 0 8px 22px var(--accent-glow); cursor: pointer;
+      position: relative; overflow: hidden;
+      width: 100%; border: none; border-radius: 16px; padding: 13px;
+      font-size: 0.94rem; font-weight: 900; letter-spacing: 0.01em;
+      color: #031522;
+      background: linear-gradient(135deg, #4ade80, #22c55e 48%, #0ea5e9);
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.36), 0 0 22px rgba(14, 165, 233, 0.28);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-spring), filter 0.2s ease;
     }
+    button.primary::after {
+      content: "";
+      position: absolute; top: 0; left: 0; width: 42%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: translateX(-120%);
+      animation: shimmer 4.2s ease-in-out infinite;
+    }
+    button.primary:active { transform: scale(0.97); }
     button.secondary {
-      width: 100%; border-radius: 15px; padding: 11px; font-size: 0.9rem; font-weight: 700;
-      color: var(--text); background: rgba(255,255,255,0.12); border: 1px solid var(--border); cursor: pointer;
+      width: 100%; border-radius: 16px; padding: 12px; font-size: 0.9rem; font-weight: 750;
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(255,255,255,0.06));
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-spring), border-color 0.2s ease;
     }
+    button.secondary:active { transform: scale(0.97); border-color: rgba(74, 222, 128, 0.5); }
+
     .sub-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .links { display: grid; gap: 8px; }
     .links a {
-      display: block; text-align: center; text-decoration: none; color: #bbf7d0;
-      background: rgba(22, 101, 52, 0.34); border: 1px solid rgba(134, 239, 172, 0.35);
-      border-radius: 15px; padding: 11px; font-weight: 700; font-size: 0.88rem;
+      display: block; text-align: center; text-decoration: none; color: #bae6fd;
+      background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(22,101,52,0.34));
+      border: 1px solid rgba(74, 222, 128, 0.38);
+      border-radius: 16px; padding: 12px; font-weight: 800; font-size: 0.88rem;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.14);
     }
 
+    /* FLOATING BOTTOM NAV */
     .bottom-nav {
       position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 35;
-      max-width: 620px; margin: 0 auto; border-radius: 26px;
-      display: flex; justify-content: space-around; align-items: center; padding: 8px 6px;
+      max-width: 620px; margin: 0 auto; border-radius: 28px;
+      display: flex; justify-content: space-around; align-items: center; padding: 7px 6px;
+      border-color: rgba(125, 211, 252, 0.28);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.62),
+        0 0 28px rgba(14, 165, 233, 0.18),
+        inset 0 1px 0 rgba(255,255,255,0.38);
     }
     .nav-item {
-      background: none; border: none; color: var(--muted); font-size: 0.72rem; font-weight: 700;
-      display: grid; justify-items: center; gap: 2px; padding: 6px 8px; cursor: pointer;
+      background: none; border: 1px solid transparent; color: var(--muted);
+      font-size: 0.7rem; font-weight: 800;
+      display: grid; justify-items: center; gap: 2px; padding: 7px 11px; border-radius: 20px;
+      cursor: pointer; transition: all 0.24s var(--ease-spring);
     }
-    .nav-item.active { color: #86efac; }
+    .nav-item.active {
+      color: #ecfeff;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.30), rgba(14, 165, 233, 0.30));
+      border-color: rgba(134, 239, 172, 0.52);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.28), 0 0 14px rgba(14, 165, 233, 0.25);
+      transform: translateY(-2px);
+    }
+
     .hidden { display: none !important; }
     .muted { color: var(--muted); font-size: 0.82rem; }
     .err { color: #fda4af; font-size: 0.83rem; font-weight: 700; }
@@ -220,6 +448,7 @@
 <body>
   <div class="blob a"></div>
   <div class="blob b"></div>
+  <div class="blob c"></div>
 
   <!-- AUTH -->
   <section id="authScreen">
@@ -286,7 +515,7 @@
         <div class="glass hero">
           <div class="hero-title" id="welcomeTitle">Bine ai venit</div>
           <div id="syncInfo" class="muted">Sincronizare locala</div>
-          <div class="muted" style="font-weight:700; color:#e2e8f0;">Countdown retur — 6 martie 2027 (primul meci 2014)</div>
+          <div class="muted" style="font-weight:700; color:#e0f2fe;">Countdown retur — 6 martie 2027 (primul meci 2014)</div>
           <div class="cd-grid">
             <div class="cd-box"><div class="cd-val" id="cdMonths">0</div><div class="cd-lbl">Luni</div></div>
             <div class="cd-box"><div class="cd-val" id="cdDays">0</div><div class="cd-lbl">Zile</div></div>
@@ -323,7 +552,7 @@
           <button class="tab" data-stats-cat="2014 S1" type="button">2014 S1</button>
         </div>
         <div class="glass card">
-          <div style="font-weight:800;">Bilant goluri si rezultate</div>
+          <div style="font-weight:850;">Bilant goluri si rezultate</div>
           <table class="stats-table">
             <thead>
               <tr>
@@ -422,7 +651,7 @@
           <button class="secondary" id="exportIcs" type="button">Exporta memento Vineri 09:00 (.ics)</button>
           <button class="secondary" id="resetCacheBtn" type="button">Goleste cache si reincarca app</button>
           <button class="secondary" id="clearLocal" type="button" style="color:#fda4af;">Sterge meciurile manuale</button>
-          <button class="secondary" id="logoutBtn" type="button" style="color:#fde047;">Deconectare</button>
+          <button class="secondary" id="logoutBtn" type="button" style="color:#7dd3fc;">Deconectare</button>
         </div>
         <div class="glass card links">
           <a href="https://amfb.ro/competitii/campionat-minifotbal/2015-seria1/" target="_blank" rel="noopener">Deschide AMFB 2015 Seria 1</a>
@@ -455,6 +684,15 @@
     let currentFilter = "ALL";
     let statsFilter = "ALL";
     let swRegistration = null;
+
+    // Interactive liquid glass spotlight
+    document.addEventListener("pointermove", (e) => {
+      const el = e.target.closest?.(".glass");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    }, { passive: true });
 
     const BLOCKED_LOCAL_PARTS = new Set(["test", "admin", "aaa", "bbb", "ccc", "asd", "qwe", "123", "fake", "temp"]);
     const FALLBACK_DATES = {
@@ -555,7 +793,7 @@
         const sec = document.getElementById(id);
         const show = id === viewId;
         sec.classList.toggle("hidden", !show);
-        if (show) { sec.style.animation = "none"; void sec.offsetWidth; sec.style.animation = "viewIn 0.28s var(--ease-smooth) both"; }
+        if (show) { sec.style.animation = "none"; void sec.offsetWidth; sec.style.animation = "viewIn 0.34s var(--ease-smooth) both"; }
       });
     }
 
@@ -578,9 +816,7 @@
 
     function parseRawTitle(r) {
       if (r.opponent) return r.opponent;
-      if (Array.isArray(r.cols) && r.cols.length >= 3) {
-        return `${r.cols[1]} vs ${r.cols[2]}`;
-      }
+      if (Array.isArray(r.cols) && r.cols.length >= 3) return `${r.cols[1]} vs ${r.cols[2]}`;
       if (r.raw) return String(r.raw).replace(/\s*\|\s*/g, " • ");
       return "Meci AMFB";
     }
@@ -588,33 +824,23 @@
     function extractDateAndTime(r) {
       const rawText = `${r.raw || ""} ${r.opponent || ""}`;
       const cand =
-        r.match_date ||
-        r.date_raw ||
-        r.date_iso ||
-        r.date ||
+        r.match_date || r.date_raw || r.date_iso || r.date ||
         (rawText.match(/\b(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b/)?.[0] || "");
 
       let dateRo = toRoDate(cand);
       let usedFallback = false;
-
       if (!dateRo && !r.pending_return) {
         const map = FALLBACK_DATES[r.cat || "2015 S1"] || {};
         const low = rawText.toLowerCase();
         for (const [team, dt] of Object.entries(map)) {
-          if (low.includes(team)) {
-            dateRo = dt;
-            usedFallback = true;
-            break;
-          }
+          if (low.includes(team)) { dateRo = dt; usedFallback = true; break; }
         }
       }
-
       let timeStr = r.time || "";
       if (!timeStr) {
         const tm = rawText.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
         if (tm) timeStr = `${tm[1].padStart(2, "0")}:${tm[2]}`;
       }
-
       return { dateRo, sortKey: toIsoSortKey(dateRo), time: timeStr, usedFallback };
     }
 
@@ -625,9 +851,7 @@
     function isAtcChampionMatch(r) {
       const colsText = Array.isArray(r.cols) ? r.cols.join(" ") : "";
       const text = `${r.raw || ""} ${r.opponent || ""} ${colsText}`.toLowerCase();
-      if (/\bnew\s+champion\b/.test(text) && !/\batc\s*champion\b/.test(text)) {
-        return false;
-      }
+      if (/\bnew\s+champion\b/.test(text) && !/\batc\s*champion\b/.test(text)) return false;
       return /\batc\s*champion\b/.test(text);
     }
 
@@ -640,7 +864,6 @@
         for (const r of remoteObj.matches) {
           const isPending = Boolean(r.pending_return);
           if (!isPending && !isAtcChampionMatch(r)) continue;
-
           const title = parseRawTitle(r);
           const meta = extractDateAndTime(r);
           const base = {
@@ -654,7 +877,6 @@
             ...meta,
             _src: "amfb.ro"
           };
-
           const id = r.id || buildMatchId(base);
           const embeddedScore = r.score && typeof r.score === "object" ? r.score : null;
           byId.set(id, { ...base, id, scoreData: scores[id] || embeddedScore || null });
@@ -664,18 +886,10 @@
       const localRows = getLocal();
       localRows.forEach((r, i) => {
         const meta = extractDateAndTime(r);
-        const base = {
-          ...r,
-          ...meta,
-          half: r.half || "Tur",
-          _src: r._src || "manual",
-          _idx: i
-        };
+        const base = { ...r, ...meta, half: r.half || "Tur", _src: r._src || "manual", _idx: i };
         const id = r.id || buildMatchId(base);
         const embeddedScore = r.score && typeof r.score === "object" ? r.score : null;
-        if (!byId.has(id)) {
-          byId.set(id, { ...base, id, scoreData: scores[id] || embeddedScore || null });
-        }
+        if (!byId.has(id)) byId.set(id, { ...base, id, scoreData: scores[id] || embeddedScore || null });
       });
 
       return Array.from(byId.values());
@@ -693,17 +907,12 @@
             <div class="match-meta"><span>Baza: ${r.venue || "Coresi"}</span></div>
           </div>`;
       }
-
       const sc = r.scoreData;
       const scorersHtml = sc && sc.scorers && sc.scorers.length
         ? `<div class="scorers-list">Marcatori: ${sc.scorers.map((x) => `${x.name}${x.min ? ` (${x.min})` : ""}`).join(", ")}</div>`
         : "";
-
       const displayTitle =
-        r._src === "manual" || !/\bvs\b/i.test(r.opponent)
-          ? `ATC Champion vs ${r.opponent}`
-          : r.opponent;
-
+        r._src === "manual" || !/\bvs\b/i.test(r.opponent) ? `ATC Champion vs ${r.opponent}` : r.opponent;
       const dateLabel = r.dateRo
         ? `Data: ${r.dateRo}${r.usedFallback ? " (estimata)" : ""}`
         : "Data nepublicata pe AMFB";
@@ -731,7 +940,7 @@
     function renderStats() {
       const matches = getAllMatches().filter((m) => !m.pending_return && m.scoreData);
       const cats = statsFilter === "ALL" ? ["2015 S1", "2014 S1"] : [statsFilter];
-      const rowsHtml = cats.map((cat) => {
+      document.getElementById("statsBody").innerHTML = cats.map((cat) => {
         const list = matches.filter((m) => m.cat === cat);
         let gd = 0, gp = 0, v = 0, e = 0, i = 0;
         for (const m of list) {
@@ -742,12 +951,10 @@
         }
         return `<tr><td><strong>${cat}</strong></td><td>${gd}</td><td>${gp}</td><td>${v}</td><td>${e}</td><td>${i}</td></tr>`;
       }).join("");
-      document.getElementById("statsBody").innerHTML = rowsHtml;
     }
 
     function syncScoreFormState() {
-      const val = document.getElementById("scoreMatchSelect").value;
-      const isNone = val === "__NONE__";
+      const isNone = document.getElementById("scoreMatchSelect").value === "__NONE__";
       document.getElementById("scoreInputsWrap").classList.toggle("hidden", isNone);
       document.getElementById("scoreSubmitBtn").textContent = isNone
         ? "Anuleaza scorul selectat"
@@ -804,16 +1011,14 @@
     }
 
     function updateCountdown() {
-      const now = new Date();
-      let diff = RETUR_START.getTime() - now.getTime();
-      if (diff < 0) diff = 0;
+      const diff = Math.max(0, RETUR_START.getTime() - Date.now());
       const totalSecs = Math.floor(diff / 1000);
       const months = Math.floor(totalSecs / (30 * 86400));
-      const remAfterMonths = totalSecs % (30 * 86400);
-      const days = Math.floor(remAfterMonths / 86400);
-      const hours = Math.floor((totalSecs % 86400) / 3600);
-      const mins = Math.floor((totalSecs % 3600) / 60);
-      const secs = totalSecs % 60;
+      const rem = totalSecs % (30 * 86400);
+      const days = Math.floor(rem / 86400);
+      const hours = Math.floor((rem % 86400) / 3600);
+      const mins = Math.floor((rem % 3600) / 60);
+      const secs = rem % 60;
       document.getElementById("cdMonths").textContent = months;
       document.getElementById("cdDays").textContent = days;
       document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
@@ -859,28 +1064,18 @@
         return sc ? { ...r, score: sc } : r;
       });
       const localManual = getLocal().map((m) => ({
-        id: m.id,
-        cat: m.cat,
-        half: m.half || "Tur",
-        match_date: m.date || m.match_date || "",
-        time: m.time || "",
-        opponent: m.opponent || "",
-        venue: m.venue || "Coresi",
+        id: m.id, cat: m.cat, half: m.half || "Tur",
+        match_date: m.date || m.match_date || "", time: m.time || "",
+        opponent: m.opponent || "", venue: m.venue || "Coresi",
         pending_return: Boolean(m.pending_return),
         score: scores[m.id] || m.score || { gf: 0, ga: 0, scorers: [] }
       }));
-      const payload = JSON.stringify({
-        updated_at: new Date().toISOString(),
-        matches: [...exported, ...localManual]
-      }, null, 2);
+      const payload = JSON.stringify({ updated_at: new Date().toISOString(), matches: [...exported, ...localManual] }, null, 2);
       const blob = new Blob([payload], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "matches.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      a.href = url; a.download = "matches.json";
+      document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
     }
 
@@ -926,13 +1121,8 @@
     }
 
     window.ATCStorage = {
-      loadMatches: getAllMatches,
-      loadLocal: getLocal,
-      saveLocal: setLocal,
-      loadScores: getScores,
-      saveScores: setScores,
-      sync: syncFromServer,
-      exportJson: exportMatchesJson
+      loadMatches: getAllMatches, loadLocal: getLocal, saveLocal: setLocal,
+      loadScores: getScores, saveScores: setScores, sync: syncFromServer, exportJson: exportMatchesJson
     };
 
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setAuthMode(b.dataset.mode)));
@@ -940,12 +1130,10 @@
     document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (authMode === "admin") {
-        const adminPass = document.getElementById("authAdminPass").value;
-        if (adminPass !== ADMIN_PASS) return showAuthMsg("Parola Admins este gresita.");
+        if (document.getElementById("authAdminPass").value !== ADMIN_PASS) return showAuthMsg("Parola Admins este gresita.");
         setSession({ email: "admin@club", name: "Admin", role: "admin" });
         applySession(); render(); return;
       }
-
       const email = document.getElementById("authEmail").value.trim().toLowerCase();
       const pass = document.getElementById("authPassword").value;
       const name = document.getElementById("authName").value.trim();
@@ -1004,10 +1192,8 @@
       };
       const meta = extractDateAndTime(rawMatch);
       const id = buildMatchId({ ...rawMatch, ...meta });
-      const matchObj = { ...rawMatch, id, match_date: rawMatch.date || null, pending_return: false };
-
       const rows = getLocal();
-      rows.push(matchObj);
+      rows.push({ ...rawMatch, id, match_date: rawMatch.date || null, pending_return: false });
       setLocal(rows);
       e.target.reset(); document.getElementById("venue").value = "Coresi";
       switchView("viewMatches"); render();
@@ -1037,12 +1223,8 @@
       const scores = getScores();
       if (id === "__NONE__") {
         const currentIds = new Set(getAllMatches().map((m) => m.id));
-        for (const k of Object.keys(scores)) {
-          if (currentIds.has(k)) delete scores[k];
-        }
-        setScores(scores);
-        render();
-        return;
+        for (const k of Object.keys(scores)) if (currentIds.has(k)) delete scores[k];
+        setScores(scores); render(); return;
       }
       const gf = Number(document.getElementById("goalsFor").value) || 0;
       const ga = Number(document.getElementById("goalsAgainst").value) || 0;
@@ -1055,13 +1237,10 @@
       setScores(scores);
       document.getElementById("scorerName").value = "";
       document.getElementById("scorerMin").value = "";
-      switchView("viewStats");
-      render();
+      switchView("viewStats"); render();
     });
 
-    document.querySelectorAll("[data-export-json]").forEach((btn) => {
-      btn.addEventListener("click", exportMatchesJson);
-    });
+    document.querySelectorAll("[data-export-json]").forEach((btn) => btn.addEventListener("click", exportMatchesJson));
 
     document.getElementById("importJsonFile").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
@@ -1072,11 +1251,8 @@
           const parsed = JSON.parse(String(reader.result || "{}"));
           const matches = Array.isArray(parsed) ? parsed : (parsed.matches || []);
           setRemote({ updated_at: parsed.updated_at || new Date().toISOString(), matches });
-          render();
-          alert("Fișier JSON importat local!");
-        } catch {
-          alert("Fișier JSON invalid.");
-        }
+          render(); alert("Fișier JSON importat local!");
+        } catch { alert("Fișier JSON invalid."); }
       };
       reader.readAsText(file);
     });
@@ -1107,13 +1283,10 @@
       ["champion_amfb_remote_v2", "champion_amfb_remote_v3", REMOTE_KEY, SCORES_KEY].forEach((k) => localStorage.removeItem(k));
       if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
       if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); }
-      location.replace(location.pathname + "?v=18");
+      location.replace(location.pathname + "?v=19");
     });
 
-    document.getElementById("clearLocal").addEventListener("click", () => {
-      localStorage.removeItem(LOCAL_KEY);
-      render();
-    });
+    document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
     document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); applySession(); });
     document.getElementById("syncBtn").addEventListener("click", () => syncFromServer(true));
 
