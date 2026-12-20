@@ -276,7 +276,8 @@
         </div>
       </div>
       <div class="header-actions">
-        <button class="sync-btn" id="syncBtn" type="button">Actualizeaza</button>
+        <button class="sync-btn" id="syncBtn" data-refresh-matches type="button">Actualizeaza</button>
+        <button class="sync-btn" id="exportJsonBtn" data-export-json type="button">Export JSON</button>
       </div>
     </header>
 
@@ -415,6 +416,9 @@
         <div class="glass card" style="gap:10px;">
           <button class="primary" id="enableNotifBtn" type="button">Activeaza notificari zilnice (18:00)</button>
           <div id="notifStatus" class="muted" style="text-align:center;">Notificari: neverificate</div>
+          <button class="secondary" id="exportJsonMoreBtn" data-export-json type="button">Exporta matches.json (pt GitHub)</button>
+          <label class="secondary" for="importJsonFile" style="display:block; text-align:center; cursor:pointer;">Importa matches.json local</label>
+          <input id="importJsonFile" type="file" accept="application/json,.json" class="hidden" />
           <button class="secondary" id="copyWa" type="button">Copiaza program pt WhatsApp</button>
           <button class="secondary" id="exportIcs" type="button">Exporta memento Vineri 09:00 (.ics)</button>
           <button class="secondary" id="resetCacheBtn" type="button">Goleste cache si reincarca app</button>
@@ -437,219 +441,6 @@
     </nav>
   </div>
 
-  <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-    const SUPABASE_URL = 'https://webhcwwhyblkisvjxurz.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_eQaYASFpnXa0360mgNMxFw_4eZMzCd1';
-
-    const LS_MATCHES_KEY = 'atc_champion_matches_v1';
-    const LS_SCORES_KEY = 'atc_champion_scores_v1';
-    const LS_QUEUE_KEY = 'atc_champion_sync_queue_v1';
-
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    function readJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function writeJson(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {}
-    }
-
-    function enqueueSync(item) {
-      const q = readJson(LS_QUEUE_KEY, []);
-      q.push(item);
-      writeJson(LS_QUEUE_KEY, q);
-    }
-
-    function serializeScorers(scorers) {
-      if (Array.isArray(scorers)) return JSON.stringify(scorers);
-      return String(scorers || '[]');
-    }
-
-    function parseScorers(raw) {
-      if (Array.isArray(raw)) return raw;
-      if (!raw) return [];
-      try {
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return String(raw)
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean)
-          .map((name) => ({ name, min: '' }));
-      }
-    }
-
-    async function pushMatchToCloud(match, score) {
-      const matchPayload = {
-        id: String(match.id),
-        cat: match.cat || '2015 S1',
-        half: match.half || 'Tur',
-        match_date: match.match_date || match.date || null,
-        time: match.time || '',
-        opponent: match.opponent || '',
-        venue: match.venue || 'Coresi',
-        pending_return: Boolean(match.pending_return)
-      };
-      const { error: mErr } = await supabase
-        .from('club_matches')
-        .upsert(matchPayload, { onConflict: 'id' });
-      if (mErr) throw mErr;
-
-      if (score) {
-        const scorePayload = {
-          match_id: String(match.id),
-          gf: Number(score.gf ?? 0),
-          ga: Number(score.ga ?? 0),
-          scorers: serializeScorers(score.scorers),
-          updated_at: new Date().toISOString()
-        };
-        const { error: sErr } = await supabase
-          .from('match_scores')
-          .upsert(scorePayload, { onConflict: 'match_id' });
-        if (sErr) throw sErr;
-      }
-    }
-
-    async function deleteMatchFromCloud(id) {
-      const { error } = await supabase
-        .from('club_matches')
-        .delete()
-        .eq('id', String(id));
-      if (error) throw error;
-    }
-
-    async function deleteScoreFromCloud(id) {
-      const { error } = await supabase
-        .from('match_scores')
-        .delete()
-        .eq('match_id', String(id));
-      if (error) throw error;
-    }
-
-    async function flushSyncQueue() {
-      if (!navigator.onLine) return;
-      const q = readJson(LS_QUEUE_KEY, []);
-      if (!q.length) return;
-      const remaining = [];
-      for (const item of q) {
-        try {
-          if (item.type === 'upsert') await pushMatchToCloud(item.match, item.score);
-          else if (item.type === 'delete') await deleteMatchFromCloud(item.id);
-          else if (item.type === 'delete_score') await deleteScoreFromCloud(item.id);
-        } catch {
-          remaining.push(item);
-        }
-      }
-      writeJson(LS_QUEUE_KEY, remaining);
-    }
-
-    window.ATCCloud = {
-      supabase,
-      async loadAll() {
-        await flushSyncQueue();
-        const localMatches = readJson(LS_MATCHES_KEY, []);
-        const localScores = readJson(LS_SCORES_KEY, {});
-        if (!navigator.onLine) {
-          return { matches: localMatches, scores: localScores, source: 'local' };
-        }
-        try {
-          const { data, error } = await supabase
-            .from('club_matches')
-            .select('*, match_scores(*)')
-            .order('match_date', { ascending: true });
-          if (error) throw error;
-
-          const matches = (data || []).map(({ match_scores, ...m }) => ({
-            ...m,
-            date: m.match_date || m.date || ''
-          }));
-          const scores = {};
-          for (const row of data || []) {
-            const sc = Array.isArray(row.match_scores) ? row.match_scores[0] : row.match_scores;
-            if (sc) {
-              scores[row.id] = {
-                gf: Number(sc.gf ?? 0),
-                ga: Number(sc.ga ?? 0),
-                scorers: parseScorers(sc.scorers)
-              };
-            }
-          }
-          writeJson(LS_MATCHES_KEY, matches);
-          writeJson(LS_SCORES_KEY, scores);
-          return { matches, scores, source: 'cloud' };
-        } catch {
-          return { matches: localMatches, scores: localScores, source: 'local' };
-        }
-      },
-      async saveMatch(match, score) {
-        const matches = readJson(LS_MATCHES_KEY, []);
-        const idx = matches.findIndex((m) => String(m.id) === String(match.id));
-        if (idx >= 0) matches[idx] = { ...matches[idx], ...match };
-        else matches.push(match);
-        writeJson(LS_MATCHES_KEY, matches);
-
-        const scores = readJson(LS_SCORES_KEY, {});
-        if (score) {
-          scores[match.id] = {
-            gf: Number(score.gf ?? 0),
-            ga: Number(score.ga ?? 0),
-            scorers: parseScorers(score.scorers)
-          };
-          writeJson(LS_SCORES_KEY, scores);
-        }
-
-        try {
-          await pushMatchToCloud(match, score);
-          await flushSyncQueue();
-        } catch {
-          enqueueSync({ type: 'upsert', match, score });
-        }
-      },
-      async removeMatch(id) {
-        const matches = readJson(LS_MATCHES_KEY, []).filter((m) => String(m.id) !== String(id));
-        writeJson(LS_MATCHES_KEY, matches);
-        const scores = readJson(LS_SCORES_KEY, {});
-        delete scores[id];
-        writeJson(LS_SCORES_KEY, scores);
-
-        try {
-          await deleteMatchFromCloud(id);
-          await flushSyncQueue();
-        } catch {
-          enqueueSync({ type: 'delete', id });
-        }
-      },
-      async removeScore(id) {
-        const scores = readJson(LS_SCORES_KEY, {});
-        delete scores[id];
-        writeJson(LS_SCORES_KEY, scores);
-        try {
-          await deleteScoreFromCloud(id);
-          await flushSyncQueue();
-        } catch {
-          enqueueSync({ type: 'delete_score', id });
-        }
-      }
-    };
-
-    window.addEventListener('online', () => {
-      flushSyncQueue().then(() => {
-        if (typeof window.atcSyncCloud === 'function') window.atcSyncCloud(false);
-      });
-    });
-  </script>
-
   <script>
     const LOCAL_KEY = "champion_amfb_local_v3";
     const REMOTE_KEY = "champion_amfb_remote_v2";
@@ -657,6 +448,7 @@
     const SESSION_KEY = "champion_amfb_session_v3";
     const SCORES_KEY = "champion_amfb_scores_v1";
     const DAILY_NOTIF_KEY = "champion_amfb_daily_18_v1";
+    const JSON_URL = "./matches.json";
     const ADMIN_PASS = "zapakitat1";
     const RETUR_START = new Date(2027, 2, 6, 9, 0, 0);
 
@@ -686,6 +478,7 @@
     const getLocal = () => JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
     const setLocal = (r) => localStorage.setItem(LOCAL_KEY, JSON.stringify(r));
     const getRemote = () => JSON.parse(localStorage.getItem(REMOTE_KEY) || "null");
+    const setRemote = (r) => localStorage.setItem(REMOTE_KEY, JSON.stringify(r));
     const getUsers = () => JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
     const setUsers = (u) => localStorage.setItem(USERS_KEY, JSON.stringify(u));
     const getSession = () => JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
@@ -784,6 +577,15 @@
       return `${y}-${m}-${d}`;
     }
 
+    function parseRawTitle(r) {
+      if (r.opponent) return r.opponent;
+      if (Array.isArray(r.cols) && r.cols.length >= 3) {
+        return `${r.cols[1]} vs ${r.cols[2]}`;
+      }
+      if (r.raw) return String(r.raw).replace(/\s*\|\s*/g, " • ");
+      return "Meci AMFB";
+    }
+
     function extractDateAndTime(r) {
       const rawText = `${r.raw || ""} ${r.opponent || ""}`;
       let cand = r.match_date || r.date_raw || r.date_iso || r.date ||
@@ -816,18 +618,21 @@
       if (remoteObj && Array.isArray(remoteObj.matches)) {
         for (const r of remoteObj.matches) {
           if (!(r.pending_return || /champion/i.test(`${r.raw || ""} ${r.opponent || ""}`))) continue;
+          const title = parseRawTitle(r);
           const base = {
             cat: r.cat || "2015 S1",
             half: r.half || (r.pending_return ? "Retur" : "Tur"),
             stage: r.stage || "",
-            opponent: r.opponent || r.raw || "Meci AMFB",
+            opponent: title,
             venue: r.venue || "Coresi",
             pending_return: Boolean(r.pending_return),
+            rawObj: r,
             ...extractDateAndTime(r),
             _src: "amfb.ro"
           };
           const id = r.id || buildMatchId(base);
-          byId.set(id, { ...base, id, scoreData: scores[id] || null });
+          const embeddedScore = r.score && typeof r.score === "object" ? r.score : null;
+          byId.set(id, { ...base, id, scoreData: scores[id] || embeddedScore || null });
         }
       }
 
@@ -835,7 +640,8 @@
       localRows.forEach((r, i) => {
         const base = { ...r, ...extractDateAndTime(r), half: r.half || "Tur", _src: r._src || "manual", _idx: i };
         const id = r.id || buildMatchId(base);
-        byId.set(id, { ...base, id, scoreData: scores[id] || null });
+        const embeddedScore = r.score && typeof r.score === "object" ? r.score : null;
+        byId.set(id, { ...base, id, scoreData: scores[id] || embeddedScore || null });
       });
 
       return Array.from(byId.values());
@@ -848,7 +654,7 @@
           <div class="glass card pending-return">
             <div class="match-top">
               <div class="badges"><span class="pill ${catClass}">${r.cat}</span><span class="pill pill-half">Retur</span></div>
-              <span class="muted">amfb.ro</span>
+              <span class="muted">matches.json</span>
             </div>
             <div class="match-title">Retur neafisat inca!</div>
             <div class="match-meta"><span>Baza: ${r.venue || "Coresi"}</span></div>
@@ -866,7 +672,7 @@
               <span class="pill ${catClass}">${r.cat}</span>
               <span class="pill pill-half">${r.half || "Tur"}</span>
             </div>
-            ${sc ? `<span class="score-badge">${sc.gf} - ${sc.ga}</span>` : `<span class="muted">amfb.ro</span>`}
+            ${sc ? `<span class="score-badge">${sc.gf} - ${sc.ga}</span>` : `<span class="muted">matches.json</span>`}
           </div>
           <div class="match-title">${r._src === "manual" ? `ATC Champion vs ${r.opponent}` : r.opponent}</div>
           <div class="match-meta">
@@ -946,7 +752,7 @@
       const info = document.getElementById("syncInfo");
       if (remoteObj && remoteObj.updated_at) {
         dot.classList.add("ok");
-        if (!info.dataset.manualStatus) info.textContent = "Actualizat: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
+        if (!info.dataset.manualStatus) info.textContent = "JSON actualizat: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
       }
 
       renderStats();
@@ -998,58 +804,92 @@
       if (!forceTest) localStorage.setItem(DAILY_NOTIF_KEY, todayIso);
     }
 
-    async function syncFromCloud(manual = false) {
-      const info = document.getElementById("syncInfo");
-      const dot = document.getElementById("statusDot");
-      if (!window.ATCCloud) return false;
-      const cloud = await window.ATCCloud.loadAll();
-      if (cloud.source === "cloud") {
-        if (cloud.matches && cloud.matches.length) {
-          const existingLocal = getLocal();
-          const map = new Map(existingLocal.map((m) => [m.id || buildMatchId({ ...m, ...extractDateAndTime(m) }), m]));
-          for (const cm of cloud.matches) {
-            map.set(cm.id, { ...cm, date: cm.match_date || cm.date || "", _src: "manual" });
-          }
-          setLocal(Array.from(map.values()));
-        }
-        if (cloud.scores && Object.keys(cloud.scores).length) {
-          setScores({ ...getScores(), ...cloud.scores });
-        }
-        dot.classList.add("ok");
-        if (manual) {
-          info.dataset.manualStatus = "1";
-          info.textContent = "Cloud sincronizat la " + new Date().toLocaleTimeString("ro-RO");
-        }
-        render();
-        return true;
-      }
-      return false;
+    function exportMatchesJson() {
+      const remoteObj = getRemote();
+      const scores = getScores();
+      const baseMatches = (remoteObj && Array.isArray(remoteObj.matches)) ? remoteObj.matches : [];
+      const exported = baseMatches.map((r) => {
+        const title = parseRawTitle(r);
+        const id = r.id || buildMatchId({ ...r, opponent: title, ...extractDateAndTime(r) });
+        const sc = scores[id] || r.score || null;
+        return sc ? { ...r, score: sc } : r;
+      });
+      const localManual = getLocal().map((m) => ({
+        id: m.id,
+        cat: m.cat,
+        half: m.half || "Tur",
+        match_date: m.date || m.match_date || "",
+        time: m.time || "",
+        opponent: m.opponent || "",
+        venue: m.venue || "Coresi",
+        pending_return: Boolean(m.pending_return),
+        score: scores[m.id] || m.score || { gf: 0, ga: 0, scorers: [] }
+      }));
+      const payload = JSON.stringify({
+        updated_at: new Date().toISOString(),
+        matches: [...exported, ...localManual]
+      }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "matches.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
     }
-    window.atcSyncCloud = syncFromCloud;
 
     async function syncFromServer(manual = false) {
       const btn = document.getElementById("syncBtn");
       const info = document.getElementById("syncInfo");
+      const dot = document.getElementById("statusDot");
       btn.disabled = true; btn.textContent = "Actualizez...";
       try {
-        const res = await fetch(`./matches.json?cb=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          localStorage.setItem(REMOTE_KEY, JSON.stringify(data));
+        const res = await fetch(`${JSON_URL}?cb=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        setRemote(data);
+
+        if (Array.isArray(data.matches)) {
+          const nextScores = { ...getScores() };
+          for (const r of data.matches) {
+            const title = parseRawTitle(r);
+            const id = r.id || buildMatchId({ ...r, opponent: title, ...extractDateAndTime(r) });
+            if (r.score && typeof r.score === "object") {
+              nextScores[id] = {
+                gf: Number(r.score.gf ?? 0),
+                ga: Number(r.score.ga ?? 0),
+                scorers: Array.isArray(r.score.scorers) ? r.score.scorers : []
+              };
+            }
+          }
+          setScores(nextScores);
         }
-        await syncFromCloud(manual);
+
+        dot.classList.add("ok");
         info.dataset.manualStatus = "1";
-        info.textContent = "Actualizat la " + new Date().toLocaleTimeString("ro-RO");
+        info.textContent = "JSON sincronizat la " + new Date().toLocaleTimeString("ro-RO");
         render();
         if (manual && swRegistration) await swRegistration.update();
       } catch (e) {
-        const okCloud = await syncFromCloud(manual);
         info.dataset.manualStatus = "1";
-        info.textContent = okCloud ? "Cloud sincronizat" : ("Eroare: " + e.message);
+        info.textContent = "Mod local (matches.json indisponibil)";
+        render();
       } finally {
         btn.disabled = false; btn.textContent = "Actualizeaza";
       }
     }
+
+    window.ATCStorage = {
+      loadMatches: getAllMatches,
+      loadLocal: getLocal,
+      saveLocal: setLocal,
+      loadScores: getScores,
+      saveScores: setScores,
+      sync: syncFromServer,
+      exportJson: exportMatchesJson
+    };
 
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setAuthMode(b.dataset.mode)));
 
@@ -1106,7 +946,7 @@
 
     document.getElementById("scoreMatchSelect").addEventListener("change", syncScoreFormState);
 
-    document.getElementById("addForm").addEventListener("submit", async (e) => {
+    document.getElementById("addForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (getSession()?.role !== "admin") return;
       const rawMatch = {
@@ -1127,51 +967,37 @@
       setLocal(rows);
       e.target.reset(); document.getElementById("venue").value = "Coresi";
       switchView("viewMatches"); render();
-      if (window.ATCCloud) await window.ATCCloud.saveMatch(matchObj, null);
     });
 
-    document.getElementById("importBtn").addEventListener("click", async () => {
+    document.getElementById("importBtn").addEventListener("click", () => {
       if (getSession()?.role !== "admin") return;
       const lines = document.getElementById("bulkInput").value.split("\n").map((l) => l.trim()).filter(Boolean);
       const rows = getLocal();
-      const imported = [];
       for (const l of lines) {
         const [cat, date, time, opponent, venue] = l.split("|").map((s) => (s || "").trim());
         if (cat && date && time && opponent) {
           const rawMatch = { cat, half: "Retur", date, time, opponent, venue: venue || "Coresi", _src: "manual" };
           const meta = extractDateAndTime(rawMatch);
           const id = buildMatchId({ ...rawMatch, ...meta });
-          const matchObj = { ...rawMatch, id, match_date: date || null, pending_return: false };
-          rows.push(matchObj);
-          imported.push(matchObj);
+          rows.push({ ...rawMatch, id, match_date: date || null, pending_return: false });
         }
       }
       setLocal(rows); document.getElementById("bulkInput").value = "";
       switchView("viewReturn"); render();
-      if (window.ATCCloud) {
-        for (const m of imported) await window.ATCCloud.saveMatch(m, null);
-      }
     });
 
-    document.getElementById("scoreForm").addEventListener("submit", async (e) => {
+    document.getElementById("scoreForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (getSession()?.role !== "admin") return;
       const id = document.getElementById("scoreMatchSelect").value;
       const scores = getScores();
       if (id === "__NONE__") {
         const currentIds = new Set(getAllMatches().map((m) => m.id));
-        const removedIds = [];
         for (const k of Object.keys(scores)) {
-          if (currentIds.has(k)) {
-            delete scores[k];
-            removedIds.push(k);
-          }
+          if (currentIds.has(k)) delete scores[k];
         }
         setScores(scores);
         render();
-        if (window.ATCCloud) {
-          for (const k of removedIds) await window.ATCCloud.removeScore(k);
-        }
         return;
       }
       const gf = Number(document.getElementById("goalsFor").value) || 0;
@@ -1181,18 +1007,34 @@
       const prev = scores[id] || { gf: 0, ga: 0, scorers: [] };
       const scorers = [...(prev.scorers || [])];
       if (scorerName) scorers.push({ name: scorerName, min: scorerMin });
-      const scoreObj = { gf, ga, scorers };
-      scores[id] = scoreObj;
+      scores[id] = { gf, ga, scorers };
       setScores(scores);
       document.getElementById("scorerName").value = "";
       document.getElementById("scorerMin").value = "";
       switchView("viewStats");
       render();
+    });
 
-      const matchObj = getAllMatches().find((m) => m.id === id);
-      if (window.ATCCloud && matchObj) {
-        await window.ATCCloud.saveMatch(matchObj, scoreObj);
-      }
+    document.querySelectorAll("[data-export-json]").forEach((btn) => {
+      btn.addEventListener("click", exportMatchesJson);
+    });
+
+    document.getElementById("importJsonFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const matches = Array.isArray(parsed) ? parsed : (parsed.matches || []);
+          setRemote({ updated_at: parsed.updated_at || new Date().toISOString(), matches });
+          render();
+          alert("JSON importat local!");
+        } catch {
+          alert("Fișier JSON invalid.");
+        }
+      };
+      reader.readAsText(file);
     });
 
     document.getElementById("enableNotifBtn").addEventListener("click", async () => {
@@ -1223,15 +1065,9 @@
       location.reload();
     });
 
-    document.getElementById("clearLocal").addEventListener("click", async () => {
-      const prev = getLocal();
+    document.getElementById("clearLocal").addEventListener("click", () => {
       localStorage.removeItem(LOCAL_KEY);
       render();
-      if (window.ATCCloud) {
-        for (const m of prev) {
-          if (m.id) await window.ATCCloud.removeMatch(m.id);
-        }
-      }
     });
     document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); applySession(); });
     document.getElementById("syncBtn").addEventListener("click", () => syncFromServer(true));
