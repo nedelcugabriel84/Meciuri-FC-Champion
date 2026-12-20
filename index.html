@@ -442,7 +442,7 @@
 
   <script>
     const LOCAL_KEY = "champion_amfb_local_v3";
-    const REMOTE_KEY = "champion_amfb_remote_v2";
+    const REMOTE_KEY = "champion_amfb_remote_v3";
     const USERS_KEY = "champion_amfb_users_v3";
     const SESSION_KEY = "champion_amfb_session_v3";
     const SCORES_KEY = "champion_amfb_scores_v1";
@@ -1027,7 +1027,7 @@
           const matches = Array.isArray(parsed) ? parsed : (parsed.matches || []);
           setRemote({ updated_at: parsed.updated_at || new Date().toISOString(), matches });
           render();
-          alert("JSON importat local!");
+          alert("Fișier JSON importat local!");
         } catch {
           alert("Fișier JSON invalid.");
         }
@@ -1058,9 +1058,12 @@
     });
 
     document.getElementById("resetCacheBtn").addEventListener("click", async () => {
+      localStorage.removeItem(REMOTE_KEY);
+      localStorage.removeItem("champion_amfb_remote_v2");
+      localStorage.removeItem(SCORES_KEY);
       if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
       if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); }
-      location.reload();
+      location.replace(location.pathname + "?v=17");
     });
 
     document.getElementById("clearLocal").addEventListener("click", () => {
