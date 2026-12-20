@@ -441,11 +441,11 @@
   </div>
 
   <script>
-    const LOCAL_KEY = "champion_amfb_local_v3";
-    const REMOTE_KEY = "champion_amfb_remote_v3";
+    const LOCAL_KEY = "champion_amfb_local_v4";
+    const REMOTE_KEY = "champion_amfb_remote_v4";
     const USERS_KEY = "champion_amfb_users_v3";
     const SESSION_KEY = "champion_amfb_session_v3";
-    const SCORES_KEY = "champion_amfb_scores_v1";
+    const SCORES_KEY = "champion_amfb_scores_v2";
     const DAILY_NOTIF_KEY = "champion_amfb_daily_18_v1";
     const JSON_URL = "./matches.json";
     const ADMIN_PASS = "zapakitat1";
@@ -587,26 +587,48 @@
 
     function extractDateAndTime(r) {
       const rawText = `${r.raw || ""} ${r.opponent || ""}`;
-      let cand = r.match_date || r.date_raw || r.date_iso || r.date ||
+      const cand =
+        r.match_date ||
+        r.date_raw ||
+        r.date_iso ||
+        r.date ||
         (rawText.match(/\b(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b/)?.[0] || "");
+
       let dateRo = toRoDate(cand);
+      let usedFallback = false;
+
       if (!dateRo && !r.pending_return) {
         const map = FALLBACK_DATES[r.cat || "2015 S1"] || {};
         const low = rawText.toLowerCase();
         for (const [team, dt] of Object.entries(map)) {
-          if (low.includes(team)) { dateRo = dt; break; }
+          if (low.includes(team)) {
+            dateRo = dt;
+            usedFallback = true;
+            break;
+          }
         }
       }
+
       let timeStr = r.time || "";
       if (!timeStr) {
         const tm = rawText.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-        if (tm) timeStr = `${tm[1].padStart(2,"0")}:${tm[2]}`;
+        if (tm) timeStr = `${tm[1].padStart(2, "0")}:${tm[2]}`;
       }
-      return { dateRo, sortKey: toIsoSortKey(dateRo), time: timeStr };
+
+      return { dateRo, sortKey: toIsoSortKey(dateRo), time: timeStr, usedFallback };
     }
 
     function buildMatchId(m) {
       return `${m.cat}|${m.half || "Tur"}|${m.sortKey}|${m.opponent}|${m.time || ""}`;
+    }
+
+    function isAtcChampionMatch(r) {
+      const colsText = Array.isArray(r.cols) ? r.cols.join(" ") : "";
+      const text = `${r.raw || ""} ${r.opponent || ""} ${colsText}`.toLowerCase();
+      if (/\bnew\s+champion\b/.test(text) && !/\batc\s*champion\b/.test(text)) {
+        return false;
+      }
+      return /\batc\s*champion\b/.test(text);
     }
 
     function getAllMatches() {
@@ -616,19 +638,23 @@
       const remoteObj = getRemote();
       if (remoteObj && Array.isArray(remoteObj.matches)) {
         for (const r of remoteObj.matches) {
-          if (!(r.pending_return || /champion/i.test(`${r.raw || ""} ${r.opponent || ""}`))) continue;
+          const isPending = Boolean(r.pending_return);
+          if (!isPending && !isAtcChampionMatch(r)) continue;
+
           const title = parseRawTitle(r);
+          const meta = extractDateAndTime(r);
           const base = {
             cat: r.cat || "2015 S1",
-            half: r.half || (r.pending_return ? "Retur" : "Tur"),
+            half: r.half || (isPending ? "Retur" : "Tur"),
             stage: r.stage || "",
             opponent: title,
             venue: r.venue || "Coresi",
-            pending_return: Boolean(r.pending_return),
+            pending_return: isPending,
             rawObj: r,
-            ...extractDateAndTime(r),
+            ...meta,
             _src: "amfb.ro"
           };
+
           const id = r.id || buildMatchId(base);
           const embeddedScore = r.score && typeof r.score === "object" ? r.score : null;
           byId.set(id, { ...base, id, scoreData: scores[id] || embeddedScore || null });
@@ -637,10 +663,19 @@
 
       const localRows = getLocal();
       localRows.forEach((r, i) => {
-        const base = { ...r, ...extractDateAndTime(r), half: r.half || "Tur", _src: r._src || "manual", _idx: i };
+        const meta = extractDateAndTime(r);
+        const base = {
+          ...r,
+          ...meta,
+          half: r.half || "Tur",
+          _src: r._src || "manual",
+          _idx: i
+        };
         const id = r.id || buildMatchId(base);
         const embeddedScore = r.score && typeof r.score === "object" ? r.score : null;
-        byId.set(id, { ...base, id, scoreData: scores[id] || embeddedScore || null });
+        if (!byId.has(id)) {
+          byId.set(id, { ...base, id, scoreData: scores[id] || embeddedScore || null });
+        }
       });
 
       return Array.from(byId.values());
@@ -658,10 +693,21 @@
             <div class="match-meta"><span>Baza: ${r.venue || "Coresi"}</span></div>
           </div>`;
       }
+
       const sc = r.scoreData;
       const scorersHtml = sc && sc.scorers && sc.scorers.length
         ? `<div class="scorers-list">Marcatori: ${sc.scorers.map((x) => `${x.name}${x.min ? ` (${x.min})` : ""}`).join(", ")}</div>`
         : "";
+
+      const displayTitle =
+        r._src === "manual" || !/\bvs\b/i.test(r.opponent)
+          ? `ATC Champion vs ${r.opponent}`
+          : r.opponent;
+
+      const dateLabel = r.dateRo
+        ? `Data: ${r.dateRo}${r.usedFallback ? " (estimata)" : ""}`
+        : "Data nepublicata pe AMFB";
+
       return `
         <div class="glass card">
           <div class="match-top">
@@ -672,9 +718,9 @@
             </div>
             ${sc ? `<span class="score-badge">${sc.gf} - ${sc.ga}</span>` : ``}
           </div>
-          <div class="match-title">${r._src === "manual" ? `ATC Champion vs ${r.opponent}` : r.opponent}</div>
+          <div class="match-title">${displayTitle}</div>
           <div class="match-meta">
-            <span>Data: ${r.dateRo || "Data nepublicata pe AMFB"}</span>
+            <span>${dateLabel}</span>
             ${r.time ? `<span>Ora ${r.time}</span>` : ""}
             <span>Baza: ${r.venue || "Coresi"}</span>
           </div>
@@ -1058,12 +1104,10 @@
     });
 
     document.getElementById("resetCacheBtn").addEventListener("click", async () => {
-      localStorage.removeItem(REMOTE_KEY);
-      localStorage.removeItem("champion_amfb_remote_v2");
-      localStorage.removeItem(SCORES_KEY);
+      ["champion_amfb_remote_v2", "champion_amfb_remote_v3", REMOTE_KEY, SCORES_KEY].forEach((k) => localStorage.removeItem(k));
       if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
       if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); }
-      location.replace(location.pathname + "?v=17");
+      location.replace(location.pathname + "?v=18");
     });
 
     document.getElementById("clearLocal").addEventListener("click", () => {
