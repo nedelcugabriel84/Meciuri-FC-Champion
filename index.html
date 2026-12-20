@@ -277,7 +277,6 @@
       </div>
       <div class="header-actions">
         <button class="sync-btn" id="syncBtn" data-refresh-matches type="button">Actualizeaza</button>
-        <button class="sync-btn" id="exportJsonBtn" data-export-json type="button">Export JSON</button>
       </div>
     </header>
 
@@ -654,7 +653,6 @@
           <div class="glass card pending-return">
             <div class="match-top">
               <div class="badges"><span class="pill ${catClass}">${r.cat}</span><span class="pill pill-half">Retur</span></div>
-              <span class="muted">matches.json</span>
             </div>
             <div class="match-title">Retur neafisat inca!</div>
             <div class="match-meta"><span>Baza: ${r.venue || "Coresi"}</span></div>
@@ -672,7 +670,7 @@
               <span class="pill ${catClass}">${r.cat}</span>
               <span class="pill pill-half">${r.half || "Tur"}</span>
             </div>
-            ${sc ? `<span class="score-badge">${sc.gf} - ${sc.ga}</span>` : `<span class="muted">matches.json</span>`}
+            ${sc ? `<span class="score-badge">${sc.gf} - ${sc.ga}</span>` : ``}
           </div>
           <div class="match-title">${r._src === "manual" ? `ATC Champion vs ${r.opponent}` : r.opponent}</div>
           <div class="match-meta">
@@ -752,7 +750,7 @@
       const info = document.getElementById("syncInfo");
       if (remoteObj && remoteObj.updated_at) {
         dot.classList.add("ok");
-        if (!info.dataset.manualStatus) info.textContent = "JSON actualizat: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
+        if (!info.dataset.manualStatus) info.textContent = "Actualizat: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
       }
 
       renderStats();
@@ -869,12 +867,12 @@
 
         dot.classList.add("ok");
         info.dataset.manualStatus = "1";
-        info.textContent = "JSON sincronizat la " + new Date().toLocaleTimeString("ro-RO");
+        info.textContent = "Actualizat la " + new Date().toLocaleTimeString("ro-RO");
         render();
         if (manual && swRegistration) await swRegistration.update();
       } catch (e) {
         info.dataset.manualStatus = "1";
-        info.textContent = "Mod local (matches.json indisponibil)";
+        info.textContent = "Mod local (date indisponibile)";
         render();
       } finally {
         btn.disabled = false; btn.textContent = "Actualizeaza";
