@@ -1,4 +1,4 @@
-const CACHE = "atc-champion-club-v17";
+const CACHE = "atc-champion-club-v18";
 const ASSETS = [
   "./",
   "./index.html",
@@ -31,7 +31,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   const isSameOrigin = url.origin === self.location.origin;
 
-  // matches.json merge mereu direct la retea, fara cache
   if (isSameOrigin && url.pathname.endsWith("/matches.json")) {
     event.respondWith(
       fetch(new Request(event.request.url, { cache: "no-store" }))
@@ -39,7 +38,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Navigarea (index.html / /) incearca intai reteaua, apoi cade pe cache
   if (event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)
@@ -55,7 +53,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Resurse statice (manifest, icon, etc.)
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
