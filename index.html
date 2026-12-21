@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#020617" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -26,7 +26,6 @@
       --blue-neon: #38bdf8;
       --ease-spring: cubic-bezier(0.2, 1.48, 0.32, 1);
       --ease-ios: cubic-bezier(0.16, 1, 0.3, 1);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
@@ -44,7 +43,7 @@
         radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.42), transparent 46%),
         radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.32), transparent 54%),
         linear-gradient(165deg, var(--bg-0), var(--bg-1) 52%, var(--bg-2));
-      padding-bottom: calc(132px + var(--safe-bottom));
+      padding-bottom: 120px;
       overflow-x: hidden;
     }
 
@@ -198,10 +197,10 @@
     .links a { display: block; text-align: center; text-decoration: none; color: #e0f2fe; background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(56,189,248,0.12), rgba(34,197,94,0.12)); backdrop-filter: blur(24px) saturate(210%); border: 1px solid rgba(255, 255, 255, 0.40); border-radius: 999px; padding: 13px; font-weight: 800; font-size: 0.88rem; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.52), 0 0 18px rgba(56, 189, 248, 0.2); transition: transform 0.22s var(--ease-spring); }
     .links a:active { transform: scale(0.96); }
 
-    /* LIQUID GLASS CAPSULE DOCK (App Store water-lens style) */
+    /* LIQUID GLASS CAPSULE DOCK */
     .bottom-nav {
       position: fixed;
-      bottom: calc(16px + var(--safe-bottom));
+      bottom: 16px;
       left: 12px;
       right: 12px;
       z-index: 35;
@@ -211,125 +210,138 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       align-items: center;
-      padding: 6px;
+      padding: 5px;
       overflow: visible;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 55%, rgba(14, 165, 233, 0.08));
-      backdrop-filter: blur(24px) saturate(210%);
-      -webkit-backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(14, 165, 233, 0.04));
+      backdrop-filter: blur(22px) saturate(200%);
+      -webkit-backdrop-filter: blur(22px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
       box-shadow:
-        0 20px 48px rgba(0, 0, 0, 0.55),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+        0 20px 48px rgba(0, 0, 0, 0.52),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.68),
         inset 0 -1.5px 0 rgba(56, 189, 248, 0.35);
       touch-action: none;
     }
-    .bottom-nav::before { border-radius: 999px; opacity: 0.25; }
+    .bottom-nav::before { border-radius: 999px; opacity: 0.32; }
 
     .nav-bubble {
       position: absolute;
-      top: -13px;
-      bottom: -13px;
+      top: -4px;
+      bottom: -4px;
       left: 0;
-      width: 152px;
+      width: 104px;
       border-radius: 999px;
       pointer-events: none;
       z-index: 2;
       opacity: 0;
       --bubble-x: 6px;
-      --bubble-scale-x: 1;
-      --bubble-scale-y: 1;
+      --bubble-scale-x: 0.96;
+      --bubble-scale-y: 0.96;
       --bubble-skew: 0deg;
-      --bubble-pan-x: 0%;
-      --bubble-pan-y: 0%;
       transform:
         translate3d(var(--bubble-x, 6px), 0, 0)
         scale(var(--bubble-scale-x), var(--bubble-scale-y))
         skewX(var(--bubble-skew));
       transform-origin: center center;
-      /* Clear water core + App Store iridescent rim */
       background:
-        radial-gradient(130% 62% at calc(50% + var(--bubble-pan-x)) 0%, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.02) 55%, transparent 78%),
-        radial-gradient(130% 62% at calc(50% - var(--bubble-pan-x)) 100%, rgba(186, 230, 253, 0.38), rgba(255, 255, 255, 0.01) 58%, transparent 80%),
-        radial-gradient(44% 115% at 2% 50%, rgba(56, 189, 248, 0.42), transparent 74%),
-        radial-gradient(44% 115% at 98% 50%, rgba(251, 146, 60, 0.34), transparent 74%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.01) 50%, rgba(255, 255, 255, 0.10) 100%);
-      backdrop-filter: blur(5px) saturate(175%) brightness(1.13) contrast(1.06);
-      -webkit-backdrop-filter: blur(5px) saturate(175%) brightness(1.13) contrast(1.06);
-      border: 1.25px solid rgba(255, 255, 255, 0.86);
+        radial-gradient(65% 140% at 12% 50%, rgba(56, 189, 248, 0.34), transparent 70%),
+        radial-gradient(65% 140% at 88% 50%, rgba(251, 146, 60, 0.24), transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02) 45%, rgba(56, 189, 248, 0.14) 100%);
+      backdrop-filter: blur(14px) saturate(240%) brightness(1.12);
+      -webkit-backdrop-filter: blur(14px) saturate(240%) brightness(1.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
       box-shadow:
-        0 20px 40px rgba(0, 0, 0, 0.45),
-        -14px 0 24px rgba(56, 189, 248, 0.44),
-        14px 0 24px rgba(251, 146, 60, 0.32),
-        inset 0 2.5px 7px rgba(255, 255, 255, 0.92),
-        inset 0 -2.5px 7px rgba(186, 230, 253, 0.62);
-      transition: opacity 0.2s ease, width 0.18s ease;
+        0 14px 32px rgba(0, 0, 0, 0.42),
+        -10px 0 18px rgba(56, 189, 248, 0.45),
+        10px 0 18px rgba(251, 146, 60, 0.28),
+        inset 0 2px 5px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 6px rgba(56, 189, 248, 0.45);
+      transition: opacity 0.22s ease, width 0.2s ease;
       will-change: transform, opacity;
     }
     .nav-bubble.is-visible { opacity: 1; }
-    .nav-bubble.is-dragging { transition: opacity 0.1s ease, width 0.12s ease; }
+    .nav-bubble.is-dragging { transition: opacity 0.12s ease, width 0.14s ease; }
 
+    /* BUBBLE REALISM LAYER PACK */
+    .nav-bubble {
+      --lens-ior: 1.333; --lens-thickness: 1.2; --lens-ca-cyan: rgba(56, 189, 248, 0.48);
+      --lens-ca-warm: rgba(251, 146, 60, 0.30); --lens-ca-violet: rgba(167, 139, 250, 0.22);
+      --lens-meniscus-top: rgba(255, 255, 255, 0.94); --lens-meniscus-bot: rgba(186, 230, 253, 0.62);
+      --lens-core-clarity: 0.025; --lens-fresnel-strength: 0.85; --lens-caustic-opacity: 0.36;
+      --lens-tilt-y: 0deg; --lens-stretch: 1; --lens-squash: 1; --lens-shadow-depth: 0.46; --lens-rim-width: 1.5px;
+    }
     .nav-bubble::before {
-      content: "";
-      position: absolute;
-      inset: -1.25px;
-      border-radius: inherit;
-      pointer-events: none;
-      padding: 1.5px;
-      background: conic-gradient(
-        from 180deg at 50% 50%,
-        rgba(255,255,255,0.95) 0deg,
-        rgba(125,211,252,0.85) 48deg,
-        rgba(56,189,248,0.92) 95deg,
-        rgba(167,139,250,0.65) 140deg,
-        rgba(255,255,255,0.88) 180deg,
-        rgba(251,146,60,0.85) 235deg,
-        rgba(253,186,116,0.72) 285deg,
-        rgba(56,189,248,0.84) 330deg,
-        rgba(255,255,255,0.95) 360deg
-      );
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+      padding: var(--lens-rim-width);
+      background: conic-gradient(from 180deg at 50% 50%, rgba(255,255,255,0.92) 0deg, rgba(125,211,252,0.88) 42deg, rgba(56,189,248,0.95) 90deg, rgba(167,139,250,0.62) 138deg, rgba(255,255,255,0.86) 180deg, rgba(251,146,60,0.78) 235deg, rgba(253,186,116,0.68) 285deg, rgba(56,189,248,0.84) 330deg, rgba(255,255,255,0.92) 360deg);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0.88;
+      -webkit-mask-composite: xor; mask-composite: exclude; opacity: var(--lens-fresnel-strength);
     }
-
     .nav-bubble::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      border-radius: inherit;
-      pointer-events: none;
-      background:
-        radial-gradient(125% 42% at 50% 2%, rgba(255,255,255,0.92), transparent 65%),
-        radial-gradient(115% 38% at 50% 99%, rgba(224,242,254,0.72), transparent 72%),
-        linear-gradient(112deg, transparent 28%, rgba(255,255,255,0.14) 50%, transparent 72%);
-      mix-blend-mode: screen;
+      content: ""; position: absolute; inset: 2px; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(115% 42% at 50% 4%, var(--lens-meniscus-top), transparent 62%), radial-gradient(95% 36% at 50% 98%, var(--lens-meniscus-bot), transparent 68%), radial-gradient(48% 120% at 6% 50%, var(--lens-ca-cyan), transparent 72%), radial-gradient(48% 120% at 94% 50%, var(--lens-ca-warm), transparent 72%), linear-gradient(105deg, transparent 22%, rgba(255,255,255,0.16) 49%, rgba(186,230,253,0.12) 52%, transparent 78%);
+      opacity: calc(0.65 + var(--lens-caustic-opacity) * 0.5); mix-blend-mode: screen;
     }
-
-    .nav-bubble.profile-crystal {
-      backdrop-filter: blur(8px) saturate(210%) brightness(1.16) contrast(1.1);
-      -webkit-backdrop-filter: blur(8px) saturate(210%) brightness(1.16) contrast(1.1);
-    }
-    .nav-bubble.profile-mineral {
-      backdrop-filter: blur(11px) saturate(230%) brightness(1.18) contrast(1.14);
-      -webkit-backdrop-filter: blur(11px) saturate(230%) brightness(1.18) contrast(1.14);
-    }
-
+    .nav-bubble.ca-shift-left { box-shadow: 0 14px 32px rgba(0,0,0,var(--lens-shadow-depth)), -14px 0 22px var(--lens-ca-cyan), 7px 0 14px var(--lens-ca-warm), -3px 0 6px var(--lens-ca-violet), inset 0 2px 5px rgba(255,255,255,0.94); }
+    .nav-bubble.ca-shift-right { box-shadow: 0 14px 32px rgba(0,0,0,var(--lens-shadow-depth)), -7px 0 14px var(--lens-ca-cyan), 14px 0 22px var(--lens-ca-warm), 3px 0 6px var(--lens-ca-violet), inset 0 2px 5px rgba(255,255,255,0.94); }
+    .nav-bubble.ca-neutral { box-shadow: 0 14px 32px rgba(0,0,0,var(--lens-shadow-depth)), -10px 0 18px var(--lens-ca-cyan), 10px 0 18px var(--lens-ca-warm), inset 0 2px 5px rgba(255,255,255,0.92); }
+    .nav-bubble.ca-high-velocity { --lens-ca-cyan: rgba(56,189,248,0.66); --lens-ca-warm: rgba(251,146,60,0.46); --lens-ca-violet: rgba(167,139,250,0.34); }
+    .nav-bubble.ca-low-velocity { --lens-ca-cyan: rgba(56,189,248,0.28); --lens-ca-warm: rgba(251,146,60,0.18); --lens-ca-violet: rgba(167,139,250,0.12); }
+    .nav-bubble.profile-thin { --lens-thickness: 0.75; --lens-rim-width: 1px; }
+    .nav-bubble.profile-medium { --lens-thickness: 1.2; --lens-rim-width: 1.5px; }
+    .nav-bubble.profile-thick { --lens-thickness: 1.65; --lens-rim-width: 2px; }
+    .nav-bubble.profile-water { --lens-ior: 1.333; --lens-core-clarity: 0.02; }
+    .nav-bubble.profile-crystal { --lens-ior: 1.52; --lens-core-clarity: 0.06; }
+    .nav-bubble.profile-mineral { --lens-ior: 1.62; --lens-core-clarity: 0.09; }
+    .nav-bubble.state-idle { --lens-stretch: 1; --lens-squash: 1; --lens-caustic-opacity: 0.24; }
+    .nav-bubble.state-press { --lens-stretch: 1.07; --lens-squash: 0.94; --lens-caustic-opacity: 0.44; }
+    .nav-bubble.state-drag { --lens-stretch: 1.18; --lens-squash: 0.89; --lens-caustic-opacity: 0.62; }
+    .nav-bubble.state-overshoot { --lens-stretch: 1.12; --lens-squash: 0.93; --lens-caustic-opacity: 0.52; }
+    .nav-bubble.state-settle { --lens-stretch: 0.98; --lens-squash: 1.02; --lens-caustic-opacity: 0.32; }
+    .nav-bubble.state-release { --lens-stretch: 1.03; --lens-squash: 0.98; --lens-caustic-opacity: 0.38; }
+    @keyframes bubbleCausticDriftA { 0%, 100% { background-position: 0% 50%, 100% 50%, 50% 0%; } 50% { background-position: 18% 42%, 82% 58%, 50% 100%; } }
+    @keyframes bubbleMeniscusPulse { 0%, 100% { --lens-meniscus-top: rgba(255,255,255,0.94); } 50% { --lens-meniscus-top: rgba(224,242,254,1); } }
+    @keyframes bubbleRimShimmer { 0%, 100% { filter: hue-rotate(0deg) brightness(1); } 50% { filter: hue-rotate(8deg) brightness(1.06); } }
+    @keyframes bubbleEdgeBreath { 0%, 100% { --lens-rim-width: 1.4px; } 50% { --lens-rim-width: 1.8px; } }
+    @keyframes bubbleShadowFloat { 0%, 100% { --lens-shadow-depth: 0.42; } 50% { --lens-shadow-depth: 0.54; } }
+    @keyframes bubbleTensionSnap { 0% { --lens-stretch: 1.24; --lens-squash: 0.86; } 60% { --lens-stretch: 0.95; --lens-squash: 1.05; } 100% { --lens-stretch: 1; --lens-squash: 1; } }
+    .nav-bubble.anim-caustic { animation: bubbleCausticDriftA 7.5s ease-in-out infinite; }
+    .nav-bubble.anim-meniscus { animation: bubbleMeniscusPulse 4.8s ease-in-out infinite; }
+    .nav-bubble.anim-rim { animation: bubbleRimShimmer 9.2s ease-in-out infinite; }
+    .nav-bubble.anim-breath { animation: bubbleEdgeBreath 5.4s ease-in-out infinite; }
+    .nav-bubble.anim-shadow { animation: bubbleShadowFloat 6.2s ease-in-out infinite; }
+    .nav-bubble.anim-snap { animation: bubbleTensionSnap 0.42s var(--ease-spring) both; }
+    .nav-bubble.zone-0 { --lens-ca-cyan: rgba(56,189,248,0.44); }
+    .nav-bubble.zone-1 { --lens-ca-cyan: rgba(34,211,238,0.48); }
+    .nav-bubble.zone-2 { --lens-ca-cyan: rgba(56,189,248,0.52); }
+    .nav-bubble.zone-3 { --lens-ca-cyan: rgba(96,165,250,0.48); }
+    .nav-bubble.zone-4 { --lens-ca-cyan: rgba(125,211,252,0.46); }
+    .nav-bubble.refract-00 { box-shadow: 0 12px 26px rgba(0,0,0,0.34), inset 0 1px 3px rgba(255,255,255,0.75); }
+    .nav-bubble.refract-10 { box-shadow: 0 12px 27px rgba(0,0,0,0.36), -3px 0 8px rgba(56,189,248,0.22), 3px 0 8px rgba(251,146,60,0.15); }
+    .nav-bubble.refract-20 { box-shadow: 0 13px 28px rgba(0,0,0,0.38), -5px 0 10px rgba(56,189,248,0.28), 5px 0 10px rgba(251,146,60,0.19); }
+    .nav-bubble.refract-30 { box-shadow: 0 13px 29px rgba(0,0,0,0.40), -7px 0 13px rgba(56,189,248,0.34), 7px 0 13px rgba(251,146,60,0.23); }
+    .nav-bubble.refract-40 { box-shadow: 0 14px 31px rgba(0,0,0,0.42), -9px 0 16px rgba(56,189,248,0.40), 9px 0 16px rgba(251,146,60,0.27); }
+    .nav-bubble.refract-50 { box-shadow: 0 15px 32px rgba(0,0,0,0.44), -11px 0 18px rgba(56,189,248,0.46), 11px 0 18px rgba(251,146,60,0.31); }
+    .nav-bubble.refract-60 { box-shadow: 0 16px 34px rgba(0,0,0,0.46), -13px 0 21px rgba(56,189,248,0.52), 13px 0 21px rgba(251,146,60,0.35); }
+    .nav-bubble.refract-70 { box-shadow: 0 17px 36px rgba(0,0,0,0.48), -15px 0 23px rgba(56,189,248,0.58), 15px 0 23px rgba(251,146,60,0.39); }
+    .nav-bubble.refract-80 { box-shadow: 0 18px 38px rgba(0,0,0,0.50), -17px 0 26px rgba(56,189,248,0.64), 17px 0 26px rgba(251,146,60,0.43); }
+    .nav-bubble.refract-90 { box-shadow: 0 19px 40px rgba(0,0,0,0.52), -19px 0 29px rgba(56,189,248,0.70), 19px 0 29px rgba(251,146,60,0.47); }
+    .nav-bubble.refract-100 { box-shadow: 0 20px 42px rgba(0,0,0,0.54), -21px 0 32px rgba(56,189,248,0.76), 21px 0 32px rgba(251,146,60,0.51); }
+    .nav-bubble.meniscus-00 { border-top-color: rgba(255,255,255,0.50); }
+    .nav-bubble.meniscus-20 { border-top-color: rgba(255,255,255,0.60); }
+    .nav-bubble.meniscus-40 { border-top-color: rgba(255,255,255,0.70); }
+    .nav-bubble.meniscus-60 { border-top-color: rgba(255,255,255,0.80); }
+    .nav-bubble.meniscus-80 { border-top-color: rgba(255,255,255,0.90); }
+    .nav-bubble.meniscus-100 { border-top-color: rgba(255,255,255,1.00); }
     @supports not (backdrop-filter: blur(1px)) { .nav-bubble { background: rgba(14, 165, 233, 0.24); } }
     @media (prefers-reduced-motion: reduce) { .nav-bubble, .nav-bubble::before, .nav-bubble::after { animation: none !important; transition-duration: 0.08s !important; } }
 
-    .nav-item { position: relative; z-index: 3; background: none; border: none; color: var(--muted); font-size: 0.7rem; font-weight: 800; display: grid; justify-items: center; gap: 3px; padding: 7px 4px; border-radius: 999px; cursor: pointer; transition: color 0.2s ease, text-shadow 0.2s ease, transform 0.22s var(--ease-spring); }
+    .nav-item { position: relative; z-index: 3; background: none; border: none; color: var(--muted); font-size: 0.7rem; font-weight: 800; display: grid; justify-items: center; gap: 3px; padding: 7px 4px; border-radius: 999px; cursor: pointer; transition: color 0.2s ease, text-shadow 0.2s ease; }
     .nav-icon { width: 24px; height: 24px; display: grid; place-items: center; }
     .nav-icon svg { width: 22px; height: 22px; fill: currentColor; fill-opacity: 0.14; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: fill-opacity 0.22s ease, stroke-width 0.22s ease, transform 0.26s var(--ease-spring), filter 0.22s ease; }
-    .nav-item.active, .nav-item.in-bubble { color: #ffffff; text-shadow: 0 0 12px rgba(255, 255, 255, 0.55); }
+    .nav-item.active, .nav-item.in-bubble { color: #38bdf8; text-shadow: 0 0 14px rgba(56, 189, 248, 0.78); }
     .nav-item.active .nav-icon svg { fill-opacity: 0.96; stroke-width: 1.65; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.75)); }
-    .nav-item.in-bubble .nav-icon svg { fill-opacity: 1; stroke: #ffffff; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85)); }
-
-    .lens-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .lens-chip { border-radius: 999px; padding: 9px 10px; font-size: 0.78rem; font-weight: 800; color: var(--muted); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.28); cursor: pointer; transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, color 0.2s ease; }
-    .lens-chip.active { color: #fff; border-color: rgba(125,211,252,0.88); box-shadow: 0 0 16px rgba(56,189,248,0.28); }
-    .lens-chip:active { transform: scale(0.95); }
+    .nav-item.in-bubble .nav-icon svg { fill-opacity: 1; stroke: #7dd3fc; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.9)); }
 
     .hidden { display: none !important; }
     .muted { color: var(--muted); font-size: 0.82rem; }
@@ -479,13 +491,6 @@
 
       <section id="viewMore" class="view-section hidden">
         <div class="glass card" style="gap:10px;">
-          <div style="font-weight:850;">Profil lentila bula (Liquid Glass)</div>
-          <div class="lens-row" id="lensProfileRow">
-            <button class="lens-chip active" data-lens="profile-water" type="button">Water</button>
-            <button class="lens-chip" data-lens="profile-crystal" type="button">Crystal</button>
-            <button class="lens-chip" data-lens="profile-mineral" type="button">Mineral</button>
-          </div>
-          <div id="lensTelemetry" class="muted">IOR 1.333 • Zone 0 • Viteza 0.0 px/f</div>
           <button class="primary" id="enableNotifBtn" type="button">Activeaza notificari zilnice (18:00)</button>
           <div id="notifStatus" class="muted" style="text-align:center;">Notificari: neverificate</div>
           <button class="secondary" id="exportJsonMoreBtn" data-export-json type="button">Exporta matches.json (pt GitHub)</button>
@@ -505,7 +510,7 @@
     </main>
 
     <nav class="glass bottom-nav" id="bottomNav">
-      <div class="nav-bubble profile-water" id="navBubble" aria-hidden="true"></div>
+      <div class="nav-bubble ca-neutral profile-water profile-medium state-idle anim-caustic zone-0 refract-20 meniscus-60" id="navBubble" aria-hidden="true"></div>
       <button class="nav-item active" data-view="viewHome" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg></span><span>Acasa</span></button>
       <button class="nav-item" data-view="viewMatches" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5 15.8 10.3l-1.5 4.4H9.7l-1.5-4.4L12 7.5Z"/><path d="M12 3v4.5M20.5 10l-4.7.3M17.5 19.8l-3.2-5.1M6.5 19.8l3.2-5.1M3.5 10l4.7.3"/></svg></span><span>Meciuri</span></button>
       <button class="nav-item" data-view="viewReturn" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span>Retur</span></button>
@@ -514,299 +519,8 @@
     </nav>
   </div>
 
-  <!-- NOUL SCRIPT DE BULA (APP STORE WATER LENS) -->
-  <script id="bubbleEngineScript">
-    (() => {
-      const LENS_PREF_KEY = "champion_amfb_lens_profile_v1";
-      const PROFILES = {
-        "profile-water":   { label: "Water",   ior: 1.333, posLerp: 0.26, dragLerp: 0.42, widthRatio: 1.56, maxWidth: 196, minWidth: 118 },
-        "profile-crystal": { label: "Crystal", ior: 1.520, posLerp: 0.30, dragLerp: 0.46, widthRatio: 1.50, maxWidth: 188, minWidth: 114 },
-        "profile-mineral": { label: "Mineral", ior: 1.620, posLerp: 0.22, dragLerp: 0.38, widthRatio: 1.62, maxWidth: 204, minWidth: 122 }
-      };
-
-      function createBubbleEngine(options = {}) {
-        const navEl = options.navEl || document.getElementById("bottomNav");
-        const bubbleEl = options.bubbleEl || document.getElementById("navBubble");
-        const telemetryEl = options.telemetryEl || document.getElementById("lensTelemetry");
-        const onSelectIndex = typeof options.onSelectIndex === "function" ? options.onSelectIndex : () => {};
-        if (!navEl || !bubbleEl) return null;
-
-        const items = [...navEl.querySelectorAll(".nav-item")];
-        const savedProfile = localStorage.getItem(LENS_PREF_KEY);
-        const state = {
-          profile: PROFILES[savedProfile] ? savedProfile : "profile-water",
-          width: 152,
-          dragging: false,
-          rafId: 0,
-          targetX: 0,
-          currentX: 0,
-          targetSX: 1,
-          currentSX: 1,
-          targetSY: 1,
-          currentSY: 1,
-          targetSkew: 0,
-          currentSkew: 0,
-          panX: 0,
-          lastX: 0,
-          lastTime: 0,
-          velX: 0,
-          zone: 0,
-          hideTimer: 0
-        };
-
-        const cfg = () => PROFILES[state.profile] || PROFILES["profile-water"];
-
-        function measure() {
-          const rect = navEl.getBoundingClientRect();
-          const cellW = items[0]?.getBoundingClientRect().width || (rect.width / Math.max(1, items.length));
-          const p = cfg();
-          const width = Math.max(p.minWidth, Math.min(p.maxWidth, cellW * p.widthRatio));
-          const maxX = Math.max(0, rect.width - width);
-          return { rect, width, maxX };
-        }
-
-        function itemCenterX(idx) {
-          const clamped = Math.max(0, Math.min(items.length - 1, idx));
-          const navRect = navEl.getBoundingClientRect();
-          const btnRect = items[clamped].getBoundingClientRect();
-          return (btnRect.left - navRect.left) + btnRect.width / 2;
-        }
-
-        function applyStyles() {
-          bubbleEl.style.setProperty("--bubble-x", `${state.currentX.toFixed(2)}px`);
-          bubbleEl.style.setProperty("--bubble-scale-x", state.currentSX.toFixed(3));
-          bubbleEl.style.setProperty("--bubble-scale-y", state.currentSY.toFixed(3));
-          bubbleEl.style.setProperty("--bubble-skew", `${state.currentSkew.toFixed(2)}deg`);
-          bubbleEl.style.setProperty("--bubble-pan-x", `${state.panX.toFixed(1)}%`);
-        }
-
-        function updateRefraction() {
-          const navRect = navEl.getBoundingClientRect();
-          const center = state.currentX + state.width / 2;
-          const radius = state.width * 0.5;
-          const normVel = Math.max(-1, Math.min(1, state.velX / 18));
-
-          items.forEach((btn) => {
-            const r = btn.getBoundingClientRect();
-            const btnCenter = r.left - navRect.left + r.width / 2;
-            const dist = center - btnCenter;
-            const inside = Math.abs(dist) <= radius;
-            const proximity = inside ? (1 - Math.abs(dist) / radius) : 0;
-
-            btn.classList.toggle("in-bubble", inside);
-            const icon = btn.querySelector(".nav-icon svg");
-            const label = btn.querySelector("span:last-child");
-
-            if (inside) {
-              const lensShift = Math.max(-7, Math.min(7, dist * 0.16 + normVel * 2.5));
-              const zoom = 1 + proximity * (state.dragging ? 0.24 : 0.15);
-              if (icon) {
-                icon.style.transform = `translate3d(${lensShift.toFixed(1)}px, -2px, 0) scale(${zoom.toFixed(3)})`;
-              }
-              if (label) {
-                label.style.transform = `translate3d(${(lensShift * 0.5).toFixed(1)}px, 0, 0) scale(${(1 + proximity * 0.08).toFixed(3)})`;
-              }
-            } else {
-              if (icon) icon.style.transform = "";
-              if (label) label.style.transform = "";
-            }
-          });
-        }
-
-        function clearRefraction() {
-          items.forEach((btn) => {
-            btn.classList.remove("in-bubble");
-            const icon = btn.querySelector(".nav-icon svg");
-            const label = btn.querySelector("span:last-child");
-            if (icon) icon.style.transform = "";
-            if (label) label.style.transform = "";
-          });
-        }
-
-        function updateTelemetry() {
-          if (!telemetryEl) return;
-          const p = cfg();
-          const speed = Math.abs(state.velX);
-          telemetryEl.textContent = `${p.label} (IOR ${p.ior.toFixed(3)}) • Zone ${state.zone} • Viteza ${speed.toFixed(1)} px/f`;
-        }
-
-        function tick() {
-          const p = cfg();
-          const kPos = state.dragging ? p.dragLerp : p.posLerp;
-          const kShape = state.dragging ? 0.28 : 0.20;
-
-          state.currentX += (state.targetX - state.currentX) * kPos;
-          state.currentSX += (state.targetSX - state.currentSX) * kShape;
-          state.currentSY += (state.targetSY - state.currentSY) * kShape;
-          state.currentSkew += (state.targetSkew - state.currentSkew) * kShape;
-          state.panX += (Math.max(-18, Math.min(18, state.velX * 1.1)) - state.panX) * 0.22;
-
-          const navW = Math.max(1, navEl.getBoundingClientRect().width);
-          state.zone = Math.max(0, Math.min(4, Math.floor(((state.currentX + state.width / 2) / navW) * 5)));
-
-          applyStyles();
-          updateRefraction();
-          updateTelemetry();
-
-          const moving =
-            state.dragging ||
-            Math.abs(state.targetX - state.currentX) > 0.15 ||
-            Math.abs(state.targetSX - state.currentSX) > 0.005 ||
-            Math.abs(state.targetSY - state.currentSY) > 0.005 ||
-            Math.abs(state.targetSkew - state.currentSkew) > 0.05;
-
-          state.rafId = moving ? requestAnimationFrame(tick) : 0;
-        }
-
-        function run() {
-          if (!state.rafId) state.rafId = requestAnimationFrame(tick);
-        }
-
-        function setProfile(profile) {
-          if (!PROFILES[profile]) return;
-          state.profile = profile;
-          localStorage.setItem(LENS_PREF_KEY, profile);
-          bubbleEl.classList.remove("profile-water", "profile-crystal", "profile-mineral");
-          bubbleEl.classList.add(profile);
-          document.querySelectorAll("#lensProfileRow .lens-chip").forEach((chip) => {
-            chip.classList.toggle("active", chip.dataset.lens === profile);
-          });
-          const m = measure();
-          state.width = m.width;
-          bubbleEl.style.width = `${state.width}px`;
-          updateTelemetry();
-        }
-
-        function settleTo(idx, stayVisible = false) {
-          clearTimeout(state.hideTimer);
-          const m = measure();
-          state.width = m.width;
-          bubbleEl.style.width = `${state.width}px`;
-          const safeIdx = Math.max(0, Math.min(items.length - 1, idx));
-          state.targetX = Math.max(0, Math.min(m.maxX, itemCenterX(safeIdx) - state.width / 2));
-          state.velX = 0;
-          state.targetSX = 1.03;
-          state.targetSY = 1.01;
-          state.targetSkew = 0;
-          bubbleEl.classList.remove("is-dragging");
-          bubbleEl.classList.add("is-visible");
-          run();
-
-          if (!stayVisible) {
-            state.hideTimer = setTimeout(() => {
-              state.targetSX = 0.97;
-              state.targetSY = 0.96;
-              bubbleEl.classList.remove("is-visible");
-              run();
-              clearRefraction();
-            }, 420);
-          }
-        }
-
-        function onPointerDown(e) {
-          if (e.pointerType === "mouse" && e.button !== 0) return;
-          clearTimeout(state.hideTimer);
-          state.dragging = true;
-          const m = measure();
-          state.width = m.width;
-          bubbleEl.style.width = `${state.width}px`;
-          state.lastX = e.clientX;
-          state.lastTime = performance.now();
-          state.velX = 0;
-          state.targetX = Math.max(0, Math.min(m.maxX, (e.clientX - m.rect.left) - state.width / 2));
-          state.currentX = state.targetX;
-          state.targetSX = 1.08;
-          state.targetSY = 1.02;
-          bubbleEl.classList.add("is-visible", "is-dragging");
-          run();
-        }
-
-        function onPointerMove(e) {
-          if (!state.dragging) return;
-          const now = performance.now();
-          const dt = Math.max(8, now - state.lastTime);
-          const dx = e.clientX - state.lastX;
-          state.velX = (dx / dt) * 16;
-          state.lastX = e.clientX;
-          state.lastTime = now;
-
-          const m = measure();
-          state.width = m.width;
-          bubbleEl.style.width = `${state.width}px`;
-          state.targetX = Math.max(0, Math.min(m.maxX, (e.clientX - m.rect.left) - state.width / 2));
-
-          const speed = Math.min(1.4, Math.abs(state.velX) / 14);
-          state.targetSX = 1.06 + speed * 0.14;
-          state.targetSY = Math.max(0.96, 1.01 - speed * 0.04);
-          state.targetSkew = Math.max(-3.5, Math.min(3.5, -state.velX * 0.14));
-          run();
-        }
-
-        function onPointerUp() {
-          if (!state.dragging) return;
-          state.dragging = false;
-          const rect = navEl.getBoundingClientRect();
-          const center = state.currentX + state.width / 2;
-          let bestIdx = 0;
-          let bestDist = Infinity;
-          items.forEach((btn, i) => {
-            const r = btn.getBoundingClientRect();
-            const d = Math.abs((r.left - rect.left + r.width / 2) - center);
-            if (d < bestDist) { bestDist = d; bestIdx = i; }
-          });
-          onSelectIndex(bestIdx, items[bestIdx]);
-          requestAnimationFrame(() => settleTo(bestIdx, false));
-        }
-
-        function onResize() {
-          const m = measure();
-          state.width = m.width;
-          bubbleEl.style.width = `${state.width}px`;
-          state.currentX = Math.max(0, Math.min(m.maxX, state.currentX));
-          state.targetX = state.currentX;
-          applyStyles();
-        }
-
-        navEl.addEventListener("pointerdown", onPointerDown);
-        window.addEventListener("pointermove", onPointerMove, { passive: true });
-        window.addEventListener("pointerup", onPointerUp);
-        window.addEventListener("pointercancel", onPointerUp);
-        window.addEventListener("resize", onResize, { passive: true });
-        window.addEventListener("orientationchange", onResize, { passive: true });
-
-        setProfile(state.profile);
-        onResize();
-
-        return {
-          setProfile,
-          settleTo,
-          getState: () => ({
-            profile: state.profile,
-            x: state.currentX,
-            width: state.width,
-            zone: state.zone,
-            velX: state.velX,
-            dragging: state.dragging
-          })
-        };
-      }
-
-      window.ATC_BUBBLE_ENGINE = { createBubbleEngine, PROFILES };
-    })();
-  </script>
-
-  <!-- APLICATIA ATC CHAMPION + INTEGRARE BULA -->
-  <script id="appScript">
-    const LOCAL_KEY = "champion_amfb_local_v4";
-    const REMOTE_KEY = "champion_amfb_remote_v4";
-    const USERS_KEY = "champion_amfb_users_v3";
-    const SESSION_KEY = "champion_amfb_session_v3";
-    const SCORES_KEY = "champion_amfb_scores_v2";
-    const DAILY_NOTIF_KEY = "champion_amfb_daily_18_v1";
-    const JSON_URL = "./matches.json";
-    const ADMIN_PASS = "zapakitat1";
-    const RETUR_START = new Date(2027, 2, 6, 9, 0, 0);
-
+  <script>
+    const LOCAL_KEY = "champion_amfb_local_v4", REMOTE_KEY = "champion_amfb_remote_v4", USERS_KEY = "champion_amfb_users_v3", SESSION_KEY = "champion_amfb_session_v3", SCORES_KEY = "champion_amfb_scores_v2", DAILY_NOTIF_KEY = "champion_amfb_daily_18_v1", JSON_URL = "./matches.json", ADMIN_PASS = "zapakitat1", RETUR_START = new Date(2027, 2, 6, 9, 0, 0);
     let authMode = "login", currentFilter = "ALL", statsFilter = "ALL", swRegistration = null;
     let moveRaf = 0, lastMove = null;
     document.addEventListener("pointermove", (e) => {
@@ -849,112 +563,18 @@
       if (BLOCKED_LOCAL_PARTS.has(localPart)) return "Foloseste o adresa de email reala.";
       return "";
     }
-    async function hashPass(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-    function showAuthMsg(text, isErr = true) {
-      const el = document.getElementById("authMsg");
-      el.textContent = text;
-      el.className = isErr ? "err" : "ok";
-      el.classList.remove("hidden");
-      if (isErr) {
-        const card = document.getElementById("authCard");
-        card.classList.remove("shake");
-        void card.offsetWidth;
-        card.classList.add("shake");
-      }
-    }
-    function setAuthMode(mode) {
-      authMode = mode;
-      const modes = ["login", "signup", "admin"];
-      document.getElementById("modeThumb").style.transform = `translateX(${Math.max(0, modes.indexOf(mode)) * 100}%)`;
-      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
-      const isAdminMode = mode === "admin";
-      document.getElementById("userFields").classList.toggle("hidden", isAdminMode);
-      document.getElementById("nameField").classList.toggle("hidden", mode !== "signup");
-      document.getElementById("adminPassField").classList.toggle("hidden", !isAdminMode);
-      document.getElementById("authEmail").required = !isAdminMode;
-      document.getElementById("authPassword").required = !isAdminMode;
-      document.getElementById("authAdminPass").required = isAdminMode;
-      document.getElementById("authMsg").classList.add("hidden");
-      document.getElementById("authSubmit").textContent = isAdminMode ? "Intra Admin" : mode === "signup" ? "Creeaza cont" : "Log In";
-    }
-    function applySession() {
-      const s = getSession();
-      document.getElementById("authScreen").classList.toggle("hidden", Boolean(s));
-      document.getElementById("appShell").classList.toggle("hidden", !s);
-      if (!s) return;
-      const isAdmin = s.role === "admin";
-      const chip = document.getElementById("roleChip");
-      chip.textContent = isAdmin ? "ADMIN" : "BASIC";
-      chip.classList.toggle("basic", !isAdmin);
-      document.getElementById("adminAddQuickBtn").classList.toggle("hidden", !isAdmin);
-      document.getElementById("adminScoreQuickBtn").classList.toggle("hidden", !isAdmin);
-      if (!isAdmin && (!document.getElementById("viewAdminAdd").classList.contains("hidden") || !document.getElementById("viewAdminScore").classList.contains("hidden"))) {
-        switchView("viewHome");
-      }
-      document.getElementById("welcomeTitle").textContent = `${s.name || s.email}`;
-    }
-    function switchView(viewId) {
-      const s = getSession();
-      if ((viewId === "viewAdminAdd" || viewId === "viewAdminScore") && (!s || s.role !== "admin")) return;
-      document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === viewId));
-      ["viewHome", "viewMatches", "viewReturn", "viewStats", "viewAdminAdd", "viewAdminScore", "viewMore"].forEach((id) => {
-        const sec = document.getElementById(id);
-        const show = id === viewId;
-        sec.classList.toggle("hidden", !show);
-        if (show) { sec.style.animation = "none"; void sec.offsetWidth; sec.style.animation = "viewIn 0.36s var(--ease-ios) both"; }
-      });
-    }
+    async function hashPass(text) { const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)); return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join(""); }
+    function showAuthMsg(text, isErr = true) { const el = document.getElementById("authMsg"); el.textContent = text; el.className = isErr ? "err" : "ok"; el.classList.remove("hidden"); if (isErr) { const card = document.getElementById("authCard"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); } }
+    function setAuthMode(mode) { authMode = mode; const modes = ["login", "signup", "admin"]; document.getElementById("modeThumb").style.transform = `translateX(${Math.max(0, modes.indexOf(mode)) * 100}%)`; document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode)); const isAdminMode = mode === "admin"; document.getElementById("userFields").classList.toggle("hidden", isAdminMode); document.getElementById("nameField").classList.toggle("hidden", mode !== "signup"); document.getElementById("adminPassField").classList.toggle("hidden", !isAdminMode); document.getElementById("authEmail").required = !isAdminMode; document.getElementById("authPassword").required = !isAdminMode; document.getElementById("authAdminPass").required = isAdminMode; document.getElementById("authMsg").classList.add("hidden"); document.getElementById("authSubmit").textContent = isAdminMode ? "Intra Admin" : mode === "signup" ? "Creeaza cont" : "Log In"; }
+    function applySession() { const s = getSession(); document.getElementById("authScreen").classList.toggle("hidden", Boolean(s)); document.getElementById("appShell").classList.toggle("hidden", !s); if (!s) return; const isAdmin = s.role === "admin"; const chip = document.getElementById("roleChip"); chip.textContent = isAdmin ? "ADMIN" : "BASIC"; chip.classList.toggle("basic", !isAdmin); document.getElementById("adminAddQuickBtn").classList.toggle("hidden", !isAdmin); document.getElementById("adminScoreQuickBtn").classList.toggle("hidden", !isAdmin); if (!isAdmin && (!document.getElementById("viewAdminAdd").classList.contains("hidden") || !document.getElementById("viewAdminScore").classList.contains("hidden"))) switchView("viewHome"); document.getElementById("welcomeTitle").textContent = `${s.name || s.email}`; }
+    function switchView(viewId) { const s = getSession(); if ((viewId === "viewAdminAdd" || viewId === "viewAdminScore") && (!s || s.role !== "admin")) return; document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === viewId)); ["viewHome", "viewMatches", "viewReturn", "viewStats", "viewAdminAdd", "viewAdminScore", "viewMore"].forEach((id) => { const sec = document.getElementById(id); const show = id === viewId; sec.classList.toggle("hidden", !show); if (show) { sec.style.animation = "none"; void sec.offsetWidth; sec.style.animation = "viewIn 0.36s var(--ease-ios) both"; } }); }
 
-    function toRoDate(v) {
-      if (!v) return "";
-      const s = String(v).trim();
-      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (iso) return `${iso[3]}.${iso[2]}.${iso[1]}`;
-      const ro = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);
-      if (ro) return `${ro[1].padStart(2,"0")}.${ro[2].padStart(2,"0")}.${ro[3].length===2?"20"+ro[3]:ro[3]}`;
-      return "";
-    }
-    function toIsoSortKey(v) {
-      const ro = toRoDate(v);
-      if (!ro) return "9999-99-99";
-      const [d, m, y] = ro.split(".");
-      return `${y}-${m}-${d}`;
-    }
-    function parseRawTitle(r) {
-      if (r.opponent) return r.opponent;
-      if (Array.isArray(r.cols) && r.cols.length >= 3) return `${r.cols[1]} vs ${r.cols[2]}`;
-      if (r.raw) return String(r.raw).replace(/\s*\|\s*/g, " • ");
-      return "Meci AMFB";
-    }
-    function extractDateAndTime(r) {
-      const rawText = `${r.raw || ""} ${r.opponent || ""}`;
-      const cand = r.match_date || r.date_raw || r.date_iso || r.date || (rawText.match(/\b(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b/)?.[0] || "");
-      let dateRo = toRoDate(cand);
-      let usedFallback = false;
-      if (!dateRo && !r.pending_return) {
-        const map = FALLBACK_DATES[r.cat || "2015 S1"] || {};
-        const low = rawText.toLowerCase();
-        for (const [team, dt] of Object.entries(map)) {
-          if (low.includes(team)) { dateRo = dt; usedFallback = true; break; }
-        }
-      }
-      let timeStr = r.time || "";
-      if (!timeStr) {
-        const tm = rawText.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-        if (tm) timeStr = `${tm[1].padStart(2, "0")}:${tm[2]}`;
-      }
-      return { dateRo, sortKey: toIsoSortKey(dateRo), time: timeStr, usedFallback };
-    }
+    function toRoDate(v) { if (!v) return ""; const s = String(v).trim(); const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/); if (iso) return `${iso[3]}.${iso[2]}.${iso[1]}`; const ro = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/); if (ro) return `${ro[1].padStart(2,"0")}.${ro[2].padStart(2,"0")}.${ro[3].length===2?"20"+ro[3]:ro[3]}`; return ""; }
+    function toIsoSortKey(v) { const ro = toRoDate(v); if (!ro) return "9999-99-99"; const [d, m, y] = ro.split("."); return `${y}-${m}-${d}`; }
+    function parseRawTitle(r) { if (r.opponent) return r.opponent; if (Array.isArray(r.cols) && r.cols.length >= 3) return `${r.cols[1]} vs ${r.cols[2]}`; if (r.raw) return String(r.raw).replace(/\s*\|\s*/g, " • "); return "Meci AMFB"; }
+    function extractDateAndTime(r) { const rawText = `${r.raw || ""} ${r.opponent || ""}`; const cand = r.match_date || r.date_raw || r.date_iso || r.date || (rawText.match(/\b(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b/)?.[0] || ""); let dateRo = toRoDate(cand); let usedFallback = false; if (!dateRo && !r.pending_return) { const map = FALLBACK_DATES[r.cat || "2015 S1"] || {}; const low = rawText.toLowerCase(); for (const [team, dt] of Object.entries(map)) { if (low.includes(team)) { dateRo = dt; usedFallback = true; break; } } } let timeStr = r.time || ""; if (!timeStr) { const tm = rawText.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/); if (tm) timeStr = `${tm[1].padStart(2, "0")}:${tm[2]}`; } return { dateRo, sortKey: toIsoSortKey(dateRo), time: timeStr, usedFallback }; }
     function buildMatchId(m) { return `${m.cat}|${m.half || "Tur"}|${m.sortKey}|${m.opponent}|${m.time || ""}`; }
-    function isAtcChampionMatch(r) {
-      const colsText = Array.isArray(r.cols) ? r.cols.join(" ") : "";
-      const text = `${r.raw || ""} ${r.opponent || ""} ${colsText}`.toLowerCase();
-      if (/\bnew\s+champion\b/.test(text) && !/\batc\s*champion\b/.test(text)) return false;
-      return /\batc\s*champion\b/.test(text);
-    }
+    function isAtcChampionMatch(r) { const colsText = Array.isArray(r.cols) ? r.cols.join(" ") : ""; const text = `${r.raw || ""} ${r.opponent || ""} ${colsText}`.toLowerCase(); if (/\bnew\s+champion\b/.test(text) && !/\batc\s*champion\b/.test(text)) return false; return /\batc\s*champion\b/.test(text); }
 
     function getAllMatches() {
       const scores = getScores(), byId = new Map(), remoteObj = getRemote();
@@ -998,11 +618,7 @@
         return `<tr><td><strong>${cat}</strong></td><td>${gd}</td><td>${gp}</td><td>${v}</td><td>${e}</td><td>${i}</td></tr>`;
       }).join(""));
     }
-    function syncScoreFormState() {
-      const isNone = document.getElementById("scoreMatchSelect").value === "__NONE__";
-      document.getElementById("scoreInputsWrap").classList.toggle("hidden", isNone);
-      document.getElementById("scoreSubmitBtn").textContent = isNone ? "Anuleaza scorul selectat" : "Salveaza scorul si marcatorul";
-    }
+    function syncScoreFormState() { const isNone = document.getElementById("scoreMatchSelect").value === "__NONE__"; document.getElementById("scoreInputsWrap").classList.toggle("hidden", isNone); document.getElementById("scoreSubmitBtn").textContent = isNone ? "Anuleaza scorul selectat" : "Salveaza scorul si marcatorul"; }
     function populateScoreSelect() {
       const sel = document.getElementById("scoreMatchSelect"), prevVal = sel.value, matches = getAllMatches().filter((m) => !m.pending_return);
       const html = `<option value="__NONE__">Niciun meci (anuleaza scorul)</option>` + matches.map((m) => `<option value="${m.id}">${m.cat} • ${m.half} • ${m.opponent}${m.scoreData ? ` [${m.scoreData.gf}-${m.scoreData.ga}]` : ""}</option>`).join("");
@@ -1071,17 +687,153 @@
       finally { btn.disabled = false; btn.textContent = "Actualizeaza"; }
     }
 
+    /* BUBBLE PHYSICS + REALISM + SMOOTH LERP + EXACT HITBOX */
     const navEl = document.getElementById("bottomNav");
+    const bubbleEl = document.getElementById("navBubble");
     const navItems = [...navEl.querySelectorAll(".nav-item")];
-    const bubbleController = window.ATC_BUBBLE_ENGINE.createBubbleEngine({
-      navEl,
-      bubbleEl: document.getElementById("navBubble"),
-      telemetryEl: document.getElementById("lensTelemetry"),
-      onSelectIndex: (_idx, btn) => btn?.click()
-    });
-    window.ATC_BUBBLE = bubbleController;
+    let bubbleWidth = 104;
+    let bubbleDragging = false, bubbleRaf = 0;
+    let pendingBubbleX = 6, currentBubbleX = 6;
+    let targetSX = 1, currentSX = 1, targetSY = 1, currentSY = 1, targetSkew = 0, currentSkew = 0;
+    let lastPointerX = 0, lastPointerTime = 0, velX = 0, lastDx = 0;
+    let settleTimer = 0, hideBubbleTimer = 0;
+    const REFRACT_STEPS = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
-    document.querySelectorAll("#lensProfileRow .lens-chip").forEach((btn) => btn.addEventListener("click", () => bubbleController?.setProfile(btn.dataset.lens)));
+    function computeBubbleMetrics() {
+      const navRect = navEl.getBoundingClientRect();
+      const firstBtn = navItems[0]?.getBoundingClientRect();
+      const cellW = firstBtn ? firstBtn.width : (navRect.width / Math.max(1, navItems.length));
+      const w = Math.max(76, Math.min(126, cellW * 1.04));
+      const minX = 2;
+      const maxX = Math.max(minX, navRect.width - w - 2);
+      return { navWidth: navRect.width, width: w, minX, maxX };
+    }
+
+    function setBubbleState(x, sx, sy, skewDeg = 0) {
+      bubbleEl.style.setProperty("--bubble-x", `${x.toFixed(2)}px`);
+      bubbleEl.style.setProperty("--bubble-scale-x", sx.toFixed(3));
+      bubbleEl.style.setProperty("--bubble-scale-y", sy.toFixed(3));
+      bubbleEl.style.setProperty("--bubble-skew", `${skewDeg.toFixed(2)}deg`);
+    }
+
+    function applyBubblePhysicsClasses(speedPx, dx) {
+      bubbleEl.classList.remove("ca-high-velocity", "ca-low-velocity", "ca-shift-left", "ca-shift-right", "zone-0", "zone-1", "zone-2", "zone-3", "zone-4", ...REFRACT_STEPS.map((n) => `refract-${String(n).padStart(2, "0")}`));
+      const norm = Math.min(1, speedPx / 24);
+      const step = REFRACT_STEPS[Math.min(REFRACT_STEPS.length - 1, Math.round(norm * (REFRACT_STEPS.length - 1)))];
+      bubbleEl.classList.add(`refract-${String(step).padStart(2, "0")}`);
+      bubbleEl.classList.add(speedPx > 10 ? "ca-high-velocity" : "ca-low-velocity");
+      if (dx < -4) bubbleEl.classList.add("ca-shift-left"); else if (dx > 4) bubbleEl.classList.add("ca-shift-right");
+      const navW = Math.max(1, navEl.getBoundingClientRect().width);
+      const zone = Math.max(0, Math.min(4, Math.floor(((currentBubbleX + bubbleWidth / 2) / navW) * 5)));
+      bubbleEl.classList.add(`zone-${zone}`);
+    }
+
+    function highlightButtonsUnderBubble(bubbleLeftPx, widthPx) {
+      const navRect = navEl.getBoundingClientRect();
+      const bubbleCenter = bubbleLeftPx + widthPx / 2;
+      const bubbleHalf = widthPx * 0.5;
+      navItems.forEach((btn) => {
+        const r = btn.getBoundingClientRect();
+        const btnCenter = r.left - navRect.left + r.width / 2;
+        const delta = bubbleCenter - btnCenter;
+        const inside = Math.abs(delta) <= bubbleHalf;
+        const pull = inside ? Math.max(-5, Math.min(5, delta * 0.16)) : 0;
+        btn.classList.toggle("in-bubble", inside);
+        const svg = btn.querySelector(".nav-icon svg");
+        if (svg) svg.style.transform = inside ? `translate3d(${pull.toFixed(1)}px, -1px, 0) scale(${bubbleDragging ? 1.15 : 1.07})` : "";
+      });
+    }
+
+    function clearBubbleHighlight() {
+      navItems.forEach((btn) => { btn.classList.remove("in-bubble"); const svg = btn.querySelector(".nav-icon svg"); if (svg) svg.style.transform = ""; });
+    }
+
+    function tickBubble() {
+      const kPos = bubbleDragging ? 0.34 : 0.22;
+      const kShape = bubbleDragging ? 0.24 : 0.18;
+      currentBubbleX += (pendingBubbleX - currentBubbleX) * kPos;
+      currentSX += (targetSX - currentSX) * kShape;
+      currentSY += (targetSY - currentSY) * kShape;
+      currentSkew += (targetSkew - currentSkew) * kShape;
+
+      setBubbleState(currentBubbleX, currentSX, currentSY, currentSkew);
+      applyBubblePhysicsClasses(Math.abs(velX), lastDx);
+      highlightButtonsUnderBubble(currentBubbleX, bubbleWidth);
+
+      const active = bubbleDragging || Math.abs(pendingBubbleX - currentBubbleX) > 0.18 || Math.abs(targetSX - currentSX) > 0.006 || Math.abs(targetSY - currentSY) > 0.006 || Math.abs(targetSkew - currentSkew) > 0.06;
+      if (active) bubbleRaf = requestAnimationFrame(tickBubble); else bubbleRaf = 0;
+    }
+
+    function ensureBubbleRaf() { if (!bubbleRaf) bubbleRaf = requestAnimationFrame(tickBubble); }
+
+    function getItemCenterX(idx) {
+      const target = navItems[Math.max(0, Math.min(navItems.length - 1, idx))];
+      const navRect = navEl.getBoundingClientRect();
+      const btnRect = target.getBoundingClientRect();
+      return (btnRect.left - navRect.left) + btnRect.width / 2;
+    }
+
+    function showAndSettleToIndex(idx) {
+      clearTimeout(hideBubbleTimer); clearTimeout(settleTimer);
+      const m = computeBubbleMetrics();
+      bubbleWidth = m.width;
+      bubbleEl.style.width = `${bubbleWidth}px`;
+      const safeIdx = Math.max(0, Math.min(navItems.length - 1, idx));
+      pendingBubbleX = Math.max(m.minX, Math.min(m.maxX, getItemCenterX(safeIdx) - bubbleWidth / 2));
+      velX = 0; lastDx = 0;
+      targetSX = 1.05; targetSY = 1.01; targetSkew = 0;
+      bubbleEl.classList.remove("is-dragging", "state-drag", "ca-shift-left", "ca-shift-right");
+      bubbleEl.classList.add("is-visible", "state-settle", "anim-snap", "ca-neutral");
+      ensureBubbleRaf();
+      settleTimer = setTimeout(() => { bubbleEl.classList.remove("anim-snap"); targetSX = 1.0; targetSY = 0.99; ensureBubbleRaf(); }, 140);
+      hideBubbleTimer = setTimeout(() => { bubbleEl.classList.remove("is-visible", "state-settle"); targetSX = 0.92; targetSY = 0.9; ensureBubbleRaf(); clearBubbleHighlight(); }, 320);
+    }
+
+    navEl.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      clearTimeout(hideBubbleTimer); clearTimeout(settleTimer);
+      bubbleDragging = true;
+      const m = computeBubbleMetrics();
+      bubbleWidth = m.width;
+      bubbleEl.style.width = `${bubbleWidth}px`;
+      lastPointerX = e.clientX; lastPointerTime = performance.now(); velX = 0; lastDx = 0;
+      const rect = navEl.getBoundingClientRect();
+      pendingBubbleX = Math.max(m.minX, Math.min(m.maxX, (e.clientX - rect.left) - bubbleWidth / 2));
+      currentBubbleX = pendingBubbleX;
+      targetSX = 1.08; targetSY = 1.02; targetSkew = 0;
+      bubbleEl.classList.remove("state-idle", "state-settle");
+      bubbleEl.classList.add("is-visible", "is-dragging", "state-drag");
+      ensureBubbleRaf();
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!bubbleDragging) return;
+      const now = performance.now(), dt = Math.max(8, now - lastPointerTime), dx = e.clientX - lastPointerX;
+      lastDx = dx; velX = (dx / dt) * 16; lastPointerX = e.clientX; lastPointerTime = now;
+      const m = computeBubbleMetrics();
+      bubbleWidth = m.width;
+      bubbleEl.style.width = `${bubbleWidth}px`;
+      const rect = navEl.getBoundingClientRect();
+      pendingBubbleX = Math.max(m.minX, Math.min(m.maxX, (e.clientX - rect.left) - bubbleWidth / 2));
+      const speed = Math.min(1.4, Math.abs(velX) / 14);
+      targetSX = 1.06 + speed * 0.22;
+      targetSY = Math.max(0.92, 1.02 - speed * 0.08);
+      targetSkew = Math.max(-4, Math.min(4, -velX * 0.16));
+      ensureBubbleRaf();
+    }, { passive: true });
+
+    function finishBubbleGesture() {
+      if (!bubbleDragging) return;
+      bubbleDragging = false;
+      const rect = navEl.getBoundingClientRect(), bubbleCenter = currentBubbleX + bubbleWidth / 2;
+      let idx = 0, bestDist = Infinity;
+      navItems.forEach((btn, i) => { const r = btn.getBoundingClientRect(); const d = Math.abs((r.left - rect.left + r.width / 2) - bubbleCenter); if (d < bestDist) { bestDist = d; idx = i; } });
+      navItems[idx]?.click();
+      requestAnimationFrame(() => showAndSettleToIndex(idx));
+    }
+    window.addEventListener("pointerup", finishBubbleGesture);
+    window.addEventListener("pointercancel", finishBubbleGesture);
+
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setAuthMode(b.dataset.mode)));
     document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1093,26 +845,20 @@
       const acc = users[email]; if (!acc) return showAuthMsg("Nu exista cont cu acest email. Fa Sign Up."); if (acc.passHash !== passHash) return showAuthMsg("Parola contului este gresita.");
       setSession({ email, name: acc.name, role: "basic" }); applySession(); render();
     });
-    document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
-      switchView(b.dataset.view);
-      if (b.closest("#bottomNav")) {
-        const idx = navItems.indexOf(b);
-        if (idx >= 0) requestAnimationFrame(() => bubbleController?.settleTo(idx, false));
-      }
-    }));
+    document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => { switchView(b.dataset.view); if (b.closest("#bottomNav")) { const idx = navItems.indexOf(b); if (idx >= 0) requestAnimationFrame(() => showAndSettleToIndex(idx)); } }));
     const tabOrder = ["ALL", "2015 S1", "2014 S1"];
     document.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("[data-cat]").forEach((x) => x.classList.remove("active")); b.classList.add("active"); currentFilter = b.dataset.cat; document.getElementById("tabThumb").style.transform = `translateX(${Math.max(0, tabOrder.indexOf(currentFilter)) * 100}%)`; render(); }));
     document.querySelectorAll("[data-stats-cat]").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("[data-stats-cat]").forEach((x) => x.classList.remove("active")); b.classList.add("active"); statsFilter = b.dataset.statsCat; document.getElementById("statsThumb").style.transform = `translateX(${Math.max(0, tabOrder.indexOf(statsFilter)) * 100}%)`; renderStats(); }));
     document.getElementById("scoreMatchSelect").addEventListener("change", syncScoreFormState);
     document.getElementById("addForm").addEventListener("submit", (e) => { e.preventDefault(); if (getSession()?.role !== "admin") return; const rawMatch = { cat: document.getElementById("cat").value, half: document.getElementById("half").value, date: document.getElementById("date").value, time: document.getElementById("time").value, opponent: document.getElementById("opponent").value.trim(), venue: document.getElementById("venue").value.trim() || "Coresi", _src: "manual" }; const id = buildMatchId({ ...rawMatch, ...extractDateAndTime(rawMatch) }); const rows = getLocal(); rows.push({ ...rawMatch, id, match_date: rawMatch.date || null, pending_return: false }); setLocal(rows); e.target.reset(); document.getElementById("venue").value = "Coresi"; switchView("viewMatches"); render(); });
-    document.getElementById("importBtn").addEventListener("click", () => { if (getSession()?.role !== "admin") return; const lines = document.getElementById("bulkInput").value.split("\n").map((l) => l.trim()).filter(Boolean); const rows = getLocal(); const seen = new Set(rows.map((r) => r.id)); for (const l of lines) { const [catRaw, date, time, opponent, venue] = l.split("|").map((s) => (s || "").trim()); const cat = /^(2014|2015)\s*S1$/i.test(catRaw) ? catRaw.toUpperCase() : "2014 S1"; if (cat && date && time && opponent) { const rawMatch = { cat, half: "Retur", date, time, opponent, venue: venue || "Coresi", _src: "manual" }; const id = buildMatchId({ ...rawMatch, ...extractDateAndTime(rawMatch) }); if (!seen.has(id)) { seen.add(id); rows.push({ ...rawMatch, id, match_date: date || null, pending_return: false }); } } } setLocal(rows); document.getElementById("bulkInput").value = ""; switchView("viewReturn"); render(); });
-    document.getElementById("scoreForm").addEventListener("submit", (e) => { e.preventDefault(); if (getSession()?.role !== "admin") return; const id = document.getElementById("scoreMatchSelect").value, scores = getScores(); if (id === "__NONE__") { const currentIds = new Set(getAllMatches().map((m) => m.id)); for (const k of Object.keys(scores)) if (currentIds.has(k)) delete scores[k]; setScores(scores); render(); return; } const gf = Math.max(0, Number(document.getElementById("goalsFor").value) || 0), ga = Math.max(0, Number(document.getElementById("goalsAgainst").value) || 0); const scorerName = document.getElementById("scorerName").value.trim(), scorerMin = document.getElementById("scorerMin").value.trim(); const scorers = [...((scores[id]?.scorers) || [])]; if (scorerName && !scorers.some((x) => x.name.toLowerCase() === scorerName.toLowerCase() && (x.min || "") === scorerMin)) scorers.push({ name: scorerName, min: scorerMin }); scores[id] = { gf, ga, scorers }; setScores(scores); document.getElementById("scorerName").value = ""; document.getElementById("scorerMin").value = ""; switchView("viewStats"); render(); });
+    document.getElementById("importBtn").addEventListener("click", () => { if (getSession()?.role !== "admin") return; const lines = document.getElementById("bulkInput").value.split("\n").map((l) => l.trim()).filter(Boolean); const rows = getLocal(); for (const l of lines) { const [cat, date, time, opponent, venue] = l.split("|").map((s) => (s || "").trim()); if (cat && date && time && opponent) { const rawMatch = { cat, half: "Retur", date, time, opponent, venue: venue || "Coresi", _src: "manual" }; rows.push({ ...rawMatch, id: buildMatchId({ ...rawMatch, ...extractDateAndTime(rawMatch) }), match_date: date || null, pending_return: false }); } } setLocal(rows); document.getElementById("bulkInput").value = ""; switchView("viewReturn"); render(); });
+    document.getElementById("scoreForm").addEventListener("submit", (e) => { e.preventDefault(); if (getSession()?.role !== "admin") return; const id = document.getElementById("scoreMatchSelect").value, scores = getScores(); if (id === "__NONE__") { const currentIds = new Set(getAllMatches().map((m) => m.id)); for (const k of Object.keys(scores)) if (currentIds.has(k)) delete scores[k]; setScores(scores); render(); return; } const gf = Number(document.getElementById("goalsFor").value) || 0, ga = Number(document.getElementById("goalsAgainst").value) || 0; const scorerName = document.getElementById("scorerName").value.trim(), scorerMin = document.getElementById("scorerMin").value.trim(); const scorers = [...((scores[id]?.scorers) || [])]; if (scorerName) scorers.push({ name: scorerName, min: scorerMin }); scores[id] = { gf, ga, scorers }; setScores(scores); document.getElementById("scorerName").value = ""; document.getElementById("scorerMin").value = ""; switchView("viewStats"); render(); });
     document.querySelectorAll("[data-export-json]").forEach((btn) => btn.addEventListener("click", exportMatchesJson));
     document.getElementById("importJsonFile").addEventListener("change", (e) => { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(String(reader.result || "{}")); setRemote({ updated_at: parsed.updated_at || new Date().toISOString(), matches: Array.isArray(parsed) ? parsed : (parsed.matches || []) }); render(); alert("Fișier JSON importat local!"); } catch { alert("Fișier JSON invalid."); } }; reader.readAsText(file); });
     document.getElementById("enableNotifBtn").addEventListener("click", async () => { if (!("Notification" in window)) return alert("Browserul nu suporta notificari."); const perm = await Notification.requestPermission(); document.getElementById("notifStatus").textContent = "Notificari zilnice 18:00: " + perm; if (perm === "granted") await triggerDaily18Notification(true); });
     document.getElementById("copyWa").addEventListener("click", () => { const lines = getAllMatches().filter((m) => !m.pending_return).map((m) => `- ${m.cat} | ${m.half} | ${m.dateRo || ""} ${m.time || ""} - ${m.opponent}${m.scoreData ? ` [${m.scoreData.gf}-${m.scoreData.ga}]` : ""} (${m.venue || "Coresi"})`); navigator.clipboard.writeText("Program ATC Champion:\n" + lines.join("\n")).then(() => alert("Copiat!")); });
     document.getElementById("exportIcs").addEventListener("click", () => { const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART:20270305T090000","RRULE:FREQ=WEEKLY;BYDAY=FR","SUMMARY:Verifica meciurile ATC Champion","END:VEVENT","END:VCALENDAR"].join("\r\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" })); a.download = "champion-amfb-vineri.ics"; a.click(); });
-    document.getElementById("resetCacheBtn").addEventListener("click", async () => { ["champion_amfb_remote_v2", "champion_amfb_remote_v3", REMOTE_KEY, SCORES_KEY].forEach((k) => localStorage.removeItem(k)); if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); } location.replace(location.pathname + "?v=40"); });
+    document.getElementById("resetCacheBtn").addEventListener("click", async () => { ["champion_amfb_remote_v2", "champion_amfb_remote_v3", REMOTE_KEY, SCORES_KEY].forEach((k) => localStorage.removeItem(k)); if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); } location.replace(location.pathname + "?v=36"); });
     document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
     document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); applySession(); });
     document.getElementById("syncBtn").addEventListener("click", () => syncFromServer(true));
