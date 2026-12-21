@@ -519,35 +519,45 @@
       padding: 7px 4px;
       border-radius: 999px;
       cursor: pointer;
-      transition: transform 0.3s var(--ease-spring), color 0.2s ease, filter 0.2s ease;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
     }
     .nav-icon {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       display: grid;
       place-items: center;
     }
     .nav-icon svg {
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      fill-opacity: 0.14;
       stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
+      stroke-width: 1.75;
       stroke-linecap: round;
       stroke-linejoin: round;
+      transition:
+        fill-opacity 0.22s ease,
+        stroke-width 0.22s ease,
+        transform 0.32s var(--ease-spring),
+        filter 0.22s ease;
     }
     .nav-item.active {
       color: #ffffff;
       text-shadow: 0 0 12px rgba(186, 230, 253, 0.75);
     }
     .nav-item.active .nav-icon svg {
-      stroke-width: 2.25;
-      filter: drop-shadow(0 0 6px rgba(186, 230, 253, 0.55));
+      fill-opacity: 0.92;
+      stroke-width: 1.6;
+      filter: drop-shadow(0 0 8px rgba(186, 230, 253, 0.55));
     }
     .nav-item.in-bubble {
-      transform: scale(1.18) translateY(-1px);
       color: #ffffff;
-      filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.52));
+      text-shadow: 0 0 14px rgba(255, 255, 255, 0.7);
+    }
+    .nav-item.in-bubble .nav-icon svg {
+      fill-opacity: 1;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85));
     }
 
     .hidden { display: none !important; }
@@ -1207,12 +1217,24 @@
         const r = btn.getBoundingClientRect();
         const btnCenter = r.left - navRect.left + r.width / 2;
         const dist = Math.abs(btnCenter - centerX);
-        btn.classList.toggle("in-bubble", dist < r.width * 0.56);
+        const radius = r.width * 0.72;
+        const proximity = Math.max(0, 1 - dist / radius);
+
+        btn.classList.toggle("in-bubble", proximity > 0.25);
+        const svg = btn.querySelector(".nav-icon svg");
+        if (svg) {
+          const extraScale = 1 + proximity * 0.18;
+          svg.style.transform = bubbleDragging ? `scale(${extraScale.toFixed(3)})` : "";
+        }
       });
     }
 
     function clearBubbleHighlight() {
-      navItems.forEach((btn) => btn.classList.remove("in-bubble"));
+      navItems.forEach((btn) => {
+        btn.classList.remove("in-bubble");
+        const svg = btn.querySelector(".nav-icon svg");
+        if (svg) svg.style.transform = "";
+      });
     }
 
     function getItemCenterX(idx) {
@@ -1425,7 +1447,7 @@
       ["champion_amfb_remote_v2", "champion_amfb_remote_v3", REMOTE_KEY, SCORES_KEY].forEach((k) => localStorage.removeItem(k));
       if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
       if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); }
-      location.replace(location.pathname + "?v=26");
+      location.replace(location.pathname + "?v=27");
     });
     document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
     document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); applySession(); });
