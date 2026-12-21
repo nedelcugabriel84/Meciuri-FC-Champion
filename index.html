@@ -62,358 +62,108 @@
     }
 
     .blob {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      border-radius: 999px;
-      filter: blur(86px);
-      opacity: 0.52;
-      will-change: transform;
+      position: fixed; pointer-events: none; z-index: 0; border-radius: 999px;
+      filter: blur(86px); opacity: 0.52; will-change: transform;
     }
-    .blob.a {
-      width: 320px; height: 320px; top: -4%; left: -95px;
-      background: radial-gradient(circle, #4ade80, #16a34a 58%, transparent);
-      animation: floatA 11s ease-in-out infinite alternate;
-    }
-    .blob.b {
-      width: 360px; height: 360px; bottom: 8%; right: -115px;
-      background: radial-gradient(circle, #38bdf8, #1d4ed8 64%, transparent);
-      animation: floatB 13s ease-in-out infinite alternate;
-    }
-    .blob.c {
-      width: 260px; height: 260px; top: 42%; left: 46%;
-      background: radial-gradient(circle, rgba(56,189,248,0.9), rgba(34,197,94,0.7));
-      opacity: 0.32;
-      animation: floatC 15s ease-in-out infinite alternate;
-    }
-    @keyframes floatA {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(28px, 34px, 0) scale(1.16); }
-    }
-    @keyframes floatB {
-      from { transform: translate3d(0, 0, 0) scale(1.06); }
-      to { transform: translate3d(-26px, -32px, 0) scale(0.92); }
-    }
-    @keyframes floatC {
-      from { transform: translate3d(-34px, 16px, 0) scale(0.92); }
-      to { transform: translate3d(22px, -28px, 0) scale(1.2); }
-    }
+    .blob.a { width: 320px; height: 320px; top: -4%; left: -95px; background: radial-gradient(circle, #4ade80, #16a34a 58%, transparent); animation: floatA 11s ease-in-out infinite alternate; }
+    .blob.b { width: 360px; height: 360px; bottom: 8%; right: -115px; background: radial-gradient(circle, #38bdf8, #1d4ed8 64%, transparent); animation: floatB 13s ease-in-out infinite alternate; }
+    .blob.c { width: 260px; height: 260px; top: 42%; left: 46%; background: radial-gradient(circle, rgba(56,189,248,0.9), rgba(34,197,94,0.7)); opacity: 0.32; animation: floatC 15s ease-in-out infinite alternate; }
+    @keyframes floatA { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(28px,34px,0) scale(1.16); } }
+    @keyframes floatB { from { transform: translate3d(0,0,0) scale(1.06); } to { transform: translate3d(-26px,-32px,0) scale(0.92); } }
+    @keyframes floatC { from { transform: translate3d(-34px,16px,0) scale(0.92); } to { transform: translate3d(22px,-28px,0) scale(1.2); } }
 
     .glass {
-      --mx: 50%;
-      --my: 0%;
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(160deg,
-          rgba(255, 255, 255, 0.09) 0%,
-          rgba(186, 230, 253, 0.035) 38%,
-          rgba(14, 165, 233, 0.02) 70%,
-          rgba(74, 222, 128, 0.035) 100%);
+      --mx: 50%; --my: 0%;
+      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, rgba(255,255,255,0.09) 0%, rgba(186,230,253,0.035) 38%, rgba(14,165,233,0.02) 70%, rgba(74,222,128,0.035) 100%);
       backdrop-filter: blur(24px) saturate(210%) contrast(106%);
       -webkit-backdrop-filter: blur(24px) saturate(210%) contrast(106%);
       border: 1px solid var(--glass-border);
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.44),
-        0 1.5px 0 rgba(255, 255, 255, 0.65) inset,
-        0 -1.5px 0 rgba(56, 189, 248, 0.34) inset,
-        1px 0 0 rgba(255, 255, 255, 0.24) inset,
-        -1px 0 0 rgba(74, 222, 128, 0.22) inset;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.44), inset 0 1.5px 0 rgba(255,255,255,0.65);
       transition: transform 0.32s var(--ease-spring), border-color 0.26s ease, box-shadow 0.26s ease;
     }
     .glass::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(340px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.24), rgba(125, 211, 252, 0.12) 42%, transparent 78%),
-        linear-gradient(125deg, rgba(255,255,255,0.22) 0%, transparent 26%, transparent 74%, rgba(56,189,248,0.14) 100%);
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(340px circle at var(--mx) var(--my), rgba(255,255,255,0.24), rgba(125,211,252,0.12) 42%, transparent 78%);
       opacity: 0.9;
     }
     .glass > * { position: relative; z-index: 1; }
 
-    @keyframes viewIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.975); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes cardRise {
-      from { opacity: 0; transform: translateY(18px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      22% { transform: translateX(-8px); }
-      74% { transform: translateX(8px); }
-    }
-    @keyframes pulseNeon {
-      0%, 100% { box-shadow: 0 0 8px var(--green-glow), 0 0 18px rgba(34,197,94,0.38); transform: scale(1); }
-      50% { box-shadow: 0 0 16px #4ade80, 0 0 28px rgba(56,189,248,0.55); transform: scale(1.22); }
-    }
-    @keyframes shimmer {
-      0% { transform: translateX(-140%) skewX(-18deg); }
-      100% { transform: translateX(280%) skewX(-18deg); }
-    }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(16px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes cardRise { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 22% { transform: translateX(-8px); } 74% { transform: translateX(8px); } }
+    @keyframes pulseNeon { 0%,100% { box-shadow: 0 0 8px var(--green-glow); transform: scale(1); } 50% { box-shadow: 0 0 16px #4ade80; transform: scale(1.22); } }
+    @keyframes shimmer { 0% { transform: translateX(-140%) skewX(-18deg); } 100% { transform: translateX(280%) skewX(-18deg); } }
 
     .view-section:not(.hidden) { animation: viewIn 0.36s var(--ease-ios) both; }
     .shake { animation: shake 0.34s var(--ease-ios); }
     .card-stagger { animation: cardRise 0.42s var(--ease-ios) both; }
 
-    #authScreen {
-      position: relative; z-index: 50;
-      min-height: 100dvh; display: grid; place-items: center; padding: 20px;
-    }
+    #authScreen { position: relative; z-index: 50; min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
     .auth-card { width: 100%; max-width: 420px; border-radius: 36px; padding: 28px; display: grid; gap: 18px; }
     .auth-head { display: flex; align-items: center; gap: 14px; }
-    .auth-head img {
-      width: 58px; height: 58px; border-radius: 18px; object-fit: cover;
-      border: 1px solid rgba(255,255,255,0.55);
-      box-shadow: 0 0 24px rgba(34, 197, 94, 0.36), 0 0 22px rgba(14, 165, 233, 0.32);
-    }
-    .auth-head h2 {
-      margin: 0; font-size: 1.48rem; font-weight: 900; letter-spacing: -0.025em;
-      background: linear-gradient(95deg, #ffffff, #bae6fd 50%, #86efac);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
+    .auth-head img { width: 58px; height: 58px; border-radius: 18px; object-fit: cover; border: 1px solid rgba(255,255,255,0.55); }
+    .auth-head h2 { margin: 0; font-size: 1.48rem; font-weight: 900; background: linear-gradient(95deg,#fff,#bae6fd 50%,#86efac); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .auth-head p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
 
-    .mode-switch {
-      position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      padding: 5px; border-radius: 24px;
-      background: rgba(255, 255, 255, 0.035);
-      backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255,255,255,0.28);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.38), 0 8px 20px rgba(0,0,0,0.22);
-    }
-    .mode-thumb {
-      position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 18px) / 3);
-      border-radius: 19px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(74, 222, 128, 0.22), rgba(56, 189, 248, 0.26));
-      border: 1px solid rgba(255, 255, 255, 0.62);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.30), inset 0 1.5px 0 rgba(255,255,255,0.75);
-      transition: transform 0.42s var(--ease-spring); pointer-events: none;
-    }
-    .mode-btn {
-      position: relative; z-index: 1; background: transparent; border: none; color: var(--muted);
-      font-weight: 800; font-size: 0.83rem; padding: 10px 6px; border-radius: 19px; cursor: pointer;
-    }
-    .mode-btn.active { color: #fff; text-shadow: 0 0 12px rgba(134,239,172,0.55); }
+    .mode-switch { position: relative; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; padding: 5px; border-radius: 24px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.28); }
+    .mode-thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 18px)/3); border-radius: 19px; background: linear-gradient(135deg,rgba(255,255,255,0.22),rgba(74,222,128,0.22),rgba(56,189,248,0.26)); border: 1px solid rgba(255,255,255,0.62); transition: transform 0.42s var(--ease-spring); pointer-events: none; }
+    .mode-btn { position: relative; z-index: 1; background: transparent; border: none; color: var(--muted); font-weight: 800; font-size: 0.83rem; padding: 10px 6px; border-radius: 19px; cursor: pointer; }
+    .mode-btn.active { color: #fff; }
 
     .form-grid { display: grid; gap: 11px; }
     label { font-size: 0.79rem; color: var(--muted); display: grid; gap: 5px; font-weight: 700; }
-    input, select, textarea {
-      width: 100%; border-radius: 19px; padding: 12px 14px; font-size: 0.95rem;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.035);
-      backdrop-filter: blur(22px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.34);
-      outline: none;
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s var(--ease-spring);
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: rgba(125, 211, 252, 0.88);
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 0 24px rgba(56, 189, 248, 0.34);
-      transform: translateY(-1px);
-    }
+    input, select, textarea { width: 100%; border-radius: 19px; padding: 12px 14px; font-size: 0.95rem; color: var(--text); background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.28); outline: none; }
 
     #appShell { position: relative; z-index: 10; }
-    header {
-      position: sticky; top: 8px; z-index: 25;
-      margin: 0 10px;
-      padding: 12px 15px;
-      display: flex; flex-direction: column; gap: 10px;
-      border-radius: 30px;
-    }
+    header { position: sticky; top: 8px; z-index: 25; margin: 0 10px; padding: 12px 15px; display: flex; flex-direction: column; gap: 10px; border-radius: 30px; }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    h1 {
-      margin: 0; font-size: 1.07rem; font-weight: 900; letter-spacing: -0.015em;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .brand-logo {
-      width: 34px; height: 34px; border-radius: 11px; object-fit: cover;
-      border: 1px solid rgba(255,255,255,0.55);
-      box-shadow: 0 0 16px rgba(14, 165, 233, 0.38);
-    }
+    h1 { margin: 0; font-size: 1.07rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 11px; object-fit: cover; border: 1px solid rgba(255,255,255,0.55); }
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue-neon); }
     .status-dot.ok { background: var(--green-neon); animation: pulseNeon 2s ease-in-out infinite; }
-    .role-chip {
-      font-size: 0.66rem; font-weight: 900; letter-spacing: 0.05em;
-      padding: 3px 10px; border-radius: 999px;
-      background: linear-gradient(135deg, rgba(34,197,94,0.26), rgba(14,165,233,0.26));
-      border: 1px solid rgba(255, 255, 255, 0.54);
-      color: #ecfeff;
-      box-shadow: 0 0 14px rgba(34, 197, 94, 0.28);
-    }
-    .role-chip.basic {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.36);
-      color: #e0f2fe;
-      box-shadow: none;
-    }
+    .role-chip { font-size: 0.66rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(34,197,94,0.26); border: 1px solid rgba(255,255,255,0.54); }
+    .role-chip.basic { background: rgba(255,255,255,0.06); color: #e0f2fe; }
     .header-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
-    .sync-btn {
-      position: relative; overflow: hidden;
-      background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(56,189,248,0.08));
-      backdrop-filter: blur(24px) saturate(210%);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.40);
-      border-radius: 999px; padding: 8px 15px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.55), 0 6px 18px rgba(0,0,0,0.22);
-      transition: transform 0.22s var(--ease-spring), border-color 0.2s ease;
-    }
-    .sync-btn:active { transform: scale(0.92); border-color: var(--green-neon); }
-    .admin-pill-btn {
-      position: relative; overflow: hidden;
-      background: linear-gradient(135deg, rgba(74, 222, 128, 0.82), rgba(56, 189, 248, 0.82));
-      color: #02131f; border: 1px solid rgba(255,255,255,0.68);
-      border-radius: 999px; padding: 8px 15px; font-size: 0.8rem; font-weight: 900; cursor: pointer;
-      box-shadow: 0 0 20px rgba(34, 197, 94, 0.36), 0 0 16px rgba(14, 165, 233, 0.32), inset 0 1px 0 rgba(255,255,255,0.75);
-      transition: transform 0.22s var(--ease-spring);
-    }
-    .admin-pill-btn:active { transform: scale(0.92); }
+    .sync-btn { background: rgba(255,255,255,0.1); color: var(--text); border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 8px 15px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+    .admin-pill-btn { background: linear-gradient(135deg,rgba(74,222,128,0.82),rgba(56,189,248,0.82)); color: #02131f; border: 1px solid rgba(255,255,255,0.68); border-radius: 999px; padding: 8px 15px; font-size: 0.8rem; font-weight: 900; cursor: pointer; }
 
     .container { padding: 14px 12px; max-width: 640px; margin: 0 auto; display: grid; gap: 14px; }
-
     .hero { border-radius: 34px; padding: 22px; display: grid; gap: 15px; }
-    .hero-title {
-      font-size: 1.44rem; font-weight: 900; letter-spacing: -0.025em;
-      background: linear-gradient(90deg, #ffffff, #bae6fd 50%, #86efac);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .cd-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
-    .cd-box {
-      border-radius: 21px; padding: 12px 4px; text-align: center;
-      background: linear-gradient(175deg, rgba(255, 255, 255, 0.09), rgba(56, 189, 248, 0.05) 55%, rgba(255, 255, 255, 0.015));
-      backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.58), 0 8px 20px rgba(0,0,0,0.22);
-      transition: transform 0.24s var(--ease-spring);
-    }
-    .cd-box:active { transform: scale(0.94); }
-    .cd-val {
-      font-size: 1.24rem; font-weight: 900;
-      background: linear-gradient(180deg, #dcfce7, #38bdf8);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .cd-lbl { font-size: 0.65rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .hero-title { font-size: 1.44rem; font-weight: 900; background: linear-gradient(90deg,#fff,#bae6fd 50%,#86efac); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .cd-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 7px; }
+    .cd-box { border-radius: 21px; padding: 12px 4px; text-align: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.34); }
+    .cd-val { font-size: 1.24rem; font-weight: 900; color: #7dd3fc; }
+    .cd-lbl { font-size: 0.65rem; color: var(--muted); font-weight: 800; text-transform: uppercase; }
 
-    .tabs {
-      position: relative; display: flex; gap: 4px; padding: 5px; border-radius: 24px;
-      background: rgba(255, 255, 255, 0.035);
-      backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.38), 0 8px 20px rgba(0,0,0,0.22);
-    }
-    .tab-thumb {
-      position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 18px) / 3);
-      border-radius: 19px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.20), rgba(74, 222, 128, 0.20), rgba(56, 189, 248, 0.26));
-      border: 1px solid rgba(255, 255, 255, 0.62);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.30), inset 0 1.5px 0 rgba(255,255,255,0.72);
-      transition: transform 0.42s var(--ease-spring); pointer-events: none;
-    }
-    .tab {
-      position: relative; z-index: 1; flex: 1; padding: 10px 6px; border: none; background: transparent;
-      color: var(--muted); font-size: 0.84rem; font-weight: 800; cursor: pointer;
-    }
-    .tab.active { color: #fff; text-shadow: 0 0 12px rgba(186, 230, 253, 0.55); }
+    .tabs { position: relative; display: flex; gap: 4px; padding: 5px; border-radius: 24px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.28); }
+    .tab-thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 18px)/3); border-radius: 19px; background: rgba(56,189,248,0.25); border: 1px solid rgba(255,255,255,0.62); transition: transform 0.42s var(--ease-spring); pointer-events: none; }
+    .tab { position: relative; z-index: 1; flex: 1; padding: 10px 6px; border: none; background: transparent; color: var(--muted); font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+    .tab.active { color: #fff; }
 
     .card { border-radius: 28px; padding: 17px; display: grid; gap: 10px; }
-    .card:active { transform: scale(0.976); border-color: rgba(125, 211, 252, 0.78); }
-    .card.pending-return {
-      border-style: dashed;
-      border-color: rgba(186, 230, 253, 0.52);
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.045), rgba(56, 189, 248, 0.03));
-    }
+    .card.pending-return { border-style: dashed; border-color: rgba(186,230,253,0.52); }
     .match-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
-      background: rgba(34, 197, 94, 0.18);
-      border: 1px solid rgba(134, 239, 172, 0.68);
-      color: #dcfce7;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 0 14px rgba(34, 197, 94, 0.22);
-    }
-    .pill-2014 {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(186, 230, 253, 0.68);
-      color: #e0f2fe;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 0 14px rgba(56, 189, 248, 0.26);
-    }
-    .pill-half {
-      background: rgba(255,255,255,0.06);
-      border-color: rgba(255,255,255,0.38);
-      color: #f8fafc;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.38);
-    }
-    .score-badge {
-      padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 900;
-      background: linear-gradient(135deg, rgba(74,222,128,0.28), rgba(56,189,248,0.28));
-      border: 1px solid rgba(255, 255, 255, 0.62);
-      color: #ecfeff;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.58), 0 0 18px rgba(56, 189, 248, 0.34);
-    }
-    .match-title { font-size: 1.05rem; font-weight: 850; letter-spacing: -0.015em; color: #f8fafc; }
+    .pill { padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; background: rgba(34,197,94,0.18); border: 1px solid rgba(134,239,172,0.68); color: #dcfce7; }
+    .pill-2014 { background: rgba(56,189,248,0.18); border-color: rgba(186,230,253,0.68); color: #e0f2fe; }
+    .pill-half { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.38); color: #f8fafc; }
+    .score-badge { padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; background: rgba(56,189,248,0.28); border: 1px solid rgba(255,255,255,0.62); }
+    .match-title { font-size: 1.05rem; font-weight: 850; }
     .match-meta { color: var(--muted); font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 10px; }
     .scorers-list { font-size: 0.82rem; color: #86efac; font-weight: 700; }
 
     table.stats-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    table.stats-table th, table.stats-table td {
-      padding: 10px 6px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    table.stats-table th { color: #7dd3fc; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    table.stats-table th, table.stats-table td { padding: 10px 6px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.16); }
+    table.stats-table th { color: #7dd3fc; font-size: 0.76rem; text-transform: uppercase; }
     table.stats-table td:first-child, table.stats-table th:first-child { text-align: left; }
 
-    button.primary {
-      position: relative; overflow: hidden;
-      width: 100%; border: 1px solid rgba(255, 255, 255, 0.72);
-      border-radius: 999px; padding: 14px 18px;
-      font-size: 0.95rem; font-weight: 900; letter-spacing: 0.01em;
-      color: #02131f;
-      background: linear-gradient(135deg, rgba(74,222,128,0.88) 0%, rgba(34,197,94,0.88) 46%, rgba(56,189,248,0.9) 100%);
-      box-shadow:
-        0 12px 30px rgba(34, 197, 94, 0.36),
-        0 0 24px rgba(56, 189, 248, 0.34),
-        inset 0 2px 0 rgba(255, 255, 255, 0.75);
-      cursor: pointer;
-      transition: transform 0.24s var(--ease-spring), filter 0.2s ease, box-shadow 0.2s ease;
-    }
-    button.primary::after {
-      content: "";
-      position: absolute; top: 0; left: 0; width: 38%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.58), transparent);
-      transform: translateX(-140%) skewX(-18deg);
-      animation: shimmer 3.8s ease-in-out infinite;
-    }
-    button.primary:active { transform: scale(0.94); filter: brightness(1.08); }
-
-    button.secondary {
-      position: relative; overflow: hidden;
-      width: 100%; border-radius: 999px; padding: 13px 16px;
-      font-size: 0.9rem; font-weight: 800;
-      color: var(--text);
-      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(56,189,248,0.05));
-      backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.38);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.54), 0 8px 20px rgba(0,0,0,0.22);
-      cursor: pointer;
-      transition: transform 0.24s var(--ease-spring), border-color 0.2s ease;
-    }
-    button.secondary:active { transform: scale(0.95); border-color: rgba(125, 211, 252, 0.8); }
-
+    button.primary { position: relative; overflow: hidden; width: 100%; border: 1px solid rgba(255,255,255,0.72); border-radius: 999px; padding: 14px 18px; font-size: 0.95rem; font-weight: 900; color: #02131f; background: linear-gradient(135deg,rgba(74,222,128,0.88),rgba(56,189,248,0.9)); cursor: pointer; }
+    button.primary::after { content: ""; position: absolute; top: 0; left: 0; width: 38%; height: 100%; background: linear-gradient(90deg,transparent,rgba(255,255,255,0.58),transparent); transform: translateX(-140%) skewX(-18deg); animation: shimmer 3.8s ease-in-out infinite; }
+    button.secondary { width: 100%; border-radius: 999px; padding: 13px 16px; font-size: 0.9rem; font-weight: 800; color: var(--text); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.38); cursor: pointer; }
     .sub-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .links { display: grid; gap: 9px; }
-    .links a {
-      display: block; text-align: center; text-decoration: none; color: #e0f2fe;
-      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(56,189,248,0.12), rgba(34,197,94,0.12));
-      backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.40);
-      border-radius: 999px; padding: 13px; font-weight: 800; font-size: 0.88rem;
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.52), 0 0 18px rgba(56, 189, 248, 0.2);
-      transition: transform 0.22s var(--ease-spring);
-    }
-    .links a:active { transform: scale(0.96); }
+    .links a { display: block; text-align: center; text-decoration: none; color: #e0f2fe; background: rgba(56,189,248,0.14); border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 13px; font-weight: 800; font-size: 0.88rem; }
 
     /* LIQUID GLASS CAPSULE DOCK */
     .bottom-nav {
@@ -429,7 +179,7 @@
       grid-template-columns: repeat(5, 1fr);
       align-items: center;
       padding: 5px;
-      overflow: visible;
+      overflow: hidden;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(14, 165, 233, 0.04));
       backdrop-filter: blur(22px) saturate(200%);
       -webkit-backdrop-filter: blur(22px) saturate(200%);
@@ -440,197 +190,105 @@
         inset 0 -1.5px 0 rgba(56, 189, 248, 0.35);
       touch-action: none;
     }
-    .bottom-nav::before {
-      border-radius: 999px;
-      opacity: 0.32;
-    }
 
     .nav-bubble {
       position: absolute;
-      top: -7px;
-      bottom: -7px;
+      top: 3px;
+      bottom: 3px;
       left: 0;
-      width: 112px;
+      width: 96px;
       border-radius: 999px;
       pointer-events: none;
       z-index: 2;
       opacity: 0;
-      --bubble-x: 6px;
-      --bubble-scale-x: 0.94;
-      --bubble-scale-y: 0.94;
+      --bubble-x: 4px;
+      --bubble-scale-x: 1;
+      --bubble-scale-y: 1;
       --bubble-skew: 0deg;
       transform:
-        translate3d(var(--bubble-x, 6px), 0, 0)
+        translate3d(var(--bubble-x, 4px), 0, 0)
         scale(var(--bubble-scale-x), var(--bubble-scale-y))
         skewX(var(--bubble-skew));
       transform-origin: center center;
       background:
-        radial-gradient(65% 140% at 12% 50%, rgba(56, 189, 248, 0.34), transparent 70%),
-        radial-gradient(65% 140% at 88% 50%, rgba(251, 146, 60, 0.24), transparent 70%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02) 45%, rgba(56, 189, 248, 0.14) 100%);
-      backdrop-filter: blur(14px) saturate(240%) brightness(1.12);
-      -webkit-backdrop-filter: blur(14px) saturate(240%) brightness(1.12);
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
+        radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.34), transparent 62%),
+        radial-gradient(80% 120% at 15% 50%, rgba(56, 189, 248, 0.28), transparent 72%),
+        radial-gradient(80% 120% at 85% 50%, rgba(74, 222, 128, 0.18), transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.03) 55%, rgba(56, 189, 248, 0.12) 100%);
+      backdrop-filter: blur(16px) saturate(230%) brightness(1.12);
+      -webkit-backdrop-filter: blur(16px) saturate(230%) brightness(1.12);
+      border: 1.25px solid rgba(255, 255, 255, 0.78);
       box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.42),
-        -10px 0 18px rgba(56, 189, 248, 0.45),
-        10px 0 18px rgba(251, 146, 60, 0.28),
-        inset 0 2px 5px rgba(255, 255, 255, 0.92),
-        inset 0 -2px 6px rgba(56, 189, 248, 0.45);
-      transition:
-        transform 0.32s cubic-bezier(0.22, 1.28, 0.32, 1),
-        opacity 0.22s ease,
-        width 0.22s ease;
+        0 8px 22px rgba(0, 0, 0, 0.32),
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -1.5px 4px rgba(56, 189, 248, 0.35);
+      transition: opacity 0.22s ease, width 0.2s ease;
       will-change: transform, opacity;
     }
 
     .nav-bubble.is-visible { opacity: 1; }
-    .nav-bubble.is-dragging { transition: opacity 0.12s ease, width 0.14s ease; }
 
-    /* ==========================================================================
-       BUBBLE REALISM LAYER PACK (integrated over .nav-bubble)
-       ========================================================================== */
-    .nav-bubble {
-      --lens-ior: 1.333;
-      --lens-thickness: 1.2;
-      --lens-ca-cyan: rgba(56, 189, 248, 0.48);
-      --lens-ca-warm: rgba(251, 146, 60, 0.30);
-      --lens-ca-violet: rgba(167, 139, 250, 0.22);
-      --lens-meniscus-top: rgba(255, 255, 255, 0.94);
-      --lens-meniscus-bot: rgba(186, 230, 253, 0.62);
-      --lens-core-clarity: 0.025;
-      --lens-fresnel-strength: 0.85;
-      --lens-caustic-opacity: 0.36;
-      --lens-tilt-y: 0deg;
-      --lens-stretch: 1;
-      --lens-squash: 1;
-      --lens-shadow-depth: 0.46;
-      --lens-rim-width: 1.5px;
-    }
     .nav-bubble::before {
       content: "";
       position: absolute;
-      inset: -1px;
+      inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      padding: var(--lens-rim-width);
-      background: conic-gradient(
-        from 180deg at 50% 50%,
-        rgba(255, 255, 255, 0.92) 0deg,
-        rgba(125, 211, 252, 0.88) 42deg,
-        rgba(56, 189, 248, 0.95) 90deg,
-        rgba(167, 139, 250, 0.62) 138deg,
-        rgba(255, 255, 255, 0.86) 180deg,
-        rgba(251, 146, 60, 0.78) 235deg,
-        rgba(253, 186, 116, 0.68) 285deg,
-        rgba(56, 189, 248, 0.84) 330deg,
-        rgba(255, 255, 255, 0.92) 360deg
+      background: linear-gradient(
+        90deg,
+        rgba(56, 189, 248, 0.38) 0%,
+        rgba(255, 255, 255, 0.0) 24%,
+        rgba(255, 255, 255, 0.0) 76%,
+        rgba(251, 146, 60, 0.28) 100%
       );
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: var(--lens-fresnel-strength);
+      mix-blend-mode: screen;
+      opacity: 0.85;
     }
+
     .nav-bubble::after {
       content: "";
       position: absolute;
-      inset: 2px;
-      border-radius: inherit;
+      left: 12%;
+      right: 12%;
+      top: 2px;
+      height: 42%;
+      border-radius: 999px;
       pointer-events: none;
-      background:
-        radial-gradient(115% 42% at 50% 4%, var(--lens-meniscus-top), transparent 62%),
-        radial-gradient(95% 36% at 50% 98%, var(--lens-meniscus-bot), transparent 68%),
-        radial-gradient(48% 120% at 6% 50%, var(--lens-ca-cyan), transparent 72%),
-        radial-gradient(48% 120% at 94% 50%, var(--lens-ca-warm), transparent 72%),
-        linear-gradient(105deg, transparent 22%, rgba(255, 255, 255, 0.16) 49%, rgba(186, 230, 253, 0.12) 52%, transparent 78%);
-      opacity: calc(0.65 + var(--lens-caustic-opacity) * 0.5);
-      mix-blend-mode: screen;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0));
+      opacity: 0.75;
     }
+
     .nav-bubble.ca-shift-left {
-      box-shadow: 0 14px 32px rgba(0, 0, 0, var(--lens-shadow-depth)), -14px 0 22px var(--lens-ca-cyan), 7px 0 14px var(--lens-ca-warm), -3px 0 6px var(--lens-ca-violet), inset 0 2px 5px rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.36),
+        -8px 0 16px rgba(56, 189, 248, 0.45),
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.88);
     }
     .nav-bubble.ca-shift-right {
-      box-shadow: 0 14px 32px rgba(0, 0, 0, var(--lens-shadow-depth)), -7px 0 14px var(--lens-ca-cyan), 14px 0 22px var(--lens-ca-warm), 3px 0 6px var(--lens-ca-violet), inset 0 2px 5px rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.36),
+        8px 0 16px rgba(251, 146, 60, 0.34),
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.88);
     }
-    .nav-bubble.ca-neutral {
-      box-shadow: 0 14px 32px rgba(0, 0, 0, var(--lens-shadow-depth)), -10px 0 18px var(--lens-ca-cyan), 10px 0 18px var(--lens-ca-warm), inset 0 2px 5px rgba(255, 255, 255, 0.92);
-    }
-    .nav-bubble.ca-high-velocity { --lens-ca-cyan: rgba(56, 189, 248, 0.66); --lens-ca-warm: rgba(251, 146, 60, 0.46); --lens-ca-violet: rgba(167, 139, 250, 0.34); }
-    .nav-bubble.ca-low-velocity { --lens-ca-cyan: rgba(56, 189, 248, 0.28); --lens-ca-warm: rgba(251, 146, 60, 0.18); --lens-ca-violet: rgba(167, 139, 250, 0.12); }
 
-    .nav-bubble.profile-thin { --lens-thickness: 0.75; --lens-rim-width: 1px; }
-    .nav-bubble.profile-medium { --lens-thickness: 1.2; --lens-rim-width: 1.5px; }
-    .nav-bubble.profile-thick { --lens-thickness: 1.65; --lens-rim-width: 2px; }
-    .nav-bubble.profile-water { --lens-ior: 1.333; --lens-core-clarity: 0.02; }
-    .nav-bubble.profile-crystal { --lens-ior: 1.52; --lens-core-clarity: 0.06; }
-    .nav-bubble.profile-mineral { --lens-ior: 1.62; --lens-core-clarity: 0.09; }
-
-    .nav-bubble.state-idle { --lens-stretch: 1; --lens-squash: 1; --lens-caustic-opacity: 0.24; }
-    .nav-bubble.state-press { --lens-stretch: 1.07; --lens-squash: 0.94; --lens-caustic-opacity: 0.44; }
-    .nav-bubble.state-drag { --lens-stretch: 1.18; --lens-squash: 0.89; --lens-caustic-opacity: 0.62; }
-    .nav-bubble.state-overshoot { --lens-stretch: 1.12; --lens-squash: 0.93; --lens-caustic-opacity: 0.52; }
-    .nav-bubble.state-settle { --lens-stretch: 0.98; --lens-squash: 1.02; --lens-caustic-opacity: 0.32; }
-    .nav-bubble.state-release { --lens-stretch: 1.03; --lens-squash: 0.98; --lens-caustic-opacity: 0.38; }
-
-    @keyframes bubbleCausticDriftA { 0%, 100% { background-position: 0% 50%, 100% 50%, 50% 0%; } 50% { background-position: 18% 42%, 82% 58%, 50% 100%; } }
-    @keyframes bubbleMeniscusPulse { 0%, 100% { --lens-meniscus-top: rgba(255, 255, 255, 0.94); } 50% { --lens-meniscus-top: rgba(224, 242, 254, 1); } }
-    @keyframes bubbleRimShimmer { 0%, 100% { filter: hue-rotate(0deg) brightness(1); } 50% { filter: hue-rotate(8deg) brightness(1.06); } }
-    @keyframes bubbleEdgeBreath { 0%, 100% { --lens-rim-width: 1.4px; } 50% { --lens-rim-width: 1.8px; } }
-    @keyframes bubbleShadowFloat { 0%, 100% { --lens-shadow-depth: 0.42; } 50% { --lens-shadow-depth: 0.54; } }
-    @keyframes bubbleTensionSnap { 0% { --lens-stretch: 1.24; --lens-squash: 0.86; } 60% { --lens-stretch: 0.95; --lens-squash: 1.05; } 100% { --lens-stretch: 1; --lens-squash: 1; } }
-
-    .nav-bubble.anim-caustic { animation: bubbleCausticDriftA 7.5s ease-in-out infinite; }
-    .nav-bubble.anim-meniscus { animation: bubbleMeniscusPulse 4.8s ease-in-out infinite; }
-    .nav-bubble.anim-rim { animation: bubbleRimShimmer 9.2s ease-in-out infinite; }
-    .nav-bubble.anim-breath { animation: bubbleEdgeBreath 5.4s ease-in-out infinite; }
-    .nav-bubble.anim-shadow { animation: bubbleShadowFloat 6.2s ease-in-out infinite; }
-    .nav-bubble.anim-snap { animation: bubbleTensionSnap 0.42s var(--ease-spring) both; }
-
-    .nav-bubble.zone-0 { --lens-ca-cyan: rgba(56, 189, 248, 0.44); }
-    .nav-bubble.zone-1 { --lens-ca-cyan: rgba(34, 211, 238, 0.48); }
-    .nav-bubble.zone-2 { --lens-ca-cyan: rgba(56, 189, 248, 0.52); }
-    .nav-bubble.zone-3 { --lens-ca-cyan: rgba(96, 165, 250, 0.48); }
-    .nav-bubble.zone-4 { --lens-ca-cyan: rgba(125, 211, 252, 0.46); }
-
-    .nav-bubble.refract-00 { box-shadow: 0 12px 26px rgba(0,0,0,0.34), inset 0 1px 3px rgba(255,255,255,0.75); }
-    .nav-bubble.refract-10 { box-shadow: 0 12px 27px rgba(0,0,0,0.36), -3px 0 8px rgba(56,189,248,0.22), 3px 0 8px rgba(251,146,60,0.15); }
-    .nav-bubble.refract-20 { box-shadow: 0 13px 28px rgba(0,0,0,0.38), -5px 0 10px rgba(56,189,248,0.28), 5px 0 10px rgba(251,146,60,0.19); }
-    .nav-bubble.refract-30 { box-shadow: 0 13px 29px rgba(0,0,0,0.40), -7px 0 13px rgba(56,189,248,0.34), 7px 0 13px rgba(251,146,60,0.23); }
-    .nav-bubble.refract-40 { box-shadow: 0 14px 31px rgba(0,0,0,0.42), -9px 0 16px rgba(56,189,248,0.40), 9px 0 16px rgba(251,146,60,0.27); }
-    .nav-bubble.refract-50 { box-shadow: 0 15px 32px rgba(0,0,0,0.44), -11px 0 18px rgba(56,189,248,0.46), 11px 0 18px rgba(251,146,60,0.31); }
-    .nav-bubble.refract-60 { box-shadow: 0 16px 34px rgba(0,0,0,0.46), -13px 0 21px rgba(56,189,248,0.52), 13px 0 21px rgba(251,146,60,0.35); }
-    .nav-bubble.refract-70 { box-shadow: 0 17px 36px rgba(0,0,0,0.48), -15px 0 23px rgba(56,189,248,0.58), 15px 0 23px rgba(251,146,60,0.39); }
-    .nav-bubble.refract-80 { box-shadow: 0 18px 38px rgba(0,0,0,0.50), -17px 0 26px rgba(56,189,248,0.64), 17px 0 26px rgba(251,146,60,0.43); }
-    .nav-bubble.refract-90 { box-shadow: 0 19px 40px rgba(0,0,0,0.52), -19px 0 29px rgba(56,189,248,0.70), 19px 0 29px rgba(251,146,60,0.47); }
-    .nav-bubble.refract-100 { box-shadow: 0 20px 42px rgba(0,0,0,0.54), -21px 0 32px rgba(56,189,248,0.76), 21px 0 32px rgba(251,146,60,0.51); }
-
-    .nav-bubble.meniscus-00 { border-top-color: rgba(255,255,255,0.50); }
-    .nav-bubble.meniscus-20 { border-top-color: rgba(255,255,255,0.60); }
-    .nav-bubble.meniscus-40 { border-top-color: rgba(255,255,255,0.70); }
-    .nav-bubble.meniscus-60 { border-top-color: rgba(255,255,255,0.80); }
-    .nav-bubble.meniscus-80 { border-top-color: rgba(255,255,255,0.90); }
-    .nav-bubble.meniscus-100 { border-top-color: rgba(255,255,255,1.00); }
-
-    @supports not (backdrop-filter: blur(1px)) { .nav-bubble { background: rgba(14, 165, 233, 0.24); } }
     @media (prefers-reduced-motion: reduce) {
-      .nav-bubble, .nav-bubble::before, .nav-bubble::after { animation: none !important; transition-duration: 0.08s !important; }
+      .nav-bubble, .nav-bubble::before, .nav-bubble::after { transition-duration: 0.06s !important; }
     }
 
     .nav-item {
       position: relative; z-index: 3; background: none; border: none; color: var(--muted);
       font-size: 0.7rem; font-weight: 800; display: grid; justify-items: center; gap: 3px;
       padding: 7px 4px; border-radius: 999px; cursor: pointer;
-      transition: color 0.2s ease, text-shadow 0.2s ease;
+      transition: color 0.18s ease, text-shadow 0.18s ease;
     }
     .nav-icon { width: 24px; height: 24px; display: grid; place-items: center; }
     .nav-icon svg {
       width: 22px; height: 22px; fill: currentColor; fill-opacity: 0.14; stroke: currentColor;
       stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
-      transition: fill-opacity 0.22s ease, stroke-width 0.22s ease, transform 0.26s var(--ease-spring), filter 0.22s ease;
+      transition: fill-opacity 0.2s ease, transform 0.24s var(--ease-spring), filter 0.2s ease;
     }
     .nav-item.active, .nav-item.in-bubble { color: #38bdf8; text-shadow: 0 0 14px rgba(56, 189, 248, 0.78); }
-    .nav-item.active .nav-icon svg { fill-opacity: 0.96; stroke-width: 1.65; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.75)); }
-    .nav-item.in-bubble .nav-icon svg { fill-opacity: 1; stroke: #7dd3fc; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.9)); }
+    .nav-item.active .nav-icon svg, .nav-item.in-bubble .nav-icon svg { fill-opacity: 1; stroke: #7dd3fc; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.9)); }
 
     .hidden { display: none !important; }
     .muted { color: var(--muted); font-size: 0.82rem; }
@@ -639,50 +297,33 @@
   </style>
 </head>
 <body>
-  <div class="blob a"></div>
-  <div class="blob b"></div>
-  <div class="blob c"></div>
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
 
-  <!-- AUTH -->
   <section id="authScreen">
     <div class="glass auth-card" id="authCard">
       <div class="auth-head">
         <img src="./icon.svg" alt="ATC Champion" />
-        <div>
-          <h2>ATC Champion</h2>
-          <p>Cont club • AMFB 2014 & 2015</p>
-        </div>
+        <div><h2>ATC Champion</h2><p>Cont club • AMFB 2014 & 2015</p></div>
       </div>
-
       <div class="mode-switch">
         <div class="mode-thumb" id="modeThumb"></div>
         <button class="mode-btn active" data-mode="login" type="button">Log In</button>
         <button class="mode-btn" data-mode="signup" type="button">Sign Up</button>
         <button class="mode-btn" data-mode="admin" type="button">Admins</button>
       </div>
-
       <form id="authForm" class="form-grid">
         <div id="userFields" class="form-grid">
-          <label id="nameField" class="hidden">Nume
-            <input id="authName" type="text" placeholder="ex. (numele tau)" />
-          </label>
-          <label>Email
-            <input id="authEmail" type="email" inputmode="email" placeholder="ex. nume@yahoo.com" />
-          </label>
-          <label>Parola cont
-            <input id="authPassword" type="password" placeholder="Minim 6 caractere" />
-          </label>
+          <label id="nameField" class="hidden">Nume <input id="authName" type="text" placeholder="ex. (numele tau)" /></label>
+          <label>Email <input id="authEmail" type="email" inputmode="email" placeholder="ex. nume@yahoo.com" /></label>
+          <label>Parola cont <input id="authPassword" type="password" placeholder="Minim 6 caractere" /></label>
         </div>
-        <label id="adminPassField" class="hidden">Parola Admins
-          <input id="authAdminPass" type="password" placeholder="Parola admin" />
-        </label>
+        <label id="adminPassField" class="hidden">Parola Admins <input id="authAdminPass" type="password" placeholder="Parola admin" /></label>
         <div id="authMsg" class="hidden"></div>
         <button id="authSubmit" class="primary" type="submit">Log In</button>
       </form>
     </div>
   </section>
 
-  <!-- APP -->
   <div id="appShell" class="hidden">
     <header class="glass">
       <div class="header-top">
@@ -729,9 +370,7 @@
         <div id="matchList" style="display:grid; gap:11px;"></div>
       </section>
 
-      <section id="viewReturn" class="view-section hidden">
-        <div id="returnList" style="display:grid; gap:11px;"></div>
-      </section>
+      <section id="viewReturn" class="view-section hidden"><div id="returnList" style="display:grid; gap:11px;"></div></section>
 
       <section id="viewStats" class="view-section hidden">
         <div class="tabs">
@@ -743,16 +382,7 @@
         <div class="glass card">
           <div style="font-weight:850;">Bilant goluri si rezultate</div>
           <table class="stats-table">
-            <thead>
-              <tr>
-                <th>Grupa</th>
-                <th>GD</th>
-                <th>GP</th>
-                <th>V</th>
-                <th>E</th>
-                <th>Î</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Grupa</th><th>GD</th><th>GP</th><th>V</th><th>E</th><th>Î</th></tr></thead>
             <tbody id="statsBody"></tbody>
           </table>
         </div>
@@ -765,18 +395,8 @@
         </div>
         <div class="glass card">
           <form id="addForm" class="form-grid">
-            <label>Categorie
-              <select id="cat">
-                <option value="2015 S1">2015 Seria 1</option>
-                <option value="2014 S1">2014 Seria 1</option>
-              </select>
-            </label>
-            <label>Parte campionat
-              <select id="half">
-                <option value="Tur">Tur</option>
-                <option value="Retur">Retur</option>
-              </select>
-            </label>
+            <label>Categorie <select id="cat"><option value="2015 S1">2015 Seria 1</option><option value="2014 S1">2014 Seria 1</option></select></label>
+            <label>Parte campionat <select id="half"><option value="Tur">Tur</option><option value="Retur">Retur</option></select></label>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
               <label>Data <input id="date" type="date" required /></label>
               <label>Ora <input id="time" type="time" value="11:00" required /></label>
@@ -800,25 +420,15 @@
         </div>
         <div class="glass card">
           <form id="scoreForm" class="form-grid">
-            <label>Selecteaza meciul
-              <select id="scoreMatchSelect" required></select>
-            </label>
+            <label>Selecteaza meciul <select id="scoreMatchSelect" required></select></label>
             <div id="scoreInputsWrap" class="form-grid">
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                <label>Goluri ATC Champion (GD)
-                  <input id="goalsFor" type="number" min="0" value="0" />
-                </label>
-                <label>Goluri primite (GP)
-                  <input id="goalsAgainst" type="number" min="0" value="0" />
-                </label>
+                <label>Goluri ATC Champion (GD) <input id="goalsFor" type="number" min="0" value="0" /></label>
+                <label>Goluri primite (GP) <input id="goalsAgainst" type="number" min="0" value="0" /></label>
               </div>
               <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;">
-                <label>Marcator ATC Champion
-                  <input id="scorerName" type="text" placeholder="ex. (numele tau)" />
-                </label>
-                <label>Minutul
-                  <input id="scorerMin" type="text" placeholder="ex. 14'" />
-                </label>
+                <label>Marcator ATC Champion <input id="scorerName" type="text" placeholder="ex. (numele tau)" /></label>
+                <label>Minutul <input id="scorerMin" type="text" placeholder="ex. 14'" /></label>
               </div>
             </div>
             <button id="scoreSubmitBtn" type="submit" class="primary">Salveaza scorul si marcatorul</button>
@@ -847,88 +457,18 @@
     </main>
 
     <nav class="glass bottom-nav" id="bottomNav">
-      <div class="nav-bubble ca-neutral profile-water profile-medium state-idle anim-caustic zone-0 refract-20 meniscus-60" id="navBubble" aria-hidden="true"></div>
-      <button class="nav-item active" data-view="viewHome" type="button">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
-        </span>
-        <span>Acasa</span>
-      </button>
-      <button class="nav-item" data-view="viewMatches" type="button">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5 15.8 10.3l-1.5 4.4H9.7l-1.5-4.4L12 7.5Z"/><path d="M12 3v4.5M20.5 10l-4.7.3M17.5 19.8l-3.2-5.1M6.5 19.8l3.2-5.1M3.5 10l4.7.3"/></svg>
-        </span>
-        <span>Meciuri</span>
-      </button>
-      <button class="nav-item" data-view="viewReturn" type="button">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
-        </span>
-        <span>Retur</span>
-      </button>
-      <button class="nav-item" data-view="viewStats" type="button">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>
-        </span>
-        <span>Statistici</span>
-      </button>
-      <button class="nav-item" data-view="viewMore" type="button">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-        </span>
-        <span>Optiuni</span>
-      </button>
+      <div class="nav-bubble" id="navBubble" aria-hidden="true"></div>
+      <button class="nav-item active" data-view="viewHome" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg></span><span>Acasa</span></button>
+      <button class="nav-item" data-view="viewMatches" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5 15.8 10.3l-1.5 4.4H9.7l-1.5-4.4L12 7.5Z"/><path d="M12 3v4.5M20.5 10l-4.7.3M17.5 19.8l-3.2-5.1M6.5 19.8l3.2-5.1M3.5 10l4.7.3"/></svg></span><span>Meciuri</span></button>
+      <button class="nav-item" data-view="viewReturn" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span>Retur</span></button>
+      <button class="nav-item" data-view="viewStats" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span><span>Statistici</span></button>
+      <button class="nav-item" data-view="viewMore" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span><span>Optiuni</span></button>
     </nav>
   </div>
 
   <script>
-    const LOCAL_KEY = "champion_amfb_local_v4";
-    const REMOTE_KEY = "champion_amfb_remote_v4";
-    const USERS_KEY = "champion_amfb_users_v3";
-    const SESSION_KEY = "champion_amfb_session_v3";
-    const SCORES_KEY = "champion_amfb_scores_v2";
-    const DAILY_NOTIF_KEY = "champion_amfb_daily_18_v1";
-    const JSON_URL = "./matches.json";
-    const ADMIN_PASS = "zapakitat1";
-    const RETUR_START = new Date(2027, 2, 6, 9, 0, 0);
-
-    let authMode = "login";
-    let currentFilter = "ALL";
-    let statsFilter = "ALL";
-    let swRegistration = null;
-
-    let moveRaf = 0, lastMove = null;
-    document.addEventListener("pointermove", (e) => {
-      lastMove = e;
-      if (moveRaf) return;
-      moveRaf = requestAnimationFrame(() => {
-        moveRaf = 0;
-        const el = lastMove?.target?.closest?.(".glass");
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        el.style.setProperty("--mx", `${((lastMove.clientX - r.left) / r.width) * 100}%`);
-        el.style.setProperty("--my", `${((lastMove.clientY - r.top) / r.height) * 100}%`);
-      });
-    }, { passive: true });
-
-    const BLOCKED_LOCAL_PARTS = new Set(["test", "admin", "aaa", "bbb", "ccc", "asd", "qwe", "123", "fake", "temp"]);
-    const FALLBACK_DATES = {
-      "2014 S1": {
-        "csu stiinta bucuresti": "05.09.2026", "css 1": "12.09.2026", "lps mircea eliade": "19.09.2026",
-        "juniorii viitorului": "26.09.2026", "as new stars football club": "03.10.2026", "arsenal sport": "10.10.2026",
-        "acs herea fa": "17.10.2026", "fc new champion": "24.10.2026", "fc danilescu": "31.10.2026",
-        "acs all stars": "07.11.2026", "acs victoria 2010": "14.11.2026", "cs aif adrian mutu": "21.11.2026",
-        "real cadet": "28.11.2026", "fc fcsb": "05.12.2026", "fc rapid 1923 sa": "12.12.2026"
-      },
-      "2015 S1": {
-        "fc fcsb": "06.09.2026", "acs sport team bucuresti": "13.09.2026", "fc rapid 1923 sa": "20.09.2026",
-        "csu stiinta bucuresti": "27.09.2026", "cs oxigen bucuresti": "04.10.2026", "cs dinamo bucuresti": "11.10.2026",
-        "fc sfr": "18.10.2026", "acs all stars": "25.10.2026", "fc new champion": "01.11.2026",
-        "as new stars football club": "08.11.2026", "juniorii viitorului": "15.11.2026", "asterra": "22.11.2026",
-        "acs herea fa": "29.11.2026", "acs super star junior 2020": "06.12.2026", "csa steaua": "13.12.2026"
-      }
-    };
+    const LOCAL_KEY = "champion_amfb_local_v4", REMOTE_KEY = "champion_amfb_remote_v4", USERS_KEY = "champion_amfb_users_v3", SESSION_KEY = "champion_amfb_session_v3", SCORES_KEY = "champion_amfb_scores_v2", DAILY_NOTIF_KEY = "champion_amfb_daily_18_v1", JSON_URL = "./matches.json", ADMIN_PASS = "zapakitat1", RETUR_START = new Date(2027, 2, 6, 9, 0, 0);
+    let authMode = "login", currentFilter = "ALL", statsFilter = "ALL", swRegistration = null;
 
     const getLocal = () => JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
     const setLocal = (r) => localStorage.setItem(LOCAL_KEY, JSON.stringify(r));
@@ -941,634 +481,275 @@
     const getScores = () => JSON.parse(localStorage.getItem(SCORES_KEY) || "{}");
     const setScores = (s) => localStorage.setItem(SCORES_KEY, JSON.stringify(s));
 
-    function validateAnyEmail(email) {
-      const clean = email.trim().toLowerCase();
-      if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(clean)) return "Introdu o adresa de email valida.";
-      const [localPart, domain] = clean.split("@");
-      const tld = domain.split(".").pop();
-      if (localPart.length < 2 || domain.length < 4 || tld.length < 2) return "Email incomplet.";
-      if (BLOCKED_LOCAL_PARTS.has(localPart)) return "Foloseste o adresa de email reala.";
-      return "";
-    }
-
-    async function hashPass(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    function showAuthMsg(text, isErr = true) {
-      const el = document.getElementById("authMsg");
-      el.textContent = text;
-      el.className = isErr ? "err" : "ok";
-      el.classList.remove("hidden");
-      if (isErr) {
-        const card = document.getElementById("authCard");
-        card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
-      }
-    }
-
-    function setAuthMode(mode) {
-      authMode = mode;
-      const modes = ["login", "signup", "admin"];
-      document.getElementById("modeThumb").style.transform = `translateX(${Math.max(0, modes.indexOf(mode)) * 100}%)`;
-      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
-      const isAdminMode = mode === "admin";
-      document.getElementById("userFields").classList.toggle("hidden", isAdminMode);
-      document.getElementById("nameField").classList.toggle("hidden", mode !== "signup");
-      document.getElementById("adminPassField").classList.toggle("hidden", !isAdminMode);
-      document.getElementById("authEmail").required = !isAdminMode;
-      document.getElementById("authPassword").required = !isAdminMode;
-      document.getElementById("authAdminPass").required = isAdminMode;
-      document.getElementById("authMsg").classList.add("hidden");
-      document.getElementById("authSubmit").textContent = isAdminMode ? "Intra Admin" : mode === "signup" ? "Creeaza cont" : "Log In";
-    }
-
-    function applySession() {
-      const s = getSession();
-      document.getElementById("authScreen").classList.toggle("hidden", Boolean(s));
-      document.getElementById("appShell").classList.toggle("hidden", !s);
-      if (!s) return;
-      const isAdmin = s.role === "admin";
-      const chip = document.getElementById("roleChip");
-      chip.textContent = isAdmin ? "ADMIN" : "BASIC";
-      chip.classList.toggle("basic", !isAdmin);
-      document.getElementById("adminAddQuickBtn").classList.toggle("hidden", !isAdmin);
-      document.getElementById("adminScoreQuickBtn").classList.toggle("hidden", !isAdmin);
-      if (!isAdmin && (!document.getElementById("viewAdminAdd").classList.contains("hidden") || !document.getElementById("viewAdminScore").classList.contains("hidden"))) {
-        switchView("viewHome");
-      }
-      document.getElementById("welcomeTitle").textContent = `${s.name || s.email}`;
-    }
-
-    function switchView(viewId) {
-      const s = getSession();
-      if ((viewId === "viewAdminAdd" || viewId === "viewAdminScore") && (!s || s.role !== "admin")) return;
-      document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === viewId));
-      ["viewHome", "viewMatches", "viewReturn", "viewStats", "viewAdminAdd", "viewAdminScore", "viewMore"].forEach((id) => {
-        const sec = document.getElementById(id);
-        const show = id === viewId;
-        sec.classList.toggle("hidden", !show);
-        if (show) { sec.style.animation = "none"; void sec.offsetWidth; sec.style.animation = "viewIn 0.36s var(--ease-ios) both"; }
-      });
-    }
-
-    function toRoDate(v) {
-      if (!v) return "";
-      const s = String(v).trim();
-      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (iso) return `${iso[3]}.${iso[2]}.${iso[1]}`;
-      const ro = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);
-      if (ro) return `${ro[1].padStart(2,"0")}.${ro[2].padStart(2,"0")}.${ro[3].length===2?"20"+ro[3]:ro[3]}`;
-      return "";
-    }
-
-    function toIsoSortKey(v) {
-      const ro = toRoDate(v);
-      if (!ro) return "9999-99-99";
-      const [d, m, y] = ro.split(".");
-      return `${y}-${m}-${d}`;
-    }
-
-    function parseRawTitle(r) {
-      if (r.opponent) return r.opponent;
-      if (Array.isArray(r.cols) && r.cols.length >= 3) return `${r.cols[1]} vs ${r.cols[2]}`;
-      if (r.raw) return String(r.raw).replace(/\s*\|\s*/g, " • ");
-      return "Meci AMFB";
-    }
-
-    function extractDateAndTime(r) {
-      const rawText = `${r.raw || ""} ${r.opponent || ""}`;
-      const cand = r.match_date || r.date_raw || r.date_iso || r.date ||
-        (rawText.match(/\b(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})\b/)?.[0] || "");
-      let dateRo = toRoDate(cand);
-      let usedFallback = false;
-      if (!dateRo && !r.pending_return) {
-        const map = FALLBACK_DATES[r.cat || "2015 S1"] || {};
-        const low = rawText.toLowerCase();
-        for (const [team, dt] of Object.entries(map)) {
-          if (low.includes(team)) { dateRo = dt; usedFallback = true; break; }
-        }
-      }
-      let timeStr = r.time || "";
-      if (!timeStr) {
-        const tm = rawText.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-        if (tm) timeStr = `${tm[1].padStart(2, "0")}:${tm[2]}`;
-      }
-      return { dateRo, sortKey: toIsoSortKey(dateRo), time: timeStr, usedFallback };
-    }
-
-    function buildMatchId(m) {
-      return `${m.cat}|${m.half || "Tur"}|${m.sortKey}|${m.opponent}|${m.time || ""}`;
-    }
-
-    function isAtcChampionMatch(r) {
-      const colsText = Array.isArray(r.cols) ? r.cols.join(" ") : "";
-      const text = `${r.raw || ""} ${r.opponent || ""} ${colsText}`.toLowerCase();
-      if (/\bnew\s+champion\b/.test(text) && !/\batc\s*champion\b/.test(text)) return false;
-      return /\batc\s*champion\b/.test(text);
-    }
+    async function hashPass(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2,"0")).join(""); }
+    function setAuthMode(m) { authMode = m; const idx = ["login","signup","admin"].indexOf(m); document.getElementById("modeThumb").style.transform = `translateX(${idx*100}%)`; document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === m)); document.getElementById("userFields").classList.toggle("hidden", m==="admin"); document.getElementById("nameField").classList.toggle("hidden", m!=="signup"); document.getElementById("adminPassField").classList.toggle("hidden", m!=="admin"); document.getElementById("authSubmit").textContent = m==="admin"?"Intra Admin":m==="signup"?"Creeaza cont":"Log In"; }
+    function applySession() { const s = getSession(); document.getElementById("authScreen").classList.toggle("hidden", Boolean(s)); document.getElementById("appShell").classList.toggle("hidden", !s); if (!s) return; const isAdmin = s.role === "admin"; document.getElementById("roleChip").textContent = isAdmin ? "ADMIN" : "BASIC"; document.getElementById("roleChip").classList.toggle("basic", !isAdmin); document.getElementById("adminAddQuickBtn").classList.toggle("hidden", !isAdmin); document.getElementById("adminScoreQuickBtn").classList.toggle("hidden", !isAdmin); document.getElementById("welcomeTitle").textContent = s.name || s.email; }
+    function switchView(id) { const s = getSession(); if ((id==="viewAdminAdd"||id==="viewAdminScore") && s?.role!=="admin") return; document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view===id)); ["viewHome","viewMatches","viewReturn","viewStats","viewAdminAdd","viewAdminScore","viewMore"].forEach(v => document.getElementById(v).classList.toggle("hidden", v!==id)); }
 
     function getAllMatches() {
-      const scores = getScores();
-      const byId = new Map();
-      const remoteObj = getRemote();
-      if (remoteObj && Array.isArray(remoteObj.matches)) {
-        for (const r of remoteObj.matches) {
-          const isPending = Boolean(r.pending_return);
-          if (!isPending && !isAtcChampionMatch(r)) continue;
-          const title = parseRawTitle(r);
-          const meta = extractDateAndTime(r);
-          const base = {
-            cat: r.cat || "2015 S1", half: r.half || (isPending ? "Retur" : "Tur"),
-            stage: r.stage || "", opponent: title, venue: r.venue || "Coresi",
-            pending_return: isPending, rawObj: r, ...meta, _src: "amfb.ro"
-          };
-          const id = r.id || buildMatchId(base);
-          const embeddedScore = r.score && typeof r.score === "object" ? r.score : null;
-          byId.set(id, { ...base, id, scoreData: scores[id] || embeddedScore || null });
-        }
-      }
-      getLocal().forEach((r, i) => {
-        const meta = extractDateAndTime(r);
-        const base = { ...r, ...meta, half: r.half || "Tur", _src: r._src || "manual", _idx: i };
-        const id = r.id || buildMatchId(base);
-        const embeddedScore = r.score && typeof r.score === "object" ? r.score : null;
-        if (!byId.has(id)) byId.set(id, { ...base, id, scoreData: scores[id] || embeddedScore || null });
-      });
-      return Array.from(byId.values());
+      const scores = getScores(), rem = getRemote(), list = [];
+      if (Array.isArray(rem?.matches)) rem.matches.forEach((r, i) => list.push({ id: r.id || `r-${i}`, cat: r.cat || "2015 S1", half: r.half || "Tur", opponent: r.opponent || r.raw || "Meci AMFB", venue: r.venue || "Coresi", dateRo: r.match_date || "", time: r.time || "", pending_return: Boolean(r.pending_return), scoreData: scores[r.id] || r.score || null }));
+      getLocal().forEach((r, i) => list.push({ ...r, id: r.id || `l-${i}`, scoreData: scores[r.id] || r.score || null }));
+      return list;
     }
-
-    function renderCard(r, prefix = "", idx = 0) {
-      const catClass = r.cat.startsWith("2014") ? "pill-2014" : "";
-      const delay = `style="animation-delay:${Math.min(idx * 38, 380)}ms"`;
-      if (r.pending_return) {
-        return `<div class="glass card pending-return card-stagger" ${delay}><div class="match-top"><div class="badges"><span class="pill ${catClass}">${r.cat}</span><span class="pill pill-half">Retur</span></div></div><div class="match-title">Retur neafisat inca!</div><div class="match-meta"><span>Baza: ${r.venue || "Coresi"}</span></div></div>`;
-      }
+    function renderCard(r, prefix = "") {
+      if (r.pending_return) return `<div class="glass card pending-return"><div class="match-title">Retur neafisat inca!</div><div class="match-meta"><span>Baza: ${r.venue || "Coresi"}</span></div></div>`;
       const sc = r.scoreData;
-      const scorersHtml = sc && sc.scorers && sc.scorers.length
-        ? `<div class="scorers-list">Marcatori: ${sc.scorers.map((x) => `${x.name}${x.min ? ` (${x.min})` : ""}`).join(", ")}</div>` : "";
-      const displayTitle = r._src === "manual" || !/\bvs\b/i.test(r.opponent) ? `ATC Champion vs ${r.opponent}` : r.opponent;
-      const dateLabel = r.dateRo ? `Data: ${r.dateRo}${r.usedFallback ? " (estimata)" : ""}` : "Data nepublicata pe AMFB";
-      return `<div class="glass card card-stagger" ${delay}><div class="match-top"><div class="badges">${prefix ? `<span class="pill pill-half">${prefix}</span>` : ""}<span class="pill ${catClass}">${r.cat}</span><span class="pill pill-half">${r.half || "Tur"}</span></div>${sc ? `<span class="score-badge">${sc.gf} - ${sc.ga}</span>` : ``}</div><div class="match-title">${displayTitle}</div><div class="match-meta"><span>${dateLabel}</span>${r.time ? `<span>Ora ${r.time}</span>` : ""}<span>Baza: ${r.venue || "Coresi"}</span></div>${scorersHtml}</div>`;
+      return `<div class="glass card"><div class="match-top"><div class="badges">${prefix?`<span class="pill pill-half">${prefix}</span>`:""}<span class="pill ${r.cat.startsWith("2014")?"pill-2014":""}">${r.cat}</span><span class="pill pill-half">${r.half||"Tur"}</span></div>${sc?`<span class="score-badge">${sc.gf} - ${sc.ga}</span>`:""}</div><div class="match-title">ATC Champion vs ${r.opponent}</div><div class="match-meta"><span>${r.dateRo||"Data nepublicata"}</span>${r.time?`<span>Ora ${r.time}</span>`:""}<span>Baza: ${r.venue||"Coresi"}</span></div></div>`;
     }
-
-    function setHtmlIfChanged(id, html) {
-      const el = document.getElementById(id);
-      if (el && el.innerHTML !== html) el.innerHTML = html;
-    }
-
     function renderStats() {
-      const matches = getAllMatches().filter((m) => !m.pending_return && m.scoreData);
-      const cats = statsFilter === "ALL" ? ["2015 S1", "2014 S1"] : [statsFilter];
-      setHtmlIfChanged("statsBody", cats.map((cat) => {
-        const list = matches.filter((m) => m.cat === cat);
-        let gd = 0, gp = 0, v = 0, e = 0, i = 0;
-        for (const m of list) {
-          const x = Number(m.scoreData.gf) || 0, y = Number(m.scoreData.ga) || 0;
-          gd += x; gp += y;
-          if (x > y) v++; else if (x === y) e++; else i++;
-        }
+      const matches = getAllMatches().filter(m => !m.pending_return && m.scoreData);
+      const cats = statsFilter === "ALL" ? ["2015 S1","2014 S1"] : [statsFilter];
+      document.getElementById("statsBody").innerHTML = cats.map(cat => {
+        const list = matches.filter(m => m.cat === cat);
+        let gd=0,gp=0,v=0,e=0,i=0;
+        for (const m of list) { const x=+m.scoreData.gf||0, y=+m.scoreData.ga||0; gd+=x; gp+=y; if(x>y)v++;else if(x===y)e++;else i++; }
         return `<tr><td><strong>${cat}</strong></td><td>${gd}</td><td>${gp}</td><td>${v}</td><td>${e}</td><td>${i}</td></tr>`;
-      }).join(""));
+      }).join("");
     }
-
-    function syncScoreFormState() {
-      const isNone = document.getElementById("scoreMatchSelect").value === "__NONE__";
-      document.getElementById("scoreInputsWrap").classList.toggle("hidden", isNone);
-      document.getElementById("scoreSubmitBtn").textContent = isNone ? "Anuleaza scorul selectat" : "Salveaza scorul si marcatorul";
-    }
-
     function populateScoreSelect() {
-      const sel = document.getElementById("scoreMatchSelect");
-      const prevVal = sel.value;
-      const matches = getAllMatches().filter((m) => !m.pending_return);
-      const html = `<option value="__NONE__">Niciun meci (anuleaza scorul)</option>` +
-        matches.map((m) => `<option value="${m.id}">${m.cat} • ${m.half} • ${m.opponent}${m.scoreData ? ` [${m.scoreData.gf}-${m.scoreData.ga}]` : ""}</option>`).join("");
-      if (sel.innerHTML !== html) sel.innerHTML = html;
-      if (prevVal && [...sel.options].some((o) => o.value === prevVal)) sel.value = prevVal;
-      syncScoreFormState();
+      const sel = document.getElementById("scoreMatchSelect"), ms = getAllMatches().filter(m => !m.pending_return);
+      sel.innerHTML = `<option value="__NONE__">Niciun meci</option>` + ms.map(m => `<option value="${m.id}">${m.cat} • ${m.opponent}</option>`).join("");
     }
-
     function render() {
-      const all = getAllMatches();
-      const tur = all.filter((m) => !m.pending_return && m.half !== "Retur")
-        .sort((a, b) => `${a.sortKey} ${a.time||""}`.localeCompare(`${b.sortKey} ${b.time||""}`));
-      const todayIso = new Date().toISOString().slice(0, 10);
-      const nextCards = ["2015 S1", "2014 S1"].map((cat, idx) => {
-        const list = tur.filter((m) => m.cat === cat);
-        const nxt = list.find((m) => m.sortKey >= todayIso) || list[list.length - 1];
-        return nxt ? renderCard(nxt, `Urmatorul ${cat}`, idx) : "";
-      }).filter(Boolean);
-      setHtmlIfChanged("nextMatchBox", nextCards.join(""));
-
-      const filteredTur = tur.filter((m) => currentFilter === "ALL" || m.cat === currentFilter);
-      setHtmlIfChanged("matchList", filteredTur.length ? filteredTur.map((m, idx) => renderCard(m, "", idx)).join("") : `<div class="glass card muted">Niciun meci.</div>`);
-
-      const ret = all.filter((m) => (m.pending_return || m.half === "Retur") && (currentFilter === "ALL" || m.cat === currentFilter));
-      setHtmlIfChanged("returnList", ret.length ? ret.map((m, idx) => renderCard(m, "", idx)).join("") : `<div class="glass card pending-return"><div class="match-title">Retur neafisat inca!</div></div>`);
-
-      const remoteObj = getRemote();
-      const dot = document.getElementById("statusDot");
-      const info = document.getElementById("syncInfo");
-      if (remoteObj && remoteObj.updated_at) {
-        dot.classList.add("ok");
-        if (!info.dataset.manualStatus) info.textContent = "Actualizat: " + new Date(remoteObj.updated_at).toLocaleString("ro-RO");
-      }
-      renderStats();
-      populateScoreSelect();
+      const all = getAllMatches(), tur = all.filter(m => !m.pending_return && m.half !== "Retur");
+      document.getElementById("nextMatchBox").innerHTML = ["2015 S1","2014 S1"].map(c => tur.find(m => m.cat===c) ? renderCard(tur.find(m => m.cat===c), `Urmatorul ${c}`) : "").join("");
+      document.getElementById("matchList").innerHTML = tur.filter(m => currentFilter==="ALL"||m.cat===currentFilter).map(m => renderCard(m)).join("") || `<div class="glass card muted">Niciun meci.</div>`;
+      document.getElementById("returnList").innerHTML = all.filter(m => m.pending_return || m.half==="Retur").map(m => renderCard(m)).join("") || `<div class="glass card pending-return"><div class="match-title">Retur neafisat inca!</div></div>`;
+      renderStats(); populateScoreSelect();
     }
-
     function updateCountdown() {
-      const diff = Math.max(0, RETUR_START.getTime() - Date.now());
-      const totalSecs = Math.floor(diff / 1000);
-      const months = Math.floor(totalSecs / (30 * 86400));
-      const rem = totalSecs % (30 * 86400);
-      document.getElementById("cdMonths").textContent = months;
-      document.getElementById("cdDays").textContent = Math.floor(rem / 86400);
-      document.getElementById("cdHours").textContent = String(Math.floor((rem % 86400) / 3600)).padStart(2, "0");
-      document.getElementById("cdMins").textContent = String(Math.floor((rem % 3600) / 60)).padStart(2, "0");
-      document.getElementById("cdSecs").textContent = String(rem % 60).padStart(2, "0");
+      const d = Math.max(0, RETUR_START - Date.now()), s = Math.floor(d/1000);
+      document.getElementById("cdMonths").textContent = Math.floor(s/(30*86400));
+      document.getElementById("cdDays").textContent = Math.floor((s%(30*86400))/86400);
+      document.getElementById("cdHours").textContent = String(Math.floor((s%86400)/3600)).padStart(2,"0");
+      document.getElementById("cdMins").textContent = String(Math.floor((s%3600)/60)).padStart(2,"0");
+      document.getElementById("cdSecs").textContent = String(s%60).padStart(2,"0");
     }
 
-    async function showMatchNotification(title, body) {
-      if (!("Notification" in window) || Notification.permission !== "granted") return;
-      try {
-        const reg = swRegistration || (await navigator.serviceWorker?.getRegistration?.());
-        if (reg && reg.showNotification) { await reg.showNotification(title, { body, icon: "./icon.svg" }); return; }
-      } catch (_) {}
-      try { new Notification(title, { body, icon: "./icon.svg" }); } catch (_) {}
-    }
-
-    async function triggerDaily18Notification(forceTest = false) {
-      if (!("Notification" in window) || Notification.permission !== "granted") return;
-      const now = new Date();
-      const todayIso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-      if (!forceTest && localStorage.getItem(DAILY_NOTIF_KEY) === todayIso) return;
-      const t = new Date(); t.setDate(t.getDate() + 1);
-      const tomIso = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
-      const tomMatches = getAllMatches().filter((m) => !m.pending_return && m.sortKey === tomIso);
-      if (tomMatches.length) {
-        for (const m of tomMatches) await showMatchNotification(`ATC Champion • ${m.cat}`, `maine ai meci cu ${m.opponent}, ${m.time || "ora nepublicata"}, ${m.dateRo || toRoDate(tomIso)}, si baza ''${m.venue || "Coresi"}''`);
-      } else {
-        await showMatchNotification("ATC Champion • 18:00", `Verificare zilnica (${toRoDate(todayIso)}): nu ai meci maine.`);
-      }
-      if (!forceTest) localStorage.setItem(DAILY_NOTIF_KEY, todayIso);
-    }
-
-    function exportMatchesJson() {
-      const remoteObj = getRemote(), scores = getScores();
-      const baseMatches = (remoteObj && Array.isArray(remoteObj.matches)) ? remoteObj.matches : [];
-      const exported = baseMatches.map((r) => {
-        const title = parseRawTitle(r);
-        const id = r.id || buildMatchId({ ...r, opponent: title, ...extractDateAndTime(r) });
-        const sc = scores[id] || r.score || null;
-        return sc ? { ...r, score: sc } : r;
-      });
-      const localManual = getLocal().map((m) => ({
-        id: m.id, cat: m.cat, half: m.half || "Tur", match_date: m.date || m.match_date || "",
-        time: m.time || "", opponent: m.opponent || "", venue: m.venue || "Coresi",
-        pending_return: Boolean(m.pending_return), score: scores[m.id] || m.score || { gf: 0, ga: 0, scorers: [] }
-      }));
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify({ updated_at: new Date().toISOString(), matches: [...exported, ...localManual] }, null, 2)], { type: "application/json" }));
-      a.download = "matches.json"; document.body.appendChild(a); a.click(); a.remove();
-    }
-
-    async function syncFromServer(manual = false) {
-      const btn = document.getElementById("syncBtn"), info = document.getElementById("syncInfo"), dot = document.getElementById("statusDot");
-      btn.disabled = true; btn.textContent = "Actualizez...";
-      try {
-        const res = await fetch(`${JSON_URL}?cb=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        setRemote(data);
-        if (Array.isArray(data.matches)) {
-          const nextScores = { ...getScores() };
-          for (const r of data.matches) {
-            const title = parseRawTitle(r);
-            const id = r.id || buildMatchId({ ...r, opponent: title, ...extractDateAndTime(r) });
-            if (r.score && typeof r.score === "object") nextScores[id] = { gf: Number(r.score.gf ?? 0), ga: Number(r.score.ga ?? 0), scorers: Array.isArray(r.score.scorers) ? r.score.scorers : [] };
-          }
-          setScores(nextScores);
-        }
-        dot.classList.add("ok"); info.dataset.manualStatus = "1";
-        info.textContent = "Actualizat la " + new Date().toLocaleTimeString("ro-RO");
-        render();
-        if (manual && swRegistration) await swRegistration.update();
-      } catch (e) {
-        info.dataset.manualStatus = "1"; info.textContent = "Mod local (date indisponibile)"; render();
-      } finally {
-        btn.disabled = false; btn.textContent = "Actualizeaza";
-      }
-    }
-
-    /* BUBBLE PHYSICS + REALISM SYNC */
+    /* SMOOTH LIQUID BUBBLE WITH EXACT HITBOX */
     const navEl = document.getElementById("bottomNav");
     const bubbleEl = document.getElementById("navBubble");
     const navItems = [...navEl.querySelectorAll(".nav-item")];
-    let bubbleWidth = 112;
-    let bubbleDragging = false, bubbleRaf = 0, pendingBubbleX = 0;
-    let lastPointerX = 0, lastPointerTime = 0, velX = 0;
-    let settleTimer = 0, hideBubbleTimer = 0;
-    const REFRACT_STEPS = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
-    function getBubbleWidthForNav() {
+    let bubbleWidth = 96;
+    let dragging = false;
+    let targetX = 4, currentX = 4;
+    let targetSX = 1, currentSX = 1;
+    let targetSY = 1, currentSY = 1;
+    let targetSkew = 0, currentSkew = 0;
+    let lastX = 0, lastT = 0, velX = 0;
+    let hideTimer = 0, rafId = 0;
+
+    function computeBubbleMetrics() {
       const navRect = navEl.getBoundingClientRect();
-      const cellW = navRect.width / Math.max(1, navItems.length);
-      return Math.max(92, Math.min(132, cellW * 1.15));
+      const firstBtn = navItems[0]?.getBoundingClientRect();
+      const cellW = firstBtn ? firstBtn.width : (navRect.width / Math.max(1, navItems.length));
+      const w = Math.max(64, Math.min(cellW - 4, 118));
+      const minX = 4;
+      const maxX = Math.max(minX, navRect.width - w - 4);
+      return { navWidth: navRect.width, width: w, minX, maxX };
     }
 
-    function setBubbleState(x, sx, sy, skewDeg = 0) {
-      bubbleEl.style.setProperty("--bubble-x", `${x}px`);
-      bubbleEl.style.setProperty("--bubble-scale-x", String(sx));
-      bubbleEl.style.setProperty("--bubble-scale-y", String(sy));
-      bubbleEl.style.setProperty("--bubble-skew", `${skewDeg}deg`);
+    function clampX(x, m) {
+      return Math.max(m.minX, Math.min(m.maxX, x));
     }
 
-    function applyBubblePhysicsClasses(speedPx, dx) {
-      bubbleEl.classList.remove(
-        "ca-high-velocity", "ca-low-velocity", "ca-shift-left", "ca-shift-right",
-        "zone-0", "zone-1", "zone-2", "zone-3", "zone-4",
-        ...REFRACT_STEPS.map((n) => `refract-${String(n).padStart(2, "0")}`)
-      );
-      const norm = Math.min(1, speedPx / 24);
-      const step = REFRACT_STEPS[Math.min(REFRACT_STEPS.length - 1, Math.round(norm * (REFRACT_STEPS.length - 1)))];
-      bubbleEl.classList.add(`refract-${String(step).padStart(2, "0")}`);
-      bubbleEl.classList.add(speedPx > 10 ? "ca-high-velocity" : "ca-low-velocity");
-      if (dx < -4) bubbleEl.classList.add("ca-shift-left");
-      else if (dx > 4) bubbleEl.classList.add("ca-shift-right");
-      const navW = Math.max(1, navEl.getBoundingClientRect().width);
-      const zone = Math.max(0, Math.min(4, Math.floor(((pendingBubbleX + bubbleWidth / 2) / navW) * 5)));
-      bubbleEl.classList.add(`zone-${zone}`);
-    }
-
-    function highlightButtonsUnderBubble(bubbleLeftPx, widthPx) {
+    function highlightButtonsUnderBubble(x, w) {
       const navRect = navEl.getBoundingClientRect();
-      const bubbleCenter = bubbleLeftPx + widthPx / 2;
-      const bubbleHalf = widthPx * 0.5;
-
+      const center = x + w * 0.5;
+      const half = w * 0.52;
       navItems.forEach((btn) => {
         const r = btn.getBoundingClientRect();
-        const btnCenter = r.left - navRect.left + r.width / 2;
-        const delta = bubbleCenter - btnCenter;
-        const inside = Math.abs(delta) <= bubbleHalf;
-        const pull = inside ? Math.max(-6, Math.min(6, delta * 0.18)) : 0;
-
+        const btnCenter = (r.left - navRect.left) + r.width * 0.5;
+        const delta = center - btnCenter;
+        const inside = Math.abs(delta) <= half;
         btn.classList.toggle("in-bubble", inside);
         const svg = btn.querySelector(".nav-icon svg");
         if (svg) {
+          const pull = inside ? Math.max(-4, Math.min(4, delta * 0.14)) : 0;
           svg.style.transform = inside
-            ? `translate3d(${pull.toFixed(1)}px, -1px, 0) scale(${bubbleDragging ? 1.18 : 1.08})`
+            ? `translate3d(${pull.toFixed(1)}px, -0.5px, 0) scale(${dragging ? 1.12 : 1.05})`
             : "";
         }
       });
     }
 
-    function clearBubbleHighlight() {
-      navItems.forEach((btn) => {
-        btn.classList.remove("in-bubble");
-        const svg = btn.querySelector(".nav-icon svg");
-        if (svg) svg.style.transform = "";
-      });
+    function tickBubble() {
+      const lerpPos = dragging ? 0.34 : 0.22;
+      const lerpShape = dragging ? 0.24 : 0.18;
+
+      currentX += (targetX - currentX) * lerpPos;
+      currentSX += (targetSX - currentSX) * lerpShape;
+      currentSY += (targetSY - currentSY) * lerpShape;
+      currentSkew += (targetSkew - currentSkew) * lerpShape;
+
+      bubbleEl.style.setProperty("--bubble-x", `${currentX.toFixed(2)}px`);
+      bubbleEl.style.setProperty("--bubble-scale-x", currentSX.toFixed(3));
+      bubbleEl.style.setProperty("--bubble-scale-y", currentSY.toFixed(3));
+      bubbleEl.style.setProperty("--bubble-skew", `${currentSkew.toFixed(2)}deg`);
+
+      highlightButtonsUnderBubble(currentX, bubbleWidth);
+
+      const stillMoving =
+        Math.abs(targetX - currentX) > 0.15 ||
+        Math.abs(targetSX - currentSX) > 0.005 ||
+        Math.abs(targetSY - currentSY) > 0.005 ||
+        Math.abs(targetSkew - currentSkew) > 0.05;
+
+      if (dragging || stillMoving) {
+        rafId = requestAnimationFrame(tickBubble);
+      } else {
+        rafId = 0;
+      }
     }
 
-    function getItemCenterX(idx) {
-      const target = navItems[Math.max(0, Math.min(navItems.length - 1, idx))];
-      const navRect = navEl.getBoundingClientRect();
-      const btnRect = target.getBoundingClientRect();
-      return (btnRect.left - navRect.left) + btnRect.width / 2;
+    function ensureRaf() {
+      if (!rafId) rafId = requestAnimationFrame(tickBubble);
     }
 
-    function showAndSettleToIndex(idx) {
-      clearTimeout(hideBubbleTimer);
-      clearTimeout(settleTimer);
-      bubbleWidth = getBubbleWidthForNav();
+    function snapBubbleToIndex(idx) {
+      clearTimeout(hideTimer);
+      const m = computeBubbleMetrics();
+      bubbleWidth = m.width;
       bubbleEl.style.width = `${bubbleWidth}px`;
 
-      const safeIdx = Math.max(0, Math.min(navItems.length - 1, idx));
-      const centerX = getItemCenterX(safeIdx);
-      const x = centerX - bubbleWidth / 2;
-      pendingBubbleX = x;
+      const navRect = navEl.getBoundingClientRect();
+      const btn = navItems[Math.max(0, Math.min(navItems.length - 1, idx))];
+      const r = btn.getBoundingClientRect();
+      const btnCenter = (r.left - navRect.left) + r.width * 0.5;
+      targetX = clampX(btnCenter - bubbleWidth * 0.5, m);
 
-      bubbleEl.classList.remove("is-dragging", "state-drag", "ca-shift-left", "ca-shift-right");
-      bubbleEl.classList.add("is-visible", "state-settle", "anim-snap", "ca-neutral");
-      setBubbleState(x, 1.08, 1.03, 0);
-      highlightButtonsUnderBubble(x, bubbleWidth);
+      targetSX = 1.03;
+      targetSY = 0.98;
+      targetSkew = 0;
+      bubbleEl.classList.remove("ca-shift-left", "ca-shift-right");
+      bubbleEl.classList.add("is-visible");
+      ensureRaf();
 
-      settleTimer = setTimeout(() => {
-        bubbleEl.classList.remove("anim-snap");
-        setBubbleState(x, 1.0, 0.99, 0);
-      }, 140);
+      setTimeout(() => {
+        if (!dragging) {
+          targetSX = 1;
+          targetSY = 1;
+          ensureRaf();
+        }
+      }, 120);
 
-      hideBubbleTimer = setTimeout(() => {
-        bubbleEl.classList.remove("is-visible", "state-settle");
-        setBubbleState(x, 0.9, 0.88, 0);
-        clearBubbleHighlight();
-      }, 300);
+      hideTimer = setTimeout(() => {
+        if (!dragging) {
+          bubbleEl.classList.remove("is-visible");
+          navItems.forEach((b) => {
+            b.classList.remove("in-bubble");
+            const svg = b.querySelector(".nav-icon svg");
+            if (svg) svg.style.transform = "";
+          });
+        }
+      }, 340);
     }
 
     navEl.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
-      clearTimeout(hideBubbleTimer);
-      clearTimeout(settleTimer);
-      bubbleDragging = true;
-      bubbleWidth = getBubbleWidthForNav();
+      clearTimeout(hideTimer);
+      dragging = true;
+      const m = computeBubbleMetrics();
+      bubbleWidth = m.width;
       bubbleEl.style.width = `${bubbleWidth}px`;
 
-      lastPointerX = e.clientX;
-      lastPointerTime = performance.now();
+      const navRect = navEl.getBoundingClientRect();
+      const localX = e.clientX - navRect.left;
+      targetX = clampX(localX - bubbleWidth * 0.5, m);
+      currentX = targetX;
+      lastX = e.clientX;
+      lastT = performance.now();
       velX = 0;
-      const rect = navEl.getBoundingClientRect();
-      const localX = e.clientX - rect.left;
-      pendingBubbleX = Math.max(-10, Math.min(rect.width - bubbleWidth + 10, localX - bubbleWidth / 2));
 
-      bubbleEl.classList.remove("state-idle", "state-settle");
-      bubbleEl.classList.add("is-visible", "is-dragging", "state-drag");
-      applyBubblePhysicsClasses(6, 0);
-      highlightButtonsUnderBubble(pendingBubbleX, bubbleWidth);
-      setBubbleState(pendingBubbleX, 1.1, 1.03, 0);
+      targetSX = 1.06;
+      targetSY = 0.95;
+      targetSkew = 0;
+      bubbleEl.classList.add("is-visible");
+      ensureRaf();
     });
 
     window.addEventListener("pointermove", (e) => {
-      if (!bubbleDragging) return;
+      if (!dragging) return;
       const now = performance.now();
-      const dt = Math.max(8, now - lastPointerTime);
-      const dx = e.clientX - lastPointerX;
+      const dt = Math.max(8, now - lastT);
+      const dx = e.clientX - lastX;
       velX = (dx / dt) * 16;
-      lastPointerX = e.clientX;
-      lastPointerTime = now;
+      lastX = e.clientX;
+      lastT = now;
 
-      const speed = Math.min(1.6, Math.abs(velX) / 13);
-      const sx = 1.1 + speed * 0.34;
-      const sy = Math.max(0.9, 1.03 - speed * 0.1);
-      const skew = Math.max(-5, Math.min(5, -velX * 0.2));
+      const m = computeBubbleMetrics();
+      bubbleWidth = m.width;
+      bubbleEl.style.width = `${bubbleWidth}px`;
 
-      const rect = navEl.getBoundingClientRect();
-      const localX = e.clientX - rect.left;
-      pendingBubbleX = Math.max(-10, Math.min(rect.width - bubbleWidth + 10, localX - bubbleWidth / 2));
+      const navRect = navEl.getBoundingClientRect();
+      const localX = e.clientX - navRect.left;
+      targetX = clampX(localX - bubbleWidth * 0.5, m);
 
-      if (bubbleRaf) return;
-      bubbleRaf = requestAnimationFrame(() => {
-        bubbleRaf = 0;
-        applyBubblePhysicsClasses(Math.abs(velX), dx);
-        highlightButtonsUnderBubble(pendingBubbleX, bubbleWidth);
-        setBubbleState(pendingBubbleX, sx, sy, skew);
-      });
+      const speed = Math.min(1, Math.abs(velX) / 18);
+      targetSX = 1 + speed * 0.16;
+      targetSY = 1 - speed * 0.06;
+      targetSkew = Math.max(-3.5, Math.min(3.5, -velX * 0.14));
+
+      bubbleEl.classList.toggle("ca-shift-left", dx < -2.5);
+      bubbleEl.classList.toggle("ca-shift-right", dx > 2.5);
+      ensureRaf();
     }, { passive: true });
 
-    function finishBubbleGesture() {
-      if (!bubbleDragging) return;
-      bubbleDragging = false;
-      const rect = navEl.getBoundingClientRect();
-      const bubbleCenter = pendingBubbleX + bubbleWidth / 2;
-      let idx = 0;
-      let bestDist = Infinity;
+    function finishDrag() {
+      if (!dragging) return;
+      dragging = false;
+      const navRect = navEl.getBoundingClientRect();
+      const center = currentX + bubbleWidth * 0.5;
+      let idx = 0, best = Infinity;
       navItems.forEach((btn, i) => {
         const r = btn.getBoundingClientRect();
-        const btnCenter = r.left - rect.left + r.width / 2;
-        const d = Math.abs(btnCenter - bubbleCenter);
-        if (d < bestDist) { bestDist = d; idx = i; }
+        const btnCenter = (r.left - navRect.left) + r.width * 0.5;
+        const d = Math.abs(btnCenter - center);
+        if (d < best) { best = d; idx = i; }
       });
       navItems[idx]?.click();
-      requestAnimationFrame(() => showAndSettleToIndex(idx));
+      snapBubbleToIndex(idx);
     }
 
-    window.addEventListener("pointerup", finishBubbleGesture);
-    window.addEventListener("pointercancel", finishBubbleGesture);
+    window.addEventListener("pointerup", finishDrag);
+    window.addEventListener("pointercancel", finishDrag);
+    window.addEventListener("resize", () => {
+      const activeIdx = Math.max(0, navItems.findIndex((b) => b.classList.contains("active")));
+      const m = computeBubbleMetrics();
+      bubbleWidth = m.width;
+      bubbleEl.style.width = `${bubbleWidth}px`;
+      targetX = clampX(targetX, m);
+      currentX = targetX;
+      if (bubbleEl.classList.contains("is-visible")) snapBubbleToIndex(activeIdx);
+    });
 
-    document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setAuthMode(b.dataset.mode)));
+    document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => setAuthMode(b.dataset.mode)));
     document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (authMode === "admin") {
-        if (document.getElementById("authAdminPass").value !== ADMIN_PASS) return showAuthMsg("Parola Admins este gresita.");
-        setSession({ email: "admin@club", name: "Admin", role: "admin" }); applySession(); render(); return;
-      }
-      const email = document.getElementById("authEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("authPassword").value;
-      const name = document.getElementById("authName").value.trim();
-      const err = validateAnyEmail(email);
-      if (err) return showAuthMsg(err);
-      if (pass.length < 6) return showAuthMsg("Parola trebuie sa aiba minim 6 caractere.");
-      const users = getUsers(), passHash = await hashPass(pass);
-      if (authMode === "signup") {
-        if (users[email]) return showAuthMsg("Contul exista deja.");
-        users[email] = { name: name || email.split("@")[0], passHash };
-        setUsers(users); setSession({ email, name: users[email].name, role: "basic" }); applySession(); render(); return;
-      }
-      const acc = users[email];
-      if (!acc) return showAuthMsg("Nu exista cont cu acest email. Fa Sign Up.");
-      if (acc.passHash !== passHash) return showAuthMsg("Parola contului este gresita.");
-      setSession({ email, name: acc.name, role: "basic" }); applySession(); render();
+      if (authMode === "admin") { if (document.getElementById("authAdminPass").value !== ADMIN_PASS) return; setSession({ email:"admin@club", name:"Admin", role:"admin" }); applySession(); render(); return; }
+      const email = document.getElementById("authEmail").value.trim().toLowerCase(), pass = document.getElementById("authPassword").value, users = getUsers(), hash = await hashPass(pass);
+      if (authMode === "signup") { users[email] = { name: document.getElementById("authName").value.trim() || email.split("@")[0], passHash: hash }; setUsers(users); }
+      else if (!users[email] || users[email].passHash !== hash) return;
+      setSession({ email, name: users[email].name, role:"basic" }); applySession(); render();
     });
-
-    document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
       switchView(b.dataset.view);
-      if (b.closest("#bottomNav")) {
-        const idx = navItems.indexOf(b);
-        if (idx >= 0) requestAnimationFrame(() => showAndSettleToIndex(idx));
-      }
+      const i = navItems.indexOf(b);
+      if (i >= 0) requestAnimationFrame(() => snapBubbleToIndex(i));
     }));
-
-    const tabOrder = ["ALL", "2015 S1", "2014 S1"];
-    document.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
-      document.querySelectorAll("[data-cat]").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active"); currentFilter = b.dataset.cat;
-      document.getElementById("tabThumb").style.transform = `translateX(${Math.max(0, tabOrder.indexOf(currentFilter)) * 100}%)`;
-      render();
-    }));
-    document.querySelectorAll("[data-stats-cat]").forEach((b) => b.addEventListener("click", () => {
-      document.querySelectorAll("[data-stats-cat]").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active"); statsFilter = b.dataset.statsCat;
-      document.getElementById("statsThumb").style.transform = `translateX(${Math.max(0, tabOrder.indexOf(statsFilter)) * 100}%)`;
-      renderStats();
-    }));
-
-    document.getElementById("scoreMatchSelect").addEventListener("change", syncScoreFormState);
-    document.getElementById("addForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (getSession()?.role !== "admin") return;
-      const rawMatch = { cat: document.getElementById("cat").value, half: document.getElementById("half").value, date: document.getElementById("date").value, time: document.getElementById("time").value, opponent: document.getElementById("opponent").value.trim(), venue: document.getElementById("venue").value.trim() || "Coresi", _src: "manual" };
-      const id = buildMatchId({ ...rawMatch, ...extractDateAndTime(rawMatch) });
-      const rows = getLocal(); rows.push({ ...rawMatch, id, match_date: rawMatch.date || null, pending_return: false }); setLocal(rows);
-      e.target.reset(); document.getElementById("venue").value = "Coresi"; switchView("viewMatches"); render();
-    });
-    document.getElementById("importBtn").addEventListener("click", () => {
-      if (getSession()?.role !== "admin") return;
-      const lines = document.getElementById("bulkInput").value.split("\n").map((l) => l.trim()).filter(Boolean);
-      const rows = getLocal();
-      for (const l of lines) {
-        const [cat, date, time, opponent, venue] = l.split("|").map((s) => (s || "").trim());
-        if (cat && date && time && opponent) {
-          const rawMatch = { cat, half: "Retur", date, time, opponent, venue: venue || "Coresi", _src: "manual" };
-          rows.push({ ...rawMatch, id: buildMatchId({ ...rawMatch, ...extractDateAndTime(rawMatch) }), match_date: date || null, pending_return: false });
-        }
-      }
-      setLocal(rows); document.getElementById("bulkInput").value = ""; switchView("viewReturn"); render();
-    });
-    document.getElementById("scoreForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (getSession()?.role !== "admin") return;
-      const id = document.getElementById("scoreMatchSelect").value, scores = getScores();
-      if (id === "__NONE__") {
-        const currentIds = new Set(getAllMatches().map((m) => m.id));
-        for (const k of Object.keys(scores)) if (currentIds.has(k)) delete scores[k];
-        setScores(scores); render(); return;
-      }
-      const gf = Number(document.getElementById("goalsFor").value) || 0, ga = Number(document.getElementById("goalsAgainst").value) || 0;
-      const scorerName = document.getElementById("scorerName").value.trim(), scorerMin = document.getElementById("scorerMin").value.trim();
-      const scorers = [...((scores[id]?.scorers) || [])];
-      if (scorerName) scorers.push({ name: scorerName, min: scorerMin });
-      scores[id] = { gf, ga, scorers }; setScores(scores);
-      document.getElementById("scorerName").value = ""; document.getElementById("scorerMin").value = "";
-      switchView("viewStats"); render();
-    });
-
-    document.querySelectorAll("[data-export-json]").forEach((btn) => btn.addEventListener("click", exportMatchesJson));
-    document.getElementById("importJsonFile").addEventListener("change", (e) => {
-      const file = e.target.files?.[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || "{}"));
-          setRemote({ updated_at: parsed.updated_at || new Date().toISOString(), matches: Array.isArray(parsed) ? parsed : (parsed.matches || []) });
-          render(); alert("Fișier JSON importat local!");
-        } catch { alert("Fișier JSON invalid."); }
-      };
-      reader.readAsText(file);
-    });
-    document.getElementById("enableNotifBtn").addEventListener("click", async () => {
-      if (!("Notification" in window)) return alert("Browserul nu suporta notificari.");
-      const perm = await Notification.requestPermission();
-      document.getElementById("notifStatus").textContent = "Notificari zilnice 18:00: " + perm;
-      if (perm === "granted") await triggerDaily18Notification(true);
-    });
-    document.getElementById("copyWa").addEventListener("click", () => {
-      const lines = getAllMatches().filter((m) => !m.pending_return).map((m) => `- ${m.cat} | ${m.half} | ${m.dateRo || ""} ${m.time || ""} - ${m.opponent}${m.scoreData ? ` [${m.scoreData.gf}-${m.scoreData.ga}]` : ""} (${m.venue || "Coresi"})`);
-      navigator.clipboard.writeText("Program ATC Champion:\n" + lines.join("\n")).then(() => alert("Copiat!"));
-    });
-    document.getElementById("exportIcs").addEventListener("click", () => {
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART:20270305T090000","RRULE:FREQ=WEEKLY;BYDAY=FR","SUMMARY:Verifica meciurile ATC Champion","END:VEVENT","END:VCALENDAR"].join("\r\n");
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" })); a.download = "champion-amfb-vineri.ics"; a.click();
-    });
-    document.getElementById("resetCacheBtn").addEventListener("click", async () => {
-      ["champion_amfb_remote_v2", "champion_amfb_remote_v3", REMOTE_KEY, SCORES_KEY].forEach((k) => localStorage.removeItem(k));
-      if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
-      if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); }
-      location.replace(location.pathname + "?v=34");
-    });
+    document.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("[data-cat]").forEach(x => x.classList.remove("active")); b.classList.add("active"); currentFilter = b.dataset.cat; document.getElementById("tabThumb").style.transform = `translateX(${["ALL","2015 S1","2014 S1"].indexOf(currentFilter)*100}%)`; render(); }));
+    document.querySelectorAll("[data-stats-cat]").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("[data-stats-cat]").forEach(x => x.classList.remove("active")); b.classList.add("active"); statsFilter = b.dataset.statsCat; document.getElementById("statsThumb").style.transform = `translateX(${["ALL","2015 S1","2014 S1"].indexOf(statsFilter)*100}%)`; renderStats(); }));
+    document.getElementById("addForm").addEventListener("submit", (e) => { e.preventDefault(); if (getSession()?.role !== "admin") return; const rows = getLocal(); rows.push({ id: `m-${Date.now()}`, cat: cat.value, half: half.value, dateRo: date.value, time: time.value, opponent: opponent.value.trim(), venue: venue.value.trim() || "Coresi" }); setLocal(rows); e.target.reset(); switchView("viewMatches"); render(); });
+    document.getElementById("scoreForm").addEventListener("submit", (e) => { e.preventDefault(); if (getSession()?.role !== "admin") return; const id = scoreMatchSelect.value; if (id === "__NONE__") return; const sc = getScores(); sc[id] = { gf: +goalsFor.value || 0, ga: +goalsAgainst.value || 0, scorers: [] }; setScores(sc); switchView("viewStats"); render(); });
+    document.getElementById("syncBtn").addEventListener("click", async () => { try { const r = await fetch(`${JSON_URL}?cb=${Date.now()}`, { cache:"no-store" }); if (r.ok) { setRemote(await r.json()); document.getElementById("statusDot").classList.add("ok"); render(); } } catch {} });
     document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
     document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); applySession(); });
-    document.getElementById("syncBtn").addEventListener("click", () => syncFromServer(true));
+    document.getElementById("resetCacheBtn").addEventListener("click", () => location.replace(`${location.pathname}?v=35`));
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").then(r => swRegistration = r).catch(() => {});
 
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").then((r) => { swRegistration = r; }).catch(() => {});
-
-    setAuthMode("login");
-    applySession();
-    render();
-    syncFromServer(false);
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-    setInterval(() => { const n = new Date(); if (n.getHours() === 18 && n.getMinutes() === 0) triggerDaily18Notification(false); }, 30000);
+    setAuthMode("login"); applySession(); render(); updateCountdown(); setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
