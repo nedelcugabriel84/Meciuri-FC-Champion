@@ -150,6 +150,10 @@
       0% { transform: translateX(-140%) skewX(-18deg); }
       100% { transform: translateX(280%) skewX(-18deg); }
     }
+    @keyframes waterRipple {
+      0%, 100% { transform: scale(1) translateY(0); opacity: 0.72; }
+      50% { transform: scale(1.04) translateY(-1px); opacity: 0.96; }
+    }
 
     .view-section:not(.hidden) { animation: viewIn 0.36s var(--ease-ios) both; }
     .shake { animation: shake 0.34s var(--ease-ios); }
@@ -411,7 +415,7 @@
     }
     .links a:active { transform: scale(0.96); }
 
-    /* LIQUID GLASS LENS DOCK */
+    /* LIQUID GLASS WATER PILL DOCK (App Store style) */
     .bottom-nav {
       position: fixed;
       bottom: 16px;
@@ -427,33 +431,33 @@
       padding: 6px;
       overflow: visible;
       background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.08) 55%, rgba(14, 165, 233, 0.10));
-      backdrop-filter: blur(28px) saturate(210%);
-      -webkit-backdrop-filter: blur(28px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.36);
+        linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08) 55%, rgba(56, 189, 248, 0.12));
+      backdrop-filter: blur(30px) saturate(220%);
+      -webkit-backdrop-filter: blur(30px) saturate(220%);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.64),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
-        inset 0 -1.5px 0 rgba(56, 189, 248, 0.28);
+        0 20px 52px rgba(0, 0, 0, 0.66),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
+        inset 0 -1.5px 0 rgba(56, 189, 248, 0.34);
       touch-action: none;
     }
     .bottom-nav::before {
       border-radius: 999px;
-      opacity: 0.45;
+      opacity: 0.42;
     }
 
     .nav-bubble {
       position: absolute;
-      top: -10px;
-      bottom: -10px;
+      top: -11px;
+      bottom: -11px;
       left: 0;
-      width: 96px;
+      width: 138px;
       border-radius: 999px;
       pointer-events: none;
       z-index: 2;
       opacity: 0;
       --bubble-x: 6px;
-      --bubble-scale-x: 0.92;
+      --bubble-scale-x: 0.94;
       --bubble-scale-y: 0.92;
       --bubble-skew: 0deg;
       transform:
@@ -462,18 +466,22 @@
         skewX(var(--bubble-skew));
       transform-origin: center center;
       background:
-        radial-gradient(ellipse 84% 40% at 50% 8%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.08) 65%, transparent 100%),
-        radial-gradient(ellipse 90% 34% at 50% 95%, rgba(74, 222, 128, 0.28), rgba(251, 146, 60, 0.16) 55%, transparent 100%),
-        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 60%, rgba(56, 189, 248, 0.18) 84%, rgba(255, 255, 255, 0.26) 100%);
-      backdrop-filter: blur(8px) saturate(210%) brightness(1.14);
-      -webkit-backdrop-filter: blur(8px) saturate(210%) brightness(1.14);
-      border: 1.25px solid rgba(255, 255, 255, 0.84);
+        radial-gradient(ellipse 92% 38% at 50% 6%, rgba(255, 255, 255, 0.85), rgba(186, 230, 253, 0.24) 55%, transparent 100%),
+        radial-gradient(ellipse 96% 32% at 50% 96%, rgba(56, 189, 248, 0.42), rgba(251, 146, 60, 0.18) 62%, transparent 100%),
+        linear-gradient(90deg,
+          rgba(56, 189, 248, 0.28) 0%,
+          rgba(255, 255, 255, 0.04) 22%,
+          rgba(255, 255, 255, 0.02) 78%,
+          rgba(125, 211, 252, 0.28) 100%);
+      backdrop-filter: url(#waterLensFilter) blur(10px) saturate(235%) brightness(1.16);
+      -webkit-backdrop-filter: blur(10px) saturate(235%) brightness(1.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
       box-shadow:
-        0 16px 36px rgba(0, 0, 0, 0.48),
-        -7px 0 16px rgba(56, 189, 248, 0.42),
-        7px 0 16px rgba(74, 222, 128, 0.36),
-        inset 0 3px 7px rgba(255, 255, 255, 0.88),
-        inset 0 -4px 9px rgba(74, 222, 128, 0.36);
+        0 18px 42px rgba(0, 0, 0, 0.52),
+        -12px 0 22px rgba(56, 189, 248, 0.48),
+        12px 0 22px rgba(125, 211, 252, 0.42),
+        inset 0 3px 8px rgba(255, 255, 255, 0.92),
+        inset 0 -4px 10px rgba(56, 189, 248, 0.44);
       transition:
         transform 0.34s cubic-bezier(0.22, 1.28, 0.32, 1),
         opacity 0.22s ease,
@@ -481,13 +489,26 @@
       will-change: transform, opacity;
     }
 
+    .nav-bubble::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 22% 50%, rgba(56, 189, 248, 0.34), transparent 36%),
+        radial-gradient(circle at 78% 50%, rgba(255, 255, 255, 0.26), transparent 38%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 48%);
+      pointer-events: none;
+      animation: waterRipple 2.4s ease-in-out infinite;
+    }
+
     .nav-bubble::after {
       content: "";
       position: absolute;
-      inset: 3px 10px auto 10px;
-      height: 34%;
+      inset: 2px 18px auto 18px;
+      height: 30%;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
       pointer-events: none;
     }
 
@@ -498,11 +519,11 @@
     .nav-bubble.is-dragging {
       transition: opacity 0.12s ease, width 0.16s ease;
       box-shadow:
-        0 22px 46px rgba(0, 0, 0, 0.62),
-        -10px 0 22px rgba(56, 189, 248, 0.56),
-        10px 0 22px rgba(74, 222, 128, 0.50),
-        inset 0 4px 9px rgba(255, 255, 255, 0.96),
-        inset 0 -5px 10px rgba(74, 222, 128, 0.45);
+        0 24px 52px rgba(0, 0, 0, 0.64),
+        -16px 0 28px rgba(56, 189, 248, 0.66),
+        16px 0 28px rgba(125, 211, 252, 0.56),
+        inset 0 4px 10px rgba(255, 255, 255, 0.98),
+        inset 0 -5px 12px rgba(56, 189, 248, 0.56);
     }
 
     .nav-item {
@@ -543,21 +564,22 @@
         filter 0.22s ease;
     }
     .nav-item.active {
-      color: #ffffff;
-      text-shadow: 0 0 12px rgba(186, 230, 253, 0.75);
+      color: #38bdf8;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.72);
     }
     .nav-item.active .nav-icon svg {
-      fill-opacity: 0.92;
-      stroke-width: 1.6;
-      filter: drop-shadow(0 0 8px rgba(186, 230, 253, 0.55));
+      fill-opacity: 0.94;
+      stroke-width: 1.65;
+      filter: drop-shadow(0 0 9px rgba(56, 189, 248, 0.65));
     }
     .nav-item.in-bubble {
-      color: #ffffff;
-      text-shadow: 0 0 14px rgba(255, 255, 255, 0.7);
+      color: #38bdf8;
+      text-shadow: 0 0 16px rgba(56, 189, 248, 0.95);
     }
     .nav-item.in-bubble .nav-icon svg {
       fill-opacity: 1;
-      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85));
+      stroke: #7dd3fc;
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.95));
     }
 
     .hidden { display: none !important; }
@@ -567,6 +589,15 @@
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="waterLensFilter" x="-18%" y="-35%" width="136%" height="170%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.065" numOctaves="2" seed="11" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <div class="blob a"></div>
   <div class="blob b"></div>
   <div class="blob c"></div>
@@ -1193,7 +1224,7 @@
     const navEl = document.getElementById("bottomNav");
     const bubbleEl = document.getElementById("navBubble");
     const navItems = [...navEl.querySelectorAll(".nav-item")];
-    let bubbleWidth = 96;
+    let bubbleWidth = 138;
     let bubbleDragging = false, bubbleRaf = 0, pendingBubbleX = 0;
     let lastPointerX = 0, lastPointerTime = 0, velX = 0;
     let settleTimer = 0, hideBubbleTimer = 0;
@@ -1201,7 +1232,7 @@
     function getBubbleWidthForNav() {
       const navRect = navEl.getBoundingClientRect();
       const cellW = navRect.width / Math.max(1, navItems.length);
-      return Math.max(78, Math.min(114, cellW * 1.06));
+      return Math.max(116, Math.min(168, cellW * 1.48));
     }
 
     function setBubbleState(x, sx, sy, skewDeg = 0) {
@@ -1217,13 +1248,13 @@
         const r = btn.getBoundingClientRect();
         const btnCenter = r.left - navRect.left + r.width / 2;
         const dist = Math.abs(btnCenter - centerX);
-        const radius = r.width * 0.72;
+        const radius = r.width * 0.88;
         const proximity = Math.max(0, 1 - dist / radius);
 
-        btn.classList.toggle("in-bubble", proximity > 0.25);
+        btn.classList.toggle("in-bubble", proximity > 0.32);
         const svg = btn.querySelector(".nav-icon svg");
         if (svg) {
-          const extraScale = 1 + proximity * 0.18;
+          const extraScale = 1 + proximity * 0.16;
           svg.style.transform = bubbleDragging ? `scale(${extraScale.toFixed(3)})` : "";
         }
       });
@@ -1256,16 +1287,16 @@
 
       bubbleEl.classList.remove("is-dragging");
       bubbleEl.classList.add("is-visible");
-      setBubbleState(x, 1.12, 1.03, 0);
+      setBubbleState(x, 1.08, 1.03, 0);
       highlightButtonsUnderBubble(centerX);
 
       settleTimer = setTimeout(() => {
-        setBubbleState(x, 1.02, 0.98, 0);
+        setBubbleState(x, 1.0, 0.99, 0);
       }, 110);
 
       hideBubbleTimer = setTimeout(() => {
         bubbleEl.classList.remove("is-visible");
-        setBubbleState(x, 0.88, 0.88, 0);
+        setBubbleState(x, 0.9, 0.88, 0);
         clearBubbleHighlight();
       }, 280);
     }
@@ -1283,11 +1314,11 @@
       velX = 0;
       const rect = navEl.getBoundingClientRect();
       const localX = e.clientX - rect.left;
-      pendingBubbleX = Math.max(-8, Math.min(rect.width - bubbleWidth + 8, localX - bubbleWidth / 2));
+      pendingBubbleX = Math.max(-14, Math.min(rect.width - bubbleWidth + 14, localX - bubbleWidth / 2));
 
       bubbleEl.classList.add("is-visible", "is-dragging");
       highlightButtonsUnderBubble(localX);
-      setBubbleState(pendingBubbleX, 1.14, 1.04, 0);
+      setBubbleState(pendingBubbleX, 1.1, 1.03, 0);
     });
 
     window.addEventListener("pointermove", (e) => {
@@ -1300,13 +1331,13 @@
       lastPointerTime = now;
 
       const speed = Math.min(1.6, Math.abs(velX) / 13);
-      const sx = 1.14 + speed * 0.42;
-      const sy = Math.max(0.88, 1.04 - speed * 0.12);
-      const skew = Math.max(-6, Math.min(6, -velX * 0.25));
+      const sx = 1.1 + speed * 0.34;
+      const sy = Math.max(0.9, 1.03 - speed * 0.1);
+      const skew = Math.max(-5, Math.min(5, -velX * 0.2));
 
       const rect = navEl.getBoundingClientRect();
       const localX = e.clientX - rect.left;
-      pendingBubbleX = Math.max(-8, Math.min(rect.width - bubbleWidth + 8, localX - bubbleWidth / 2));
+      pendingBubbleX = Math.max(-14, Math.min(rect.width - bubbleWidth + 14, localX - bubbleWidth / 2));
 
       if (bubbleRaf) return;
       bubbleRaf = requestAnimationFrame(() => {
@@ -1447,7 +1478,7 @@
       ["champion_amfb_remote_v2", "champion_amfb_remote_v3", REMOTE_KEY, SCORES_KEY].forEach((k) => localStorage.removeItem(k));
       if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
       if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); }
-      location.replace(location.pathname + "?v=27");
+      location.replace(location.pathname + "?v=28");
     });
     document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
     document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); applySession(); });
