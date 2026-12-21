@@ -430,10 +430,10 @@
       align-items: center;
       padding: 5px;
       overflow: visible;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(14, 165, 233, 0.04));
-      backdrop-filter: blur(24px) saturate(210%);
-      -webkit-backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(14, 165, 233, 0.04));
+      backdrop-filter: blur(22px) saturate(200%);
+      -webkit-backdrop-filter: blur(22px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
       box-shadow:
         0 20px 48px rgba(0, 0, 0, 0.52),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.68),
@@ -447,10 +447,10 @@
 
     .nav-bubble {
       position: absolute;
-      top: -6px;
-      bottom: -6px;
+      top: -5px;
+      bottom: -5px;
       left: 0;
-      width: 118px;
+      width: 112px;
       border-radius: 999px;
       pointer-events: none;
       z-index: 2;
@@ -465,36 +465,24 @@
         skewX(var(--bubble-skew));
       transform-origin: center center;
       background:
-        radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
-        radial-gradient(120% 80% at 50% 100%, rgba(56, 189, 248, 0.28), transparent 65%),
         linear-gradient(90deg,
-          rgba(56, 189, 248, 0.26) 0%,
-          rgba(255, 255, 255, 0.04) 25%,
-          rgba(255, 255, 255, 0.04) 75%,
-          rgba(251, 146, 60, 0.20) 100%);
-      backdrop-filter: blur(12px) saturate(220%) brightness(1.12);
-      -webkit-backdrop-filter: blur(12px) saturate(220%) brightness(1.12);
-      border: 1.25px solid rgba(255, 255, 255, 0.78);
+          rgba(56, 189, 248, 0.28) 0%,
+          rgba(255, 255, 255, 0.03) 26%,
+          rgba(255, 255, 255, 0.03) 74%,
+          rgba(251, 146, 60, 0.22) 100%);
+      backdrop-filter: blur(10px) saturate(220%) brightness(1.08);
+      -webkit-backdrop-filter: blur(10px) saturate(220%) brightness(1.08);
+      border: 1.25px solid rgba(255, 255, 255, 0.82);
       box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.35),
-        -6px 0 14px rgba(56, 189, 248, 0.35),
-        6px 0 14px rgba(251, 146, 60, 0.22),
-        inset 0 1.5px 4px rgba(255, 255, 255, 0.85);
+        0 10px 24px rgba(0, 0, 0, 0.35),
+        -6px 0 12px rgba(56, 189, 248, 0.38),
+        6px 0 12px rgba(251, 146, 60, 0.22),
+        inset 0 1px 3px rgba(255, 255, 255, 0.85);
       transition:
-        transform 0.34s cubic-bezier(0.22, 1.28, 0.32, 1),
+        transform 0.32s cubic-bezier(0.22, 1.28, 0.32, 1),
         opacity 0.22s ease,
-        width 0.24s ease;
+        width 0.22s ease;
       will-change: transform, opacity;
-    }
-
-    .nav-bubble::after {
-      content: "";
-      position: absolute;
-      inset: 2px 14px auto 14px;
-      height: 30%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0));
-      pointer-events: none;
     }
 
     .nav-bubble.is-visible {
@@ -502,7 +490,7 @@
     }
 
     .nav-bubble.is-dragging {
-      transition: opacity 0.12s ease, width 0.16s ease;
+      transition: opacity 0.12s ease, width 0.14s ease;
       box-shadow:
         0 16px 36px rgba(0, 0, 0, 0.48),
         -10px 0 20px rgba(56, 189, 248, 0.52),
@@ -544,7 +532,7 @@
       transition:
         fill-opacity 0.22s ease,
         stroke-width 0.22s ease,
-        transform 0.32s var(--ease-spring),
+        transform 0.26s var(--ease-spring),
         filter 0.22s ease;
     }
     .nav-item.active,
@@ -560,7 +548,7 @@
     .nav-item.in-bubble .nav-icon svg {
       fill-opacity: 1;
       stroke: #7dd3fc;
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.92));
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.9));
     }
 
     .hidden { display: none !important; }
@@ -1196,7 +1184,7 @@
     const navEl = document.getElementById("bottomNav");
     const bubbleEl = document.getElementById("navBubble");
     const navItems = [...navEl.querySelectorAll(".nav-item")];
-    let bubbleWidth = 118;
+    let bubbleWidth = 112;
     let bubbleDragging = false, bubbleRaf = 0, pendingBubbleX = 0;
     let lastPointerX = 0, lastPointerTime = 0, velX = 0;
     let settleTimer = 0, hideBubbleTimer = 0;
@@ -1204,7 +1192,7 @@
     function getBubbleWidthForNav() {
       const navRect = navEl.getBoundingClientRect();
       const cellW = navRect.width / Math.max(1, navItems.length);
-      return Math.max(96, Math.min(144, cellW * 1.22));
+      return Math.max(92, Math.min(132, cellW * 1.15));
     }
 
     function setBubbleState(x, sx, sy, skewDeg = 0) {
@@ -1217,20 +1205,15 @@
     function highlightButtonsUnderBubble(bubbleLeftPx, widthPx) {
       const navRect = navEl.getBoundingClientRect();
       const bubbleCenter = bubbleLeftPx + widthPx / 2;
-      const bubbleHalf = widthPx * 0.48;
+      const bubbleHalf = widthPx * 0.46;
 
       navItems.forEach((btn) => {
         const r = btn.getBoundingClientRect();
         const btnCenter = r.left - navRect.left + r.width / 2;
-        const dist = Math.abs(btnCenter - bubbleCenter);
-        const inside = dist <= bubbleHalf;
-        const proximity = Math.max(0, 1 - dist / (bubbleHalf + r.width * 0.25));
-
+        const inside = Math.abs(btnCenter - bubbleCenter) <= bubbleHalf;
         btn.classList.toggle("in-bubble", inside);
         const svg = btn.querySelector(".nav-icon svg");
-        if (svg) {
-          svg.style.transform = bubbleDragging && inside ? `scale(${(1 + proximity * 0.16).toFixed(3)})` : "";
-        }
+        if (svg) svg.style.transform = bubbleDragging && inside ? "scale(1.12)" : "";
       });
     }
 
@@ -1258,6 +1241,7 @@
       const safeIdx = Math.max(0, Math.min(navItems.length - 1, idx));
       const centerX = getItemCenterX(safeIdx);
       const x = centerX - bubbleWidth / 2;
+      pendingBubbleX = x;
 
       bubbleEl.classList.remove("is-dragging");
       bubbleEl.classList.add("is-visible");
@@ -1321,7 +1305,7 @@
       });
     }, { passive: true });
 
-    function finishBubbleGesture(clientX) {
+    function finishBubbleGesture() {
       if (!bubbleDragging) return;
       bubbleDragging = false;
       const rect = navEl.getBoundingClientRect();
@@ -1334,15 +1318,12 @@
         const d = Math.abs(btnCenter - bubbleCenter);
         if (d < bestDist) { bestDist = d; idx = i; }
       });
-      if (!Number.isFinite(bestDist) && Number.isFinite(clientX)) {
-        idx = Math.floor(Math.max(0, Math.min(0.999, (clientX - rect.left) / rect.width)) * navItems.length);
-      }
       navItems[idx]?.click();
       requestAnimationFrame(() => showAndSettleToIndex(idx));
     }
 
-    window.addEventListener("pointerup", (e) => finishBubbleGesture(e.clientX));
-    window.addEventListener("pointercancel", (e) => finishBubbleGesture(e.clientX));
+    window.addEventListener("pointerup", finishBubbleGesture);
+    window.addEventListener("pointercancel", finishBubbleGesture);
 
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setAuthMode(b.dataset.mode)));
     document.getElementById("authForm").addEventListener("submit", async (e) => {
@@ -1462,7 +1443,7 @@
       ["champion_amfb_remote_v2", "champion_amfb_remote_v3", REMOTE_KEY, SCORES_KEY].forEach((k) => localStorage.removeItem(k));
       if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
       if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); }
-      location.replace(location.pathname + "?v=30");
+      location.replace(location.pathname + "?v=31");
     });
     document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
     document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); applySession(); });
