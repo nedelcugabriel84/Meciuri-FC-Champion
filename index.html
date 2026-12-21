@@ -10,27 +10,30 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <title>ATC Champion</title>
   <style>
     :root {
       --bg-0: #020617;
       --bg-1: #04152b;
       --bg-2: #042536;
-      --glass-border: rgba(255, 255, 255, 0.34);
+      --glass-border: rgba(255, 255, 255, 0.28);
       --text: #f8fafc;
       --muted: #cfe4fa;
       --green: #22c55e;
       --green-neon: #4ade80;
-      --green-glow: rgba(34, 197, 94, 0.52);
+      --green-glow: rgba(34, 197, 94, 0.45);
       --blue: #0ea5e9;
       --blue-neon: #38bdf8;
-      --ease-spring: cubic-bezier(0.2, 1.48, 0.32, 1);
-      --ease-ios: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1.32, 0.34, 1);
+      --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
       box-sizing: border-box;
-      font-family: "SF Pro Display", "SF Pro Rounded", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -39,9 +42,9 @@
       min-height: 100dvh;
       color: var(--text);
       background:
-        radial-gradient(circle at 12% 8%, rgba(74, 222, 128, 0.38), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.42), transparent 46%),
-        radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.32), transparent 54%),
+        radial-gradient(circle at 12% 8%, rgba(74, 222, 128, 0.28), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.32), transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.24), transparent 56%),
         linear-gradient(165deg, var(--bg-0), var(--bg-1) 52%, var(--bg-2));
       padding-bottom: 120px;
       overflow-x: hidden;
@@ -54,9 +57,9 @@
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(74, 222, 128, 0.04) 1px, transparent 1px);
-      background-size: 34px 34px;
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 222, 128, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
       mask-image: radial-gradient(circle at 50% 25%, #000 32%, transparent 88%);
       -webkit-mask-image: radial-gradient(circle at 50% 25%, #000 32%, transparent 88%);
     }
@@ -67,36 +70,36 @@
       z-index: 0;
       border-radius: 999px;
       filter: blur(86px);
-      opacity: 0.52;
+      opacity: 0.42;
       will-change: transform;
     }
     .blob.a {
       width: 320px; height: 320px; top: -4%; left: -95px;
       background: radial-gradient(circle, #4ade80, #16a34a 58%, transparent);
-      animation: floatA 11s ease-in-out infinite alternate;
+      animation: floatA 12s ease-in-out infinite alternate;
     }
     .blob.b {
       width: 360px; height: 360px; bottom: 8%; right: -115px;
       background: radial-gradient(circle, #38bdf8, #1d4ed8 64%, transparent);
-      animation: floatB 13s ease-in-out infinite alternate;
+      animation: floatB 14s ease-in-out infinite alternate;
     }
     .blob.c {
       width: 260px; height: 260px; top: 42%; left: 46%;
-      background: radial-gradient(circle, rgba(56,189,248,0.9), rgba(34,197,94,0.7));
-      opacity: 0.32;
-      animation: floatC 15s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(56,189,248,0.75), rgba(34,197,94,0.55));
+      opacity: 0.25;
+      animation: floatC 16s ease-in-out infinite alternate;
     }
     @keyframes floatA {
       from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(28px, 34px, 0) scale(1.16); }
+      to { transform: translate3d(24px, 28px, 0) scale(1.12); }
     }
     @keyframes floatB {
-      from { transform: translate3d(0, 0, 0) scale(1.06); }
-      to { transform: translate3d(-26px, -32px, 0) scale(0.92); }
+      from { transform: translate3d(0, 0, 0) scale(1.04); }
+      to { transform: translate3d(-22px, -26px, 0) scale(0.94); }
     }
     @keyframes floatC {
-      from { transform: translate3d(-34px, 16px, 0) scale(0.92); }
-      to { transform: translate3d(22px, -28px, 0) scale(1.2); }
+      from { transform: translate3d(-28px, 14px, 0) scale(0.94); }
+      to { transform: translate3d(18px, -22px, 0) scale(1.14); }
     }
 
     .glass {
@@ -106,39 +109,33 @@
       overflow: hidden;
       background:
         linear-gradient(160deg,
-          rgba(255, 255, 255, 0.09) 0%,
-          rgba(186, 230, 253, 0.035) 38%,
-          rgba(14, 165, 233, 0.02) 70%,
-          rgba(74, 222, 128, 0.035) 100%);
-      backdrop-filter: blur(24px) saturate(210%) contrast(106%);
-      -webkit-backdrop-filter: blur(24px) saturate(210%) contrast(106%);
+          rgba(255, 255, 255, 0.08) 0%,
+          rgba(186, 230, 253, 0.03) 45%,
+          rgba(2, 6, 23, 0.22) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
       border: 1px solid var(--glass-border);
       box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.44),
-        0 1.5px 0 rgba(255, 255, 255, 0.65) inset,
-        0 -1.5px 0 rgba(56, 189, 248, 0.34) inset,
-        1px 0 0 rgba(255, 255, 255, 0.24) inset,
-        -1px 0 0 rgba(74, 222, 128, 0.22) inset;
-      transition: transform 0.32s var(--ease-spring), border-color 0.26s ease, box-shadow 0.26s ease;
+        0 18px 42px rgba(0, 0, 0, 0.36),
+        0 1px 0 rgba(255, 255, 255, 0.36) inset;
+      transition: transform 0.28s var(--ease-ios), border-color 0.22s ease;
     }
     .glass::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background:
-        radial-gradient(340px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.24), rgba(125, 211, 252, 0.12) 42%, transparent 78%),
-        linear-gradient(125deg, rgba(255,255,255,0.22) 0%, transparent 26%, transparent 74%, rgba(56,189,248,0.14) 100%);
-      opacity: 0.9;
+      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.14), transparent 72%);
+      opacity: 0.75;
     }
     .glass > * { position: relative; z-index: 1; }
 
     @keyframes viewIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.975); }
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes cardRise {
-      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      from { opacity: 0; transform: translateY(14px) scale(0.975); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes shake {
@@ -147,74 +144,67 @@
       74% { transform: translateX(8px); }
     }
     @keyframes pulseNeon {
-      0%, 100% { box-shadow: 0 0 8px var(--green-glow), 0 0 18px rgba(34,197,94,0.38); transform: scale(1); }
-      50% { box-shadow: 0 0 16px #4ade80, 0 0 28px rgba(56,189,248,0.55); transform: scale(1.22); }
+      0%, 100% { box-shadow: 0 0 8px var(--green-glow); transform: scale(1); }
+      50% { box-shadow: 0 0 16px #4ade80; transform: scale(1.16); }
     }
     @keyframes shimmer {
       0% { transform: translateX(-140%) skewX(-18deg); }
       100% { transform: translateX(280%) skewX(-18deg); }
     }
 
-    .view-section:not(.hidden) { animation: viewIn 0.36s var(--ease-ios) both; }
-    .shake { animation: shake 0.34s var(--ease-ios); }
-    .card-stagger { animation: cardRise 0.42s var(--ease-ios) both; }
+    .view-section:not(.hidden) { animation: viewIn 0.32s var(--ease-ios) both; }
+    .shake { animation: shake 0.32s var(--ease-ios); }
+    .card-stagger { animation: cardRise 0.36s var(--ease-ios) both; }
 
     #authScreen {
       position: relative; z-index: 50;
       min-height: 100dvh; display: grid; place-items: center; padding: 20px;
     }
-    .auth-card { width: 100%; max-width: 420px; border-radius: 36px; padding: 28px; display: grid; gap: 18px; }
+    .auth-card { width: 100%; max-width: 420px; border-radius: 32px; padding: 26px; display: grid; gap: 18px; }
     .auth-head { display: flex; align-items: center; gap: 14px; }
     .auth-head img {
-      width: 58px; height: 58px; border-radius: 18px; object-fit: cover;
-      border: 1px solid rgba(255,255,255,0.55);
-      box-shadow: 0 0 24px rgba(34, 197, 94, 0.36), 0 0 22px rgba(14, 165, 233, 0.32);
+      width: 56px; height: 56px; border-radius: 16px; object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.45);
     }
     .auth-head h2 {
-      margin: 0; font-size: 1.48rem; font-weight: 900; letter-spacing: -0.025em;
-      background: linear-gradient(95deg, #ffffff, #bae6fd 50%, #86efac);
+      margin: 0; font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(95deg, #ffffff, #bae6fd 55%, #86efac);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .auth-head p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
 
     .mode-switch {
       position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      padding: 5px; border-radius: 24px;
-      background: rgba(255, 255, 255, 0.035);
-      backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255,255,255,0.28);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.38), 0 8px 20px rgba(0,0,0,0.22);
+      padding: 5px; border-radius: 22px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255,255,255,0.24);
     }
     .mode-thumb {
       position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 18px) / 3);
-      border-radius: 19px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(74, 222, 128, 0.22), rgba(56, 189, 248, 0.26));
-      border: 1px solid rgba(255, 255, 255, 0.62);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.30), inset 0 1.5px 0 rgba(255,255,255,0.75);
-      transition: transform 0.42s var(--ease-spring); pointer-events: none;
+      border-radius: 17px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(74, 222, 128, 0.18), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      transition: transform 0.36s var(--ease-ios); pointer-events: none;
     }
     .mode-btn {
       position: relative; z-index: 1; background: transparent; border: none; color: var(--muted);
-      font-weight: 800; font-size: 0.83rem; padding: 10px 6px; border-radius: 19px; cursor: pointer;
+      font-weight: 700; font-size: 0.83rem; padding: 10px 6px; border-radius: 17px; cursor: pointer;
     }
-    .mode-btn.active { color: #fff; text-shadow: 0 0 12px rgba(134,239,172,0.55); }
+    .mode-btn.active { color: #fff; }
 
     .form-grid { display: grid; gap: 11px; }
-    label { font-size: 0.79rem; color: var(--muted); display: grid; gap: 5px; font-weight: 700; }
+    label { font-size: 0.79rem; color: var(--muted); display: grid; gap: 5px; font-weight: 600; }
     input, select, textarea {
-      width: 100%; border-radius: 19px; padding: 12px 14px; font-size: 0.95rem;
+      width: 100%; border-radius: 18px; padding: 12px 14px; font-size: 0.94rem;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.035);
-      backdrop-filter: blur(22px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.34);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       outline: none;
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s var(--ease-spring);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     input:focus, select:focus, textarea:focus {
-      border-color: rgba(125, 211, 252, 0.88);
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 0 24px rgba(56, 189, 248, 0.34);
-      transform: translateY(-1px);
+      border-color: rgba(125, 211, 252, 0.85);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
 
     #appShell { position: relative; z-index: 10; }
@@ -223,83 +213,73 @@
       margin: 0 10px;
       padding: 12px 15px;
       display: flex; flex-direction: column; gap: 10px;
-      border-radius: 30px;
+      border-radius: 26px;
     }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     h1 {
-      margin: 0; font-size: 1.07rem; font-weight: 900; letter-spacing: -0.015em;
+      margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em;
       display: flex; align-items: center; gap: 8px;
     }
     .brand-logo {
-      width: 34px; height: 34px; border-radius: 11px; object-fit: cover;
-      border: 1px solid rgba(255,255,255,0.55);
-      box-shadow: 0 0 16px rgba(14, 165, 233, 0.38);
+      width: 32px; height: 32px; border-radius: 10px; object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.45);
     }
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue-neon); }
-    .status-dot.ok { background: var(--green-neon); animation: pulseNeon 2s ease-in-out infinite; }
+    .status-dot.ok { background: var(--green-neon); animation: pulseNeon 2.2s ease-in-out infinite; }
     .role-chip {
-      font-size: 0.66rem; font-weight: 900; letter-spacing: 0.05em;
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em;
       padding: 3px 10px; border-radius: 999px;
-      background: linear-gradient(135deg, rgba(34,197,94,0.26), rgba(14,165,233,0.26));
-      border: 1px solid rgba(255, 255, 255, 0.54);
+      background: linear-gradient(135deg, rgba(34,197,94,0.22), rgba(14,165,233,0.22));
+      border: 1px solid rgba(255, 255, 255, 0.45);
       color: #ecfeff;
-      box-shadow: 0 0 14px rgba(34, 197, 94, 0.28);
     }
     .role-chip.basic {
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.36);
+      border-color: rgba(255, 255, 255, 0.3);
       color: #e0f2fe;
-      box-shadow: none;
     }
     .header-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
     .sync-btn {
       position: relative; overflow: hidden;
-      background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(56,189,248,0.08));
-      backdrop-filter: blur(24px) saturate(210%);
+      background: rgba(255,255,255,0.08);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.40);
-      border-radius: 999px; padding: 8px 15px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.55), 0 6px 18px rgba(0,0,0,0.22);
-      transition: transform 0.22s var(--ease-spring), border-color 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px; padding: 8px 15px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.2s var(--ease-ios);
     }
-    .sync-btn:active { transform: scale(0.92); border-color: var(--green-neon); }
+    .sync-btn:active { transform: scale(0.94); }
     .admin-pill-btn {
       position: relative; overflow: hidden;
-      background: linear-gradient(135deg, rgba(74, 222, 128, 0.82), rgba(56, 189, 248, 0.82));
-      color: #02131f; border: 1px solid rgba(255,255,255,0.68);
-      border-radius: 999px; padding: 8px 15px; font-size: 0.8rem; font-weight: 900; cursor: pointer;
-      box-shadow: 0 0 20px rgba(34, 197, 94, 0.36), 0 0 16px rgba(14, 165, 233, 0.32), inset 0 1px 0 rgba(255,255,255,0.75);
-      transition: transform 0.22s var(--ease-spring);
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.86), rgba(56, 189, 248, 0.86));
+      color: #02131f; border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 999px; padding: 8px 15px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      transition: transform 0.2s var(--ease-ios);
     }
-    .admin-pill-btn:active { transform: scale(0.92); }
+    .admin-pill-btn:active { transform: scale(0.94); }
 
     .container { padding: 14px 12px; max-width: 640px; margin: 0 auto; display: grid; gap: 14px; }
 
-    .hero { border-radius: 34px; padding: 22px; display: grid; gap: 15px; }
+    .hero { border-radius: 30px; padding: 20px; display: grid; gap: 14px; }
     .hero-title {
-      font-size: 1.44rem; font-weight: 900; letter-spacing: -0.025em;
-      background: linear-gradient(90deg, #ffffff, #bae6fd 50%, #86efac);
+      font-size: 1.36rem; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #bae6fd 55%, #86efac);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .cd-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
     .cd-box {
-      border-radius: 21px; padding: 12px 4px; text-align: center;
-      background: linear-gradient(175deg, rgba(255, 255, 255, 0.09), rgba(56, 189, 248, 0.05) 55%, rgba(255, 255, 255, 0.015));
-      backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.58), 0 8px 20px rgba(0,0,0,0.22);
-      transition: transform 0.24s var(--ease-spring);
+      border-radius: 18px; padding: 11px 4px; text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
-    .cd-box:active { transform: scale(0.94); }
     .cd-val {
-      font-size: 1.24rem; font-weight: 900;
+      font-size: 1.2rem; font-weight: 800;
       background: linear-gradient(180deg, #dcfce7, #38bdf8);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .cd-lbl { font-size: 0.65rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .cd-lbl { font-size: 0.65rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
 
     /* ==========================================================================
-       LIQUID GLASS SEGMENTED TABS (Toate / 2015 S1 / 2014 S1) + TEXT LENS EFFECT
+       SEGMENTED TABS (Toate / 2015 S1 / 2014 S1)
        ========================================================================== */
     .tabs {
       position: relative;
@@ -308,26 +288,12 @@
       gap: 4px;
       padding: 5px;
       border-radius: 999px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(56, 189, 248, 0.045) 55%, rgba(2, 6, 23, 0.26));
-      backdrop-filter: blur(24px) saturate(220%) contrast(106%);
-      -webkit-backdrop-filter: blur(24px) saturate(220%) contrast(106%);
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.34),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
-        inset 0 -1.5px 0 rgba(56, 189, 248, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       touch-action: pan-y;
       overflow: visible;
-    }
-    .tabs::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: radial-gradient(140% 90% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 65%);
-      opacity: 0.7;
     }
     .tab-thumb {
       position: absolute;
@@ -346,59 +312,20 @@
         skewX(var(--tab-skew));
       transform-origin: center center;
       background:
-        radial-gradient(85% 160% at 12% 50%, rgba(56, 189, 248, 0.44), transparent 72%),
-        radial-gradient(85% 160% at 88% 50%, rgba(74, 222, 128, 0.36), transparent 72%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08) 48%, rgba(56, 189, 248, 0.24) 100%);
-      backdrop-filter: blur(20px) saturate(260%) brightness(1.22) contrast(1.08);
-      -webkit-backdrop-filter: blur(20px) saturate(260%) brightness(1.22) contrast(1.08);
-      border: 1.5px solid rgba(255, 255, 255, 0.94);
-      box-shadow:
-        0 12px 28px rgba(0, 0, 0, 0.42),
-        -10px 0 18px rgba(56, 189, 248, 0.56),
-        10px 0 18px rgba(251, 146, 60, 0.30),
-        0 0 22px rgba(186, 230, 253, 0.32),
-        inset 0 2px 5px rgba(255, 255, 255, 0.96),
-        inset 0 -2px 6px rgba(56, 189, 248, 0.52);
-      transition: transform 0.42s var(--ease-spring), box-shadow 0.24s ease;
+        radial-gradient(85% 160% at 12% 50%, rgba(56, 189, 248, 0.36), transparent 72%),
+        radial-gradient(85% 160% at 88% 50%, rgba(74, 222, 128, 0.28), transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(56, 189, 248, 0.16) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32), inset 0 1.5px 3px rgba(255, 255, 255, 0.7);
+      transition: transform 0.36s var(--ease-ios);
       pointer-events: none;
       z-index: 1;
       will-change: transform;
     }
-    .tab-thumb::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: linear-gradient(95deg, rgba(255,255,255,0.98), rgba(125,211,252,0.92), rgba(134,239,172,0.88), rgba(251,146,60,0.78));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0.94;
-      pointer-events: none;
-    }
-    .tab-thumb::after {
-      content: "";
-      position: absolute;
-      inset: 1.5px;
-      border-radius: inherit;
-      background:
-        radial-gradient(125% 52% at 50% 4%, rgba(255, 255, 255, 0.96), transparent 64%),
-        radial-gradient(105% 44% at 50% 98%, rgba(186, 230, 253, 0.72), transparent 68%),
-        radial-gradient(55% 120% at 50% 50%, rgba(255, 255, 255, 0.22), transparent 72%);
-      mix-blend-mode: screen;
-      pointer-events: none;
-    }
     .tabs.is-dragging .tab-thumb {
-      transition: box-shadow 0.16s ease;
-      --tab-sx: 1.09;
-      --tab-sy: 0.93;
-      box-shadow:
-        0 16px 34px rgba(0, 0, 0, 0.5),
-        -15px 0 24px rgba(56, 189, 248, 0.72),
-        15px 0 24px rgba(251, 146, 60, 0.45),
-        inset 0 2px 6px rgba(255, 255, 255, 1),
-        inset 0 -2px 7px rgba(56, 189, 248, 0.65);
+      transition: none;
+      --tab-sx: 1.08;
+      --tab-sy: 0.94;
     }
     .tab {
       position: relative;
@@ -409,122 +336,102 @@
       background: transparent;
       color: var(--muted);
       font-size: 0.84rem;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      transition: color 0.18s ease, text-shadow 0.18s ease, transform 0.22s var(--ease-spring), filter 0.18s ease;
+      transition: color 0.18s ease, transform 0.2s var(--ease-ios);
     }
-    .tab:active { transform: scale(0.95); }
-    .tab.active {
-      color: #ffffff;
-      text-shadow: 0 0 14px rgba(186, 230, 253, 0.78), 0 0 18px rgba(74, 222, 128, 0.36);
-    }
+    .tab:active { transform: scale(0.96); }
+    .tab.active { color: #ffffff; }
     .tab.is-under-thumb {
       color: #ffffff;
-      filter: drop-shadow(0 0 8px rgba(186, 230, 253, 0.85));
-      text-shadow:
-        -1.2px 0 0 rgba(56, 189, 248, 0.85),
-        1.2px 0 0 rgba(251, 146, 60, 0.65),
-        0 0 16px rgba(255, 255, 255, 0.9);
-      transform: scale(1.06);
+      text-shadow: 0 0 12px rgba(186, 230, 253, 0.85);
+      transform: scale(1.04);
     }
 
-    .card { border-radius: 28px; padding: 17px; display: grid; gap: 10px; }
-    .card:active { transform: scale(0.976); border-color: rgba(125, 211, 252, 0.78); }
+    .card { border-radius: 24px; padding: 16px; display: grid; gap: 9px; }
+    .card:active { transform: scale(0.982); border-color: rgba(125, 211, 252, 0.65); }
     .card.pending-return {
       border-style: dashed;
-      border-color: rgba(186, 230, 253, 0.52);
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.045), rgba(56, 189, 248, 0.03));
+      border-color: rgba(186, 230, 253, 0.45);
     }
     .match-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .pill {
-      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
-      background: rgba(34, 197, 94, 0.18);
-      border: 1px solid rgba(134, 239, 172, 0.68);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(134, 239, 172, 0.55);
       color: #dcfce7;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 0 14px rgba(34, 197, 94, 0.22);
     }
     .pill-2014 {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(186, 230, 253, 0.68);
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(186, 230, 253, 0.55);
       color: #e0f2fe;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 0 14px rgba(56, 189, 248, 0.26);
     }
     .pill-half {
       background: rgba(255,255,255,0.06);
-      border-color: rgba(255,255,255,0.38);
+      border-color: rgba(255,255,255,0.3);
       color: #f8fafc;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.38);
     }
     .score-badge {
-      padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 900;
-      background: linear-gradient(135deg, rgba(74,222,128,0.28), rgba(56,189,248,0.28));
-      border: 1px solid rgba(255, 255, 255, 0.62);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;
+      background: linear-gradient(135deg, rgba(74,222,128,0.24), rgba(56,189,248,0.24));
+      border: 1px solid rgba(255, 255, 255, 0.5);
       color: #ecfeff;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.58), 0 0 18px rgba(56, 189, 248, 0.34);
     }
-    .match-title { font-size: 1.05rem; font-weight: 850; letter-spacing: -0.015em; color: #f8fafc; }
-    .match-meta { color: var(--muted); font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 10px; }
-    .scorers-list { font-size: 0.82rem; color: #86efac; font-weight: 700; }
+    .match-title { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.015em; color: #f8fafc; }
+    .match-meta { color: var(--muted); font-size: 0.83rem; font-weight: 500; display: flex; flex-wrap: wrap; gap: 10px; }
+    .scorers-list { font-size: 0.82rem; color: #86efac; font-weight: 600; }
 
     table.stats-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     table.stats-table th, table.stats-table td {
-      padding: 10px 6px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 6px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
-    table.stats-table th { color: #7dd3fc; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    table.stats-table th { color: #7dd3fc; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
     table.stats-table td:first-child, table.stats-table th:first-child { text-align: left; }
 
     button.primary {
       position: relative; overflow: hidden;
-      width: 100%; border: 1px solid rgba(255, 255, 255, 0.72);
-      border-radius: 999px; padding: 14px 18px;
-      font-size: 0.95rem; font-weight: 900; letter-spacing: 0.01em;
+      width: 100%; border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 999px; padding: 13px 18px;
+      font-size: 0.94rem; font-weight: 800;
       color: #02131f;
-      background: linear-gradient(135deg, rgba(74,222,128,0.88) 0%, rgba(34,197,94,0.88) 46%, rgba(56,189,248,0.9) 100%);
-      box-shadow:
-        0 12px 30px rgba(34, 197, 94, 0.36),
-        0 0 24px rgba(56, 189, 248, 0.34),
-        inset 0 2px 0 rgba(255, 255, 255, 0.75);
+      background: linear-gradient(135deg, rgba(74,222,128,0.9) 0%, rgba(34,197,94,0.9) 48%, rgba(56,189,248,0.92) 100%);
       cursor: pointer;
-      transition: transform 0.24s var(--ease-spring), filter 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s var(--ease-ios);
     }
     button.primary::after {
       content: "";
-      position: absolute; top: 0; left: 0; width: 38%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.58), transparent);
+      position: absolute; top: 0; left: 0; width: 36%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
       transform: translateX(-140%) skewX(-18deg);
-      animation: shimmer 3.8s ease-in-out infinite;
+      animation: shimmer 4.2s ease-in-out infinite;
     }
-    button.primary:active { transform: scale(0.94); filter: brightness(1.08); }
+    button.primary:active { transform: scale(0.96); }
 
     button.secondary {
       position: relative; overflow: hidden;
-      width: 100%; border-radius: 999px; padding: 13px 16px;
-      font-size: 0.9rem; font-weight: 800;
+      width: 100%; border-radius: 999px; padding: 12px 16px;
+      font-size: 0.89rem; font-weight: 700;
       color: var(--text);
-      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(56,189,248,0.05));
-      backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.38);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.54), 0 8px 20px rgba(0,0,0,0.22);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       cursor: pointer;
-      transition: transform 0.24s var(--ease-spring), border-color 0.2s ease;
+      transition: transform 0.2s var(--ease-ios);
     }
-    button.secondary:active { transform: scale(0.95); border-color: rgba(125, 211, 252, 0.8); }
+    button.secondary:active { transform: scale(0.96); }
 
     .sub-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .links { display: grid; gap: 9px; }
     .links a {
       display: block; text-align: center; text-decoration: none; color: #e0f2fe;
-      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(56,189,248,0.12), rgba(34,197,94,0.12));
-      backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.40);
-      border-radius: 999px; padding: 13px; font-weight: 800; font-size: 0.88rem;
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.52), 0 0 18px rgba(56, 189, 248, 0.2);
-      transition: transform 0.22s var(--ease-spring);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px; padding: 13px; font-weight: 700; font-size: 0.88rem;
     }
-    .links a:active { transform: scale(0.96); }
 
-    /* LIQUID GLASS CAPSULE DOCK */
+    /* ==========================================================================
+       BOTTOM DOCK + SMOOTH GLIDE-AND-FADE BUBBLE
+       ========================================================================== */
     .bottom-nav {
       position: fixed;
       bottom: 16px;
@@ -539,25 +446,18 @@
       align-items: center;
       padding: 5px;
       overflow: visible;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(14, 165, 233, 0.04));
-      backdrop-filter: blur(22px) saturate(200%);
-      -webkit-backdrop-filter: blur(22px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      box-shadow:
-        0 20px 48px rgba(0, 0, 0, 0.52),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.68),
-        inset 0 -1.5px 0 rgba(56, 189, 248, 0.35);
+      background: rgba(10, 20, 38, 0.65);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
       touch-action: none;
-    }
-    .bottom-nav::before {
-      border-radius: 999px;
-      opacity: 0.32;
     }
 
     .nav-bubble {
       position: absolute;
-      top: -7px;
-      bottom: -7px;
+      top: -6px;
+      bottom: -6px;
       left: 0;
       width: 112px;
       border-radius: 999px;
@@ -565,8 +465,8 @@
       z-index: 2;
       opacity: 0;
       --bubble-x: 6px;
-      --bubble-scale-x: 0.94;
-      --bubble-scale-y: 0.94;
+      --bubble-scale-x: 0.96;
+      --bubble-scale-y: 0.96;
       --bubble-skew: 0deg;
       transform:
         translate3d(var(--bubble-x, 6px), 0, 0)
@@ -574,109 +474,37 @@
         skewX(var(--bubble-skew));
       transform-origin: center center;
       background:
-        radial-gradient(70% 150% at 12% 50%, rgba(56, 189, 248, 0.42), transparent 70%),
-        radial-gradient(70% 150% at 88% 50%, rgba(251, 146, 60, 0.30), transparent 70%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.05) 45%, rgba(56, 189, 248, 0.20) 100%);
-      backdrop-filter: blur(18px) saturate(260%) brightness(1.22) contrast(1.08);
-      -webkit-backdrop-filter: blur(18px) saturate(260%) brightness(1.22) contrast(1.08);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow:
-        0 14px 34px rgba(0, 0, 0, 0.46),
-        -12px 0 20px rgba(56, 189, 248, 0.56),
-        12px 0 20px rgba(251, 146, 60, 0.36),
-        inset 0 2px 6px rgba(255, 255, 255, 0.96),
-        inset 0 -2px 7px rgba(56, 189, 248, 0.52);
+        radial-gradient(80% 150% at 15% 50%, rgba(56, 189, 248, 0.28), transparent 72%),
+        radial-gradient(80% 150% at 85% 50%, rgba(74, 222, 128, 0.20), transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(56, 189, 248, 0.10) 100%);
+      backdrop-filter: blur(10px) saturate(150%);
+      -webkit-backdrop-filter: blur(10px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36), inset 0 1.5px 4px rgba(255, 255, 255, 0.65);
       transition:
-        transform 0.46s cubic-bezier(0.2, 1.24, 0.28, 1),
-        opacity 0.28s ease,
-        width 0.22s ease;
+        transform 0.36s var(--ease-ios),
+        opacity 0.26s ease;
       will-change: transform, opacity;
     }
-
     .nav-bubble.is-visible { opacity: 1; }
-    .nav-bubble.is-dragging { transition: opacity 0.12s ease, width 0.14s ease; }
-    .nav-bubble.is-gliding { transition: transform 0.46s cubic-bezier(0.2, 1.24, 0.28, 1), opacity 0.34s ease-out; }
-
-    .nav-bubble {
-      --lens-ior: 1.333;
-      --lens-thickness: 1.2;
-      --lens-ca-cyan: rgba(56, 189, 248, 0.54);
-      --lens-ca-warm: rgba(251, 146, 60, 0.36);
-      --lens-ca-violet: rgba(167, 139, 250, 0.26);
-      --lens-meniscus-top: rgba(255, 255, 255, 0.98);
-      --lens-meniscus-bot: rgba(186, 230, 253, 0.72);
-      --lens-core-clarity: 0.04;
-      --lens-fresnel-strength: 0.92;
-      --lens-caustic-opacity: 0.48;
-      --lens-tilt-y: 0deg;
-      --lens-stretch: 1;
-      --lens-squash: 1;
-      --lens-shadow-depth: 0.48;
-      --lens-rim-width: 1.6px;
-    }
-    .nav-bubble::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      pointer-events: none;
-      padding: var(--lens-rim-width);
-      background: conic-gradient(
-        from 180deg at 50% 50%,
-        rgba(255, 255, 255, 0.96) 0deg,
-        rgba(125, 211, 252, 0.92) 42deg,
-        rgba(56, 189, 248, 0.98) 90deg,
-        rgba(167, 139, 250, 0.68) 138deg,
-        rgba(255, 255, 255, 0.90) 180deg,
-        rgba(251, 146, 60, 0.84) 235deg,
-        rgba(253, 186, 116, 0.74) 285deg,
-        rgba(56, 189, 248, 0.90) 330deg,
-        rgba(255, 255, 255, 0.96) 360deg
-      );
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: var(--lens-fresnel-strength);
-    }
-    .nav-bubble::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      border-radius: inherit;
-      pointer-events: none;
-      background:
-        radial-gradient(120% 48% at 50% 4%, var(--lens-meniscus-top), transparent 62%),
-        radial-gradient(100% 42% at 50% 98%, var(--lens-meniscus-bot), transparent 68%),
-        radial-gradient(52% 120% at 6% 50%, var(--lens-ca-cyan), transparent 72%),
-        radial-gradient(52% 120% at 94% 50%, var(--lens-ca-warm), transparent 72%),
-        linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.24) 49%, rgba(186, 230, 253, 0.18) 52%, transparent 80%);
-      opacity: calc(0.75 + var(--lens-caustic-opacity) * 0.5);
-      mix-blend-mode: screen;
-    }
+    .nav-bubble.is-dragging { transition: opacity 0.12s ease; }
 
     .nav-item {
       position: relative; z-index: 3; background: none; border: none; color: var(--muted);
-      font-size: 0.7rem; font-weight: 800; display: grid; justify-items: center; gap: 3px;
+      font-size: 0.7rem; font-weight: 700; display: grid; justify-items: center; gap: 3px;
       padding: 7px 4px; border-radius: 999px; cursor: pointer;
-      transition: color 0.18s ease, text-shadow 0.18s ease, filter 0.18s ease;
+      transition: color 0.18s ease, transform 0.2s var(--ease-ios);
     }
     .nav-icon { width: 24px; height: 24px; display: grid; place-items: center; }
     .nav-icon svg {
       width: 22px; height: 22px; fill: currentColor; fill-opacity: 0.14; stroke: currentColor;
       stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
-      transition: fill-opacity 0.22s ease, stroke-width 0.22s ease, transform 0.26s var(--ease-spring), filter 0.22s ease;
+      transition: fill-opacity 0.2s ease, transform 0.22s var(--ease-ios);
     }
-    .nav-item.active, .nav-item.in-bubble { color: #38bdf8; text-shadow: 0 0 14px rgba(56, 189, 248, 0.78); }
-    .nav-item.active .nav-icon svg { fill-opacity: 0.96; stroke-width: 1.65; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.75)); }
-    .nav-item.in-bubble {
-      color: #ffffff;
-      filter: drop-shadow(0 0 8px rgba(186, 230, 253, 0.9));
-      text-shadow:
-        -1.2px 0 0 rgba(56, 189, 248, 0.85),
-        1.2px 0 0 rgba(251, 146, 60, 0.65),
-        0 0 14px rgba(255, 255, 255, 0.95);
-    }
-    .nav-item.in-bubble .nav-icon svg { fill-opacity: 1; stroke: #e0f2fe; filter: drop-shadow(0 0 12px rgba(186, 230, 253, 1)); }
+    .nav-item.active { color: #38bdf8; }
+    .nav-item.active .nav-icon svg { fill-opacity: 0.9; }
+    .nav-item.in-bubble { color: #ffffff; text-shadow: 0 0 12px rgba(186, 230, 253, 0.85); }
+    .nav-item.in-bubble .nav-icon svg { fill-opacity: 1; stroke: #ffffff; }
 
     .hidden { display: none !important; }
     .muted { color: var(--muted); font-size: 0.82rem; }
@@ -753,7 +581,7 @@
         <div class="glass hero">
           <div class="hero-title" id="welcomeTitle">Bine ai venit</div>
           <div id="syncInfo" class="muted">Sincronizare locala</div>
-          <div class="muted" style="font-weight:700; color:#e0f2fe;">Countdown retur — 6 martie 2027 (primul meci 2014)</div>
+          <div class="muted" style="font-weight:600; color:#e0f2fe;">Countdown retur — 6 martie 2027 (primul meci 2014)</div>
           <div class="cd-grid">
             <div class="cd-box"><div class="cd-val" id="cdMonths">0</div><div class="cd-lbl">Luni</div></div>
             <div class="cd-box"><div class="cd-val" id="cdDays">0</div><div class="cd-lbl">Zile</div></div>
@@ -787,7 +615,7 @@
           <button class="tab" data-stats-cat="2014 S1" type="button">2014 S1</button>
         </div>
         <div class="glass card">
-          <div style="font-weight:850;">Bilant goluri si rezultate</div>
+          <div style="font-weight:700;">Bilant goluri si rezultate</div>
           <table class="stats-table">
             <thead>
               <tr>
@@ -833,7 +661,7 @@
           </form>
         </div>
         <div class="glass card">
-          <div style="font-weight:800;">Import rapid (cate un meci pe linie)</div>
+          <div style="font-weight:700;">Import rapid (cate un meci pe linie)</div>
           <textarea id="bulkInput" rows="3" placeholder="2014 S1 | 2027-03-06 | 11:00 | Adversar | Coresi"></textarea>
           <button type="button" class="secondary" id="importBtn">Importa liniile</button>
         </div>
@@ -893,7 +721,7 @@
     </main>
 
     <nav class="glass bottom-nav" id="bottomNav">
-      <div class="nav-bubble ca-neutral profile-water profile-medium state-idle anim-caustic zone-0 refract-20 meniscus-60" id="navBubble" aria-hidden="true"></div>
+      <div class="nav-bubble" id="navBubble" aria-hidden="true"></div>
       <button class="nav-item active" data-view="viewHome" type="button">
         <span class="nav-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
@@ -1055,7 +883,7 @@
         const sec = document.getElementById(id);
         const show = id === viewId;
         sec.classList.toggle("hidden", !show);
-        if (show) { sec.style.animation = "none"; void sec.offsetWidth; sec.style.animation = "viewIn 0.36s var(--ease-ios) both"; }
+        if (show) { sec.style.animation = "none"; void sec.offsetWidth; sec.style.animation = "viewIn 0.32s var(--ease-ios) both"; }
       });
       requestAnimationFrame(() => syncAllTabThumbs(false));
     }
@@ -1148,7 +976,7 @@
 
     function renderCard(r, prefix = "", idx = 0) {
       const catClass = r.cat.startsWith("2014") ? "pill-2014" : "";
-      const delay = `style="animation-delay:${Math.min(idx * 38, 380)}ms"`;
+      const delay = `style="animation-delay:${Math.min(idx * 35, 350)}ms"`;
       if (r.pending_return) {
         return `<div class="glass card pending-return card-stagger" ${delay}><div class="match-top"><div class="badges"><span class="pill ${catClass}">${r.cat}</span><span class="pill pill-half">Retur</span></div></div><div class="match-title">Retur neafisat inca!</div><div class="match-meta"><span>Baza: ${r.venue || "Coresi"}</span></div></div>`;
       }
@@ -1311,7 +1139,7 @@
     }
 
     /* ==========================================================================
-       LIQUID GLASS TABS DRAG & SNAP + TEXT LENS EFFECT
+       SEGMENTED TABS DRAG & SNAP
        ========================================================================== */
     const tabOrder = ["ALL", "2015 S1", "2014 S1"];
 
@@ -1323,9 +1151,7 @@
       const pad = 5;
       const usableW = Math.max(60, trackRect.width - pad * 2);
       const thumbW = usableW / btns.length;
-      const minX = 0;
-      const maxX = Math.max(0, usableW - thumbW);
-      return { thumb, btns, pad, thumbW, minX, maxX };
+      return { thumb, btns, pad, thumbW, minX: 0, maxX: Math.max(0, usableW - thumbW) };
     }
 
     function setTabThumbTransform(thumb, x, sx = 1, sy = 1, skewDeg = 0) {
@@ -1356,7 +1182,7 @@
       const idx = Math.max(0, tabOrder.indexOf(activeValue));
       const x = idx * m.thumbW;
       m.thumb.style.width = `${m.thumbW}px`;
-      setTabThumbTransform(m.thumb, x, withPulse ? 1.09 : 1, withPulse ? 0.93 : 1, 0);
+      setTabThumbTransform(m.thumb, x, withPulse ? 1.07 : 1, withPulse ? 0.94 : 1, 0);
       highlightTabsUnderThumb(tabsEl, x, m.thumbW);
       if (withPulse) {
         clearTimeout(tabsEl._pulseTimer);
@@ -1374,30 +1200,20 @@
 
     document.querySelectorAll(".tabs[data-tab-group]").forEach((tabsEl) => {
       const groupName = tabsEl.dataset.tabGroup;
-      let dragging = false;
-      let moved = false;
-      let startX = 0;
-      let lastX = 0;
-      let lastT = 0;
-      let currentX = 0;
-      let velX = 0;
+      let dragging = false, moved = false, startX = 0, lastX = 0, lastT = 0, currentX = 0, velX = 0;
 
       tabsEl.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
         const m = getThumbMetrics(tabsEl);
         if (!m) return;
         const activeValue = groupName === "stats" ? statsFilter : currentFilter;
-        const activeIdx = Math.max(0, tabOrder.indexOf(activeValue));
-        currentX = activeIdx * m.thumbW;
-        startX = e.clientX;
-        lastX = e.clientX;
+        currentX = Math.max(0, tabOrder.indexOf(activeValue)) * m.thumbW;
+        startX = lastX = e.clientX;
         lastT = performance.now();
-        velX = 0;
-        moved = false;
-        dragging = true;
+        velX = 0; moved = false; dragging = true;
         tabsEl.classList.add("is-dragging");
         m.thumb.style.width = `${m.thumbW}px`;
-        setTabThumbTransform(m.thumb, currentX, 1.07, 0.94, 0);
+        setTabThumbTransform(m.thumb, currentX, 1.06, 0.95, 0);
         highlightTabsUnderThumb(tabsEl, currentX, m.thumbW);
       });
 
@@ -1410,17 +1226,12 @@
         const now = performance.now();
         const dt = Math.max(8, now - lastT);
         velX = ((e.clientX - lastX) / dt) * 16;
-        lastX = e.clientX;
-        lastT = now;
-
+        lastX = e.clientX; lastT = now;
         const activeValue = groupName === "stats" ? statsFilter : currentFilter;
         const baseX = Math.max(0, tabOrder.indexOf(activeValue)) * m.thumbW;
         currentX = Math.max(m.minX, Math.min(m.maxX, baseX + dx));
-        const speed = Math.min(1.4, Math.abs(velX) / 14);
-        const sx = 1.07 + speed * 0.16;
-        const sy = Math.max(0.90, 0.95 - speed * 0.05);
-        const skew = Math.max(-5, Math.min(5, -velX * 0.18));
-        setTabThumbTransform(m.thumb, currentX, sx, sy, skew);
+        const speed = Math.min(1.3, Math.abs(velX) / 14);
+        setTabThumbTransform(m.thumb, currentX, 1.06 + speed * 0.12, Math.max(0.92, 0.96 - speed * 0.04), Math.max(-4, Math.min(4, -velX * 0.15)));
         highlightTabsUnderThumb(tabsEl, currentX, m.thumbW);
       }, { passive: true });
 
@@ -1430,10 +1241,7 @@
         tabsEl.classList.remove("is-dragging");
         const m = getThumbMetrics(tabsEl);
         if (!m) return;
-        if (!moved) {
-          syncTabGroupThumb(groupName, true);
-          return;
-        }
+        if (!moved) { syncTabGroupThumb(groupName, true); return; }
         const idx = Math.max(0, Math.min(tabOrder.length - 1, Math.round(currentX / Math.max(1, m.thumbW))));
         const chosen = tabOrder[idx];
         if (groupName === "stats") {
@@ -1454,7 +1262,7 @@
     });
 
     /* ==========================================================================
-       BUBBLE GLIDE-AND-FADE PHYSICS (BOTTOM DOCK)
+       BOTTOM DOCK GLIDE-AND-FADE BUBBLE
        ========================================================================== */
     const navEl = document.getElementById("bottomNav");
     const bubbleEl = document.getElementById("navBubble");
@@ -1464,12 +1272,10 @@
     let lastBubbleX = null;
     let lastPointerX = 0, lastPointerTime = 0, velX = 0;
     let settleTimer = 0, hideBubbleTimer = 0;
-    const REFRACT_STEPS = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
     function getBubbleWidthForNav() {
-      const navRect = navEl.getBoundingClientRect();
-      const cellW = navRect.width / Math.max(1, navItems.length);
-      return Math.max(92, Math.min(132, cellW * 1.15));
+      const cellW = navEl.getBoundingClientRect().width / Math.max(1, navItems.length);
+      return Math.max(90, Math.min(128, cellW * 1.12));
     }
 
     function setBubbleState(x, sx, sy, skewDeg = 0) {
@@ -1479,51 +1285,19 @@
       bubbleEl.style.setProperty("--bubble-skew", `${skewDeg}deg`);
     }
 
-    function applyBubblePhysicsClasses(speedPx, dx) {
-      bubbleEl.classList.remove(
-        "ca-high-velocity", "ca-low-velocity", "ca-shift-left", "ca-shift-right",
-        "zone-0", "zone-1", "zone-2", "zone-3", "zone-4",
-        ...REFRACT_STEPS.map((n) => `refract-${String(n).padStart(2, "0")}`)
-      );
-      const norm = Math.min(1, speedPx / 24);
-      const step = REFRACT_STEPS[Math.min(REFRACT_STEPS.length - 1, Math.round(norm * (REFRACT_STEPS.length - 1)))];
-      bubbleEl.classList.add(`refract-${String(step).padStart(2, "0")}`);
-      bubbleEl.classList.add(speedPx > 10 ? "ca-high-velocity" : "ca-low-velocity");
-      if (dx < -4) bubbleEl.classList.add("ca-shift-left");
-      else if (dx > 4) bubbleEl.classList.add("ca-shift-right");
-      const navW = Math.max(1, navEl.getBoundingClientRect().width);
-      const zone = Math.max(0, Math.min(4, Math.floor(((pendingBubbleX + bubbleWidth / 2) / navW) * 5)));
-      bubbleEl.classList.add(`zone-${zone}`);
-    }
-
     function highlightButtonsUnderBubble(bubbleLeftPx, widthPx) {
       const navRect = navEl.getBoundingClientRect();
       const bubbleCenter = bubbleLeftPx + widthPx / 2;
       const bubbleHalf = widthPx * 0.52;
-
       navItems.forEach((btn) => {
         const r = btn.getBoundingClientRect();
         const btnCenter = r.left - navRect.left + r.width / 2;
-        const delta = bubbleCenter - btnCenter;
-        const inside = Math.abs(delta) <= bubbleHalf;
-        const pull = inside ? Math.max(-6, Math.min(6, delta * 0.18)) : 0;
-
-        btn.classList.toggle("in-bubble", inside);
-        const svg = btn.querySelector(".nav-icon svg");
-        if (svg) {
-          svg.style.transform = inside
-            ? `translate3d(${pull.toFixed(1)}px, -1px, 0) scale(${bubbleDragging ? 1.18 : 1.08})`
-            : "";
-        }
+        btn.classList.toggle("in-bubble", Math.abs(bubbleCenter - btnCenter) <= bubbleHalf);
       });
     }
 
     function clearBubbleHighlight() {
-      navItems.forEach((btn) => {
-        btn.classList.remove("in-bubble");
-        const svg = btn.querySelector(".nav-icon svg");
-        if (svg) svg.style.transform = "";
-      });
+      navItems.forEach((btn) => btn.classList.remove("in-bubble"));
     }
 
     function getItemCenterX(idx) {
@@ -1542,35 +1316,33 @@
       const safeIdx = Math.max(0, Math.min(navItems.length - 1, idx));
       const targetX = getItemCenterX(safeIdx) - bubbleWidth / 2;
       const startX = lastBubbleX !== null ? lastBubbleX : targetX;
-      const dist = Math.abs(targetX - startX);
       const dx = targetX - startX;
+      const dist = Math.abs(dx);
 
-      bubbleEl.classList.remove("is-dragging", "state-drag");
-      bubbleEl.classList.add("is-gliding", "is-visible", "state-settle");
-      applyBubblePhysicsClasses(dist > 10 ? 18 : 4, dx);
+      bubbleEl.classList.remove("is-dragging");
+      bubbleEl.classList.add("is-visible");
 
-      // Porneste de la poziția anterioară fără tranziție, apoi glisează spre noua poziție
-      bubbleEl.style.transition = "none";
-      setBubbleState(startX, dist > 10 ? 1.14 : 1.04, 0.96, 0);
+      // Pleaca din pozitia anterioara fara sa taie tranzitia
+      setBubbleState(startX, dist > 10 ? 1.1 : 1.02, 0.96, 0);
       highlightButtonsUnderBubble(startX, bubbleWidth);
 
       requestAnimationFrame(() => {
-        bubbleEl.style.transition = "";
         pendingBubbleX = targetX;
-        setBubbleState(targetX, dist > 10 ? 1.18 : 1.05, 0.95, Math.max(-4, Math.min(4, -dx * 0.02)));
+        setBubbleState(targetX, dist > 10 ? 1.12 : 1.03, 0.96, Math.max(-3.5, Math.min(3.5, -dx * 0.014)));
         highlightButtonsUnderBubble(targetX, bubbleWidth);
 
         settleTimer = setTimeout(() => {
           setBubbleState(targetX, 1.0, 1.0, 0);
           highlightButtonsUnderBubble(targetX, bubbleWidth);
-        }, 240);
+          lastBubbleX = targetX;
+        }, 220);
 
         hideBubbleTimer = setTimeout(() => {
-          bubbleEl.classList.remove("is-visible", "state-settle", "is-gliding");
-          setBubbleState(targetX, 0.92, 0.9, 0);
+          bubbleEl.classList.remove("is-visible");
+          setBubbleState(targetX, 0.96, 0.96, 0);
           clearBubbleHighlight();
           lastBubbleX = targetX;
-        }, 560);
+        }, 540);
       });
     }
 
@@ -1589,12 +1361,9 @@
       const localX = e.clientX - rect.left;
       pendingBubbleX = Math.max(-10, Math.min(rect.width - bubbleWidth + 10, localX - bubbleWidth / 2));
 
-      bubbleEl.style.transition = "";
-      bubbleEl.classList.remove("state-idle", "state-settle", "is-gliding");
-      bubbleEl.classList.add("is-visible", "is-dragging", "state-drag");
-      applyBubblePhysicsClasses(6, 0);
+      bubbleEl.classList.add("is-visible", "is-dragging");
       highlightButtonsUnderBubble(pendingBubbleX, bubbleWidth);
-      setBubbleState(pendingBubbleX, 1.1, 1.03, 0);
+      setBubbleState(pendingBubbleX, 1.08, 1.02, 0);
     });
 
     window.addEventListener("pointermove", (e) => {
@@ -1603,25 +1372,18 @@
       const dt = Math.max(8, now - lastPointerTime);
       const dx = e.clientX - lastPointerX;
       velX = (dx / dt) * 16;
-      lastPointerX = e.clientX;
-      lastPointerTime = now;
+      lastPointerX = e.clientX; lastPointerTime = now;
 
-      const speed = Math.min(1.6, Math.abs(velX) / 13);
-      const sx = 1.1 + speed * 0.34;
-      const sy = Math.max(0.9, 1.03 - speed * 0.1);
-      const skew = Math.max(-5, Math.min(5, -velX * 0.2));
-
+      const speed = Math.min(1.5, Math.abs(velX) / 13);
       const rect = navEl.getBoundingClientRect();
-      const localX = e.clientX - rect.left;
-      pendingBubbleX = Math.max(-10, Math.min(rect.width - bubbleWidth + 10, localX - bubbleWidth / 2));
+      pendingBubbleX = Math.max(-10, Math.min(rect.width - bubbleWidth + 10, (e.clientX - rect.left) - bubbleWidth / 2));
       lastBubbleX = pendingBubbleX;
 
       if (bubbleRaf) return;
       bubbleRaf = requestAnimationFrame(() => {
         bubbleRaf = 0;
-        applyBubblePhysicsClasses(Math.abs(velX), dx);
         highlightButtonsUnderBubble(pendingBubbleX, bubbleWidth);
-        setBubbleState(pendingBubbleX, sx, sy, skew);
+        setBubbleState(pendingBubbleX, 1.08 + speed * 0.22, Math.max(0.92, 1.02 - speed * 0.08), Math.max(-4, Math.min(4, -velX * 0.16)));
       });
     }, { passive: true });
 
@@ -1630,12 +1392,10 @@
       bubbleDragging = false;
       const rect = navEl.getBoundingClientRect();
       const bubbleCenter = pendingBubbleX + bubbleWidth / 2;
-      let idx = 0;
-      let bestDist = Infinity;
+      let idx = 0, bestDist = Infinity;
       navItems.forEach((btn, i) => {
         const r = btn.getBoundingClientRect();
-        const btnCenter = r.left - rect.left + r.width / 2;
-        const d = Math.abs(btnCenter - bubbleCenter);
+        const d = Math.abs((r.left - rect.left + r.width / 2) - bubbleCenter);
         if (d < bestDist) { bestDist = d; idx = i; }
       });
       lastBubbleX = pendingBubbleX;
@@ -1764,7 +1524,7 @@
       ["champion_amfb_remote_v2", "champion_amfb_remote_v3", REMOTE_KEY, SCORES_KEY].forEach((k) => localStorage.removeItem(k));
       if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
       if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map((r) => r.unregister())); }
-      location.replace(location.pathname + "?v=35");
+      location.replace(location.pathname + "?v=36");
     });
     document.getElementById("clearLocal").addEventListener("click", () => { localStorage.removeItem(LOCAL_KEY); render(); });
     document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); applySession(); });
